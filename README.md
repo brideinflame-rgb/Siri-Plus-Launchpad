@@ -6,7 +6,7 @@ A [Windhawk](https://windhawk.net) mod that replaces the Windows 11 Start menu w
 
 Press the **Windows key** (or click **Start**) and type, or pick what you want to search from the menu that drops down from the bar.
 
-![Original Siri mode](screenshots/siri-plus-launchpad-1.3.0.webp)
+![Original Siri mode](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/siri-plus-launchpad-1.3.0.webp)
 
 ---
 
@@ -23,14 +23,37 @@ Press the **Windows key** (or click **Start**) and type, or pick what you want t
 - **Power options**: type *shut down*, *restart*, *sleep*, *lock* or *sign out*, or the floating power button (off by default; turn it on in *Siri bar*)
 - **Keyboard shortcuts**: Ctrl+1 … Ctrl+5 jump to Applications, Files, Actions, Clipboard and Phone, and can also open the launcher from any program (optional)
 - **Custom icons**: give any app your own icon from a folder of your icons (such as a downloaded icon pack), with search and a color filter
-- **Themes**: Glass (clear glass, as in the Mac OS 27 Finder Bar, over a live or still blur), Liquid glass (the background bends at the edges), Custom glass (your color at the top, fading to clear glass at the bottom), Light, Dark, OLED (deep black) and Siri (macOS 27 gradient), with an optional glass effect on Light, Dark and OLED, glass buttons, an animated colored backlight and chrome details. **Every theme can be customized** in *Appearance*, right under the theme, keeps its own settings and has a *Restore theme defaults* button
-- **Settings panel**: the **⋯** button at the end of the bar opens every setting in a macOS-style panel, applied live. It only shows what applies to the chosen theme and mode
+- **Themes**: Glass (clear glass, as in the Mac OS 27 Finder Bar, over a live or still blur), Liquid glass (the background bends at the edges), Custom glass (your color at the top, fading to clear glass at the bottom), Smoke glass (the frosted Glass under a smoky dark tint, as in the macOS 27 Siri cards), Light, Dark and OLED (deep black), with an optional glass effect on Light, Dark and OLED, glass buttons, an animated colored backlight and chrome details. **Every theme can be customized** in *Appearance*, right under the theme, keeps its own settings and has a *Restore theme defaults* button
+- **Settings panel**: the **⋯** button at the end of the bar opens every setting in a macOS-style panel, applied live (with *Voice search* on, the microphone takes its place: **right-click the microphone**, then click the gear). It only shows what applies to the chosen theme and mode
 - **Phone**: your phone linked in Phone Link, with its battery and its notifications as they arrive (optional, off by default)
 - **Move the bar**: hold the Siri bar and drag it anywhere, on any monitor
 - **Backup**: save settings, folders, tabs and custom icons to one file and restore them, even after reinstalling
+- **Voice**: click the microphone, press **Alt+Space** from anywhere (configurable) or say **"Hey Siri"** (off by default). An AI with your own free key (Groq, Gemini, OpenAI, Mistral or another compatible service) writes what you said, or Windows' voice typing (Win+H) does. Say *open Spotify*, *close Spotify*, *switch to Chrome*, *open the Downloads folder*, *find the file contract*, *set a timer for 10 minutes*, *remind me at 3 pm to call Ana*, *pause* / *next song*, *turn on dark mode*, *weather in Recife*, or ask a question
+- **Timers and reminders**: by voice; while a timer runs a Windows notification (or a pill in the theme's colors) counts down, and when it ends a notification stays on screen with a sound (and Siri says it, with spoken replies)
+- **Conversation**: a question (said or typed, then Enter on "— Ask Siri") opens a Siri card that answers with the same AI and can do what you ask (open an app, search, show the weather, run an action). Conversations are kept in a side list, or none at all with the **anonymous** button
+- **Weather**: *weather* or *weather in London* shows a card with the temperature, the day's high and low, the next hours and the next 7 days; *tomorrow*, a weekday (*on Friday*, *na sexta*) or *this week* answers for that day
+- **Previews**: a click on a picture, video, song, PDF or Office document shows it right there (view only); a double click or the **Open** button opens it. Files kept only in the cloud (OneDrive) show their cached picture instead of being downloaded
+- **Help**: a *Help* section in the settings panel explains every feature step by step, for beginners and advanced users: an index that takes you to each topic or setting, its own search, *Start in 5 minutes* and the free Groq key step by step. After installing or updating, a card shows what's new, with a button to the Help
 - **Your language**: follows the Windows display language, or pick one (English, Portuguese, Spanish, French, German, Italian and Simplified Chinese)
 
 ---
+
+## What's new in 2.0
+
+- **Voice**: click the microphone, press **Alt+Space** from any program (configurable) or say **"Hey Siri"** / **"Oi Siri"** (off by default). An AI with your own free key (**Groq**, **Gemini**, OpenAI, Mistral or another compatible service) writes what you said, or Windows' voice typing (Win+H) does.
+- **Hey Siri**: Windows' own offline recognizer listens on this PC for the phrase only (nothing is sent until it hears it); say it with the command in one breath (*Hey Siri, open Spotify*). *Hey Siri: sensitivity* (Low, Normal, High).
+- **Voice commands**: open, close and **switch to** apps; **open folders and find files** (*open the Downloads folder*, *find the file contract*); **timers and reminders**; **music and video** (*pause*, *next song*); shut down, restart and hibernate with 5 seconds to cancel; quick actions; the weather; *dot pdf* becomes *.pdf*.
+- **Timers and reminders**: *set a timer for 10 minutes*, *remind me at 3 pm to call Ana*, *lembrete amanhã às 9 de pagar a conta*. While a timer runs, a Windows notification counts down on screen (or a pill in the theme's colors, or both); when it ends, a notification stays on screen with a sound. Kept on this PC.
+- **Conversation with Siri**: a question (said or typed) opens a Siri card that answers with the same AI and can do what you ask (open an app, search, show the weather, run an action); conversations kept in a side list, or none at all with the **anonymous** button.
+- **Spoken replies** (off by default): Siri says "Opening Spotify", the weather or what a search found, with a Windows voice (offline) or a natural AI voice (Gemini or OpenAI).
+- **Weather card**: the temperature, the next hours and the next 7 days; *tomorrow*, a weekday or *this week* answers for that day.
+- **Previews**: a click on a picture, video, song, PDF or Office document shows it right there; Enter or **Open** opens it.
+- **Drop shelf**: drag files, text or pictures to the top center of the screen to keep them (left) or delete them (right); they wait in the Clipboard category under **Drop**.
+- **Smoke glass theme**: the frosted Glass under a smoky dark tint, as in the macOS 27 Siri cards. It replaces the Siri gradient theme (if you used it, you are moved to Smoke glass).
+- **Help**: a *Help* section in the settings panel explains every feature step by step, for beginners and advanced users, with an **index** (each topic or setting one click away), its own search, *Start in 5 minutes*, **the free Groq key step by step** and **Test voice and microphone**: it listens for 4 seconds showing the level live, then checks the microphone, Hey Siri and the AI key and says what to fix.
+- **What's new card**: right after installing or updating, the launcher opens once with a card of the news and a button to the Help.
+- **Your AI key is safe**: kept encrypted for your Windows user (never in Windhawk's settings, a log or a backup).
+- **Fixes**: the glass no longer keeps the color of a window you closed; busy AI services (503) are asked again; Whisper's "Thank you." on silence is ignored.
 
 ## What's new in 1.3.0
 
@@ -80,47 +103,47 @@ Press the **Windows key** (or click **Start**) and type, or pick what you want t
 ### Original Siri (default)
 | Liquid glass | Dark | OLED |
 |---|---|---|
-| <img src="screenshots/original-glass.png" alt="Original Siri, Liquid glass theme" width="100%"> | <img src="screenshots/original-dark.png" alt="Original Siri, Dark theme" width="100%"> | <img src="screenshots/original-oled.png" alt="Original Siri, OLED theme" width="100%"> |
+| ![Original Siri, Liquid glass theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/original-glass.png) | ![Original Siri, Dark theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/original-dark.png) | ![Original Siri, OLED theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/original-oled.png) |
 
 | Custom glass |
 |---|
-| <img src="screenshots/original-custom-liquid.png" alt="Original Siri, Custom glass theme" width="60%"> |
+| ![Original Siri, Custom glass theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/original-custom-liquid.png) |
 
 ### Floating
-| Liquid glass | Light | Siri gradient |
-|---|---|---|
-| <img src="screenshots/floating-glass.png" alt="Floating, Liquid glass theme" width="100%"> | <img src="screenshots/floating-light.png" alt="Floating, Light theme" width="100%"> | <img src="screenshots/floating-siri.png" alt="Floating, Siri theme" width="100%"> |
+| Liquid glass | Light |
+|---|---|
+| ![Floating, Liquid glass theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/floating-glass.png) | ![Floating, Light theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/floating-light.png) |
 
 | Dark | OLED |
 |---|---|
-| <img src="screenshots/floating-dark.png" alt="Floating, Dark theme" width="100%"> | <img src="screenshots/floating-oled.png" alt="Floating, OLED theme" width="100%"> |
+| ![Floating, Dark theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/floating-dark.png) | ![Floating, OLED theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/floating-oled.png) |
 
 ### Window
-| Liquid glass | Light | Siri gradient |
-|---|---|---|
-| <img src="screenshots/window-glass.png" alt="Window, Liquid glass theme" width="100%"> | <img src="screenshots/window-light.png" alt="Window, Light theme" width="100%"> | <img src="screenshots/window-siri.png" alt="Window, Siri theme" width="100%"> |
+| Liquid glass | Light |
+|---|---|
+| ![Window, Liquid glass theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/window-glass.png) | ![Window, Light theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/window-light.png) |
 
 | Dark | OLED |
 |---|---|
-| <img src="screenshots/window-dark.png" alt="Window, Dark theme" width="100%"> | <img src="screenshots/window-oled.png" alt="Window, OLED theme" width="100%"> |
+| ![Window, Dark theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/window-dark.png) | ![Window, OLED theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/window-oled.png) |
 
 ### Fullscreen
-| Liquid glass | Light | Siri gradient |
-|---|---|---|
-| <img src="screenshots/fullscreen-glass.png" alt="Fullscreen, Liquid glass theme" width="100%"> | <img src="screenshots/fullscreen-light.png" alt="Fullscreen, Light theme" width="100%"> | <img src="screenshots/fullscreen-siri.png" alt="Fullscreen, Siri theme" width="100%"> |
+| Liquid glass | Light |
+|---|---|
+| ![Fullscreen, Liquid glass theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/fullscreen-glass.png) | ![Fullscreen, Light theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/fullscreen-light.png) |
 
 | Dark | OLED |
 |---|---|
-| <img src="screenshots/fullscreen-dark.png" alt="Fullscreen, Dark theme" width="100%"> | <img src="screenshots/fullscreen-oled.png" alt="Fullscreen, OLED theme" width="100%"> |
+| ![Fullscreen, Dark theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/fullscreen-dark.png) | ![Fullscreen, OLED theme](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/fullscreen-oled.png) |
 
 ### In action
 | Settings panel | Moving the bar |
 |---|---|
-| <img src="screenshots/settings-panel-v2.gif" alt="The settings panel" width="100%"> | <img src="screenshots/drag-the-bar.gif" alt="Dragging the Siri bar" width="100%"> |
+| ![The settings panel](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/settings-panel-v2.gif) | ![Dragging the Siri bar](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/drag-the-bar.gif) |
 
 | Right-click menus and tabs | Power options |
 |---|---|
-| <img src="screenshots/menus-and-tabs.gif" alt="Right-click menus and app tabs" width="100%"> | <img src="screenshots/power-options.gif" alt="Typing to shut down" width="100%"> |
+| ![Right-click menus and app tabs](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/menus-and-tabs.gif) | ![Typing to shut down](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/power-options.gif) |
 
 ---
 
@@ -165,17 +188,21 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 ---
 
 ## Files
+- **Previews**: a click on a picture, a video or a document (its thumbnail, as Explorer shows it) shows it larger, the way chosen in *Previews open* (in the launcher, under its row, or in a floating card); **Enter** opens it. Can be turned off (*A click previews the file*).
 - **Indexer**: Everything (through IPC, no DLL needed), Windows Search or a direct scan. The default, Automatic, uses the first one that is available.
 - When the search is empty, your **recent searches** are shown, with a button to clear them. History can be turned off.
 - Results show the **folder** of each file under its name, in a list or as icons.
 - The maximum number of results is configurable.
 
 ## Clipboard
-- Keeps the texts you copy while the mod runs (in memory only, never saved). The number of items and how long a copy stays (15 minutes to 7 days, or until Windows restarts) are configurable.
+- Keeps the texts and the **pictures** (screenshots, images copied or cut) you copy while the mod runs (in memory only, never saved; the last 10 pictures). The number of items and how long a copy stays (15 minutes to 7 days, or until Windows restarts) are configurable.
 - The category only shows up when there is something in it. Each item has an **×** to remove it, and right-clicking gives **Clear clipboard**, which empties the history and the Windows clipboard.
 - **Passwords stay out**: items that password managers and browsers mark as secret are skipped, just like Windows' own clipboard history (Win+V).
 - Shown as a **list**: the first line of each text, with a preview of the rest (or its size) underneath.
-- Click an item to copy it again. Turning the category off also stops monitoring and clears the history.
+- Pictures show their thumbnail and size in the list.
+- Click an item to copy it again, or **drag it out** of the launcher and drop it where you want it: text goes in as text; a picture goes in as a picture (Paint, Word, chats) or as a PNG file (a folder, the desktop, a browser upload). Floating and Original Siri leave the rest of the screen free for this; Window and Fullscreen cover it.
+- Turning the category off also stops monitoring and clears the history.
+- **Drop shelf** (on by default, *Search → Clipboard → Drop shelf*): drag files, folders, text or a picture from any program to the **top center of the screen** (or **shake** it from side to side while dragging, if chosen in *How the Drop shelf opens*: then the shelf opens right under the mouse) and a shelf comes out of the top edge, as a floating **pill** (default) or a **notch** (*Drop shelf look*), drawn with the Siri's theme (glass with live blur, backlight, chrome edge) or a theme of its own (*Drop shelf theme*), with the colors you pick for each part (green and red by default). Its **left part keeps** what you drop; its **right part deletes** it: files go to the **Recycle Bin** (with Windows' own confirmation, if it's on), and a row dragged out of the launcher just leaves its list. It shows up at the top of the Clipboard category under **Drop**: drag it out again into any program, click a picture (or a video: it plays, with its sound; a click on it pauses, its speaker button mutes it) to see it larger in a card under the bar (its X closes it; the other button, or a click on the picture, opens it in its app), another file to open it, a text to copy it, **×** removes it, right-click → **Clear the Drop**. Files are kept **where they are** (nothing is copied or moved; one that is deleted or moved leaves the Drop); texts and pictures are kept by the mod, pictures as PNG files in its storage folder. The Drop is remembered after restarting. The strip at the top only takes drags while a mouse button is held, so clicks there reach the window under it.
 
 ## Apps and icons
 - **Search** apps by typing.
@@ -192,9 +219,25 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 - **Features**: Messages, Calls, Photos and Send files open in Phone Link, plus *Open Phone Link* and *Open phone screen*.
 - How it works: it reads, on this PC only, the card Phone Link keeps for Start and a temporary copy of Phone Link's notifications list, deleted right after reading. Nothing is changed in Phone Link and nothing is sent anywhere. Answering a notification is not possible from here: Phone Link offers no way for other programs to send.
 
+## Voice and conversation
+- **Listening**: click the microphone at the end of the bar, press the **voice shortcut** (**Alt+Space** by default, from any program, even with the launcher closed: it opens and listens at once) or say **"Hey Siri"** / **"Oi Siri"** (*Voice search → Hey Siri*, off by default). Press the shortcut or click the microphone again to send at once; **Esc** cancels.
+- **Engines** (*Speech recognition*): **AI with your key** (default) records on this PC and sends the recording, only when you use the microphone, to the service you pick: **Groq** (Whisper, free key, recommended), **Google Gemini** (free key), **OpenAI**, **Mistral** or **another** OpenAI-compatible address, with an optional model name. Or **Windows voice typing** (Win+H), with its panel kept out of sight.
+- **Commands**: *open <app>* opens it with an "Opening…" status; *close <app>* (*fechar*) closes its windows, as their X would (typed, it shows as a *Close <app>* row); *shut down*, *restart*, *hibernate* and *sign out* wait 5 seconds (Esc cancels), *sleep* and *lock* happen at once; *search for <words>* (or *pesquisar por*, *buscar por*) types only the words in the general search; actions such as *turn on Bluetooth* or *dark mode* run with their status pill; *weather (in <city>)* shows the weather card; a file type said aloud (*dot pdf*, *ponto docx*) is written as *.pdf*, *.docx*.
+  - *open the Downloads folder* (Documents, Pictures, Desktop, Recycle Bin, This PC…) opens it at once; *open the Projects folder* / *open the file budget.xlsx* looks for it in Files and opens it when just one has that name (else the list shows them); *find the file contract* / *onde está a pasta Fotos* only looks for it and shows it.
+  - *set a timer for 10 minutes* (*timer de 10 minutos*), *remind me in half an hour to take the cake out*, *me lembre às 15h30 da reunião*, *lembrete amanhã às 9 de pagar a conta*; *how much time is left?*, *my reminders*, *cancel the timer*. They are kept on this PC (one due while it was off shows when it starts, up to 2 days later).
+  - *pause*, *play*, *next song*, *previous song*: the media keys, for the app playing (Spotify, the browser, Media Player…).
+  - *switch to Chrome* (*mudar para o WhatsApp*): its window comes to the front (not open: it opens).
+  - A question (*what…*, *how do I…*, a question mark) or a greeting (*tudo bem?*, *bom dia*) goes to the conversation. Anything else is typed in the bar.
+- **Running timer** (*Show the running timer*): **Notification** (default: a Windows notification that stays on screen with a bar and the time left), **Pill** (a small pill in the theme's colors, always on top; drag it anywhere, right click to cancel), **Both** or **None**.
+- **Conversation** (*Conversations with the AI*, needs the AI key): a question opens a card in the bar's place, with your messages on the right and the answers below. The microphone in the card goes on with the same conversation; the text field takes typing (Ctrl+V pastes); the wheel scrolls. The answer can carry out what you asked (open or close an app, search, show the weather, run an action). The expand button shows the side list of kept conversations (click one to go on with it, its × deletes it); **+** starts a new one.
+- **Privacy controls**: the **anonymous** button (glasses) makes the conversation one that is kept nowhere and sends nothing about this PC (no app names); *Conversations: keep them on this PC* off keeps nothing at all; *Conversations: anonymous by default* makes it the default.
+- **Spoken replies** (*Spoken replies*, off by default): Siri answers aloud what you asked by voice, with a Windows voice on this PC (offline): "Opening Spotify", "Bluetooth on", the weather, what a search found and, with *Everything*, the conversation's answers. *Spoken replies: voice* lists the voices Windows offers to programs here (Narrator's natural voices are kept for Narrator by Windows). *Spoken replies: who speaks → AI voice* uses a natural voice from Gemini or OpenAI with the AI speech key instead (the text goes to that service; if it fails, the Windows voice speaks). Siri stops talking when you start speaking, ask something new or close the card.
+- **Hey Siri**: Windows' own offline speech recognizer (SAPI) listens on this PC for the phrase only; nothing is sent until it is heard. It needs an English speech recognizer (add English (United States) with speech in Windows if it says none is there), and the microphone shows as in use while it is on. *Hey Siri: sensitivity*: **Normal** answers to the phrase heard well, **High** also to the phrase half-heard (more false starts with talk or TV around), **Low** only to the phrase clearly heard.
+- **Test voice and microphone** (top of *Help*): listens for 4 seconds while showing the level live, then checks the microphone (which one, its level, noise, clipping), Hey Siri's English recognizer and the AI key, and says what to fix.
+
 ## Settings panel
-- Click the **⋯** button at the end of the bar (every mode). A window in the style of macOS System Settings grows out of the bar: the sections on the left, with a search field on top, and the settings of the chosen section on the right. Every change applies at once.
-- Sections: **General** (mode, language, how it opens), **Appearance** (the theme and, right under it, everything of its own), **Search** (search everything, Files and Clipboard), **Phone** (Phone Link), **Keyboard shortcuts** (Original Siri), **Apps and icons**, **Performance** and **Backup and defaults** (also the look of the settings window: the theme's, or a light or dark glass of its own). The part under the theme (*Customize theme*) holds everything that belongs to the chosen theme and mode: the look, the glass, the menus and, for the chosen mode, the Siri bar and the size of its results, or the window, plus the animations. Each theme keeps its own values, and what the theme or the mode doesn't use is hidden. Every setting has a short line saying what it does; one that depends on a switch or on Light performance mode is dimmed and says why.
+- Click the **⋯** button at the end of the bar (every mode). With *Voice search* on, the microphone takes its place: **right-click the microphone** and it turns into a gear; click the gear. A window in the style of macOS System Settings grows out of the bar: the sections on the left, with a search field on top, and the settings of the chosen section on the right. Every change applies at once.
+- Sections: **General** (mode, language, how it opens), **Appearance** (the theme and, right under it, everything of its own), **Search** (search everything, Files and Clipboard), **Phone** (Phone Link), **Keyboard shortcuts** (Original Siri), **Apps and icons**, **Performance**, **Backup and defaults** (also the look of the settings window: the theme's, or a light or dark glass of its own) and **Help** (every feature explained step by step). The part under the theme (*Customize theme*) holds everything that belongs to the chosen theme and mode: the look, the glass, the menus and, for the chosen mode, the Siri bar and the size of its results, or the window, plus the animations. Each theme keeps its own values, and what the theme or the mode doesn't use is hidden. Every setting has a short line saying what it does; one that depends on a switch or on Light performance mode is dimmed and says why.
 - Changes made there are kept on top of Windhawk's settings, and a change made later in Windhawk wins again.
 - **Restore theme defaults** (Appearance) forgets what you changed in the chosen theme. **Restore all defaults** puts every setting of every theme back to how the mod comes and the bar back in the center; folders, tabs and custom icons stay.
 - **Back up** saves everything to a `.siribackup` file: every setting (the icon gallery folder too), folders, tabs, search history, the bar's place and the custom icons, with their pictures inside the file. **Restore a backup** brings it all back, also after uninstalling the mod (which erases its stored data) or on another PC.
@@ -213,7 +256,7 @@ All options are in the **⋯** settings panel (in seven languages) and in the mo
 | Block | Options |
 |---|---|
 | ① Mode | Original Siri (default), Floating, Window, Fullscreen; Floating: open the results box on click or on mouse over |
-| ② Theme | Glass, Liquid glass, Custom glass, Light, Siri (macOS 27 gradient), Dark, OLED |
+| ② Theme | Glass, Liquid glass, Custom glass, Smoke glass, Light, Dark, OLED |
 | Language | Automatic (Windows) or English, Português, Español, Français, Deutsch, Italiano, 中文（简体） |
 | Performance | **Light (faster)** works with any theme and is made so slower PCs can enjoy the mod smoothly: it turns off liquid glass, the live blur, the blur behind menus and the shadows, keeps it to 60 frames per second and calms the animations; a frame rate limit (automatic, 120, 60 or 30); and *Draw with*: the graphics card (default) or the processor (experimental, for laptops with two graphics cards) |
 | ③ Appearance (how every theme starts) | Glass transparency (Light and OLED start solid), corner rounding, background blur (0 = no blur), blur behind right-click menus, text color (automatic: on Liquid glass, black over light backgrounds; or white or black), refraction at the edges (0 = no bending; Glass never bends) with an optional live mode, selection in menus (glass, colored, frosted or two colors blended) and its colors, glass effect on Light/Dark/OLED, glass buttons, chrome ring on the settings button, animated chrome border, animated backlight (intensity, 1 to 5 colors), the Custom glass color, strength and reach. In the ⋯ panel, *Customize theme* keeps these, the bar, window and animation settings for each theme |
@@ -221,7 +264,9 @@ All options are in the **⋯** settings panel (in seven languages) and in the mo
 | ⑤ Floating and Original Siri | Bar size (96 px tall by default), results box width and rows for each category (Files and Clipboard as wide as the bar by default), circle animation (Siri wave, soft glow, none), circle zoom, bounce of the circle and of the results box, opening/closing duration, animation speed, search everything when typing, power options when typing, floating power button (off by default) and its side (left or right of the bar), first row (recent, most used, off), Original Siri category shortcuts for Applications, Files, Actions, Clipboard and Phone (defaults **Ctrl+1**, **Ctrl+2**, **Ctrl+3**, **Ctrl+4**, **Ctrl+5**; any combination starting with Ctrl, e.g. Ctrl+Shift+F or Ctrl+F2), and whether they also work with the launcher closed (off by default) |
 | ⑥ Opening | Open with the Windows key and/or the Start button |
 | ⑦ Apps and icons | Icon size, text size of the results (80 to 160 %), columns, scrolling direction, jiggle, drag to the taskbar to pin, icon gallery folder |
-| Search | Ignore accents (on by default), calculator |
+| Search | Ignore accents (on by default), calculator, weather in the bar and your city |
+| Voice | Voice search, while listening (Siri sphere or inside the bar), speech recognition (AI with your key or Windows voice typing), voice shortcut (Alt+Space), Hey Siri, spoken replies and their voice, AI service, key, model and address |
+| Conversation | Conversations with the AI, keep them on this PC, anonymous by default, conversation model |
 | ⑧ Files | On/off, search history, list or icons, indexer, maximum results |
 | ⑨ Clipboard | On/off, number of items kept, how long a copy stays |
 | ⑩ Phone | On/off (off by default), notifications shown (1 to 10) |
@@ -251,15 +296,26 @@ All options are in the **⋯** settings panel (in seven languages) and in the mo
 - Optional: [Everything](https://www.voidtools.com) for instant file search (run it normally, not as administrator)
 
 ## Privacy and files
-- The mod never goes online.
+- The mod goes online only for what you ask, and only to the services named here:
+  - **Weather**, when you ask for it: the city you name goes to Open-Meteo's geocoding, or (nothing named) Windows' location gives the coordinates and BigDataCloud their place name, then Open-Meteo gives the weather. Free services, no account.
+  - **AI speech**, when you use the microphone with *AI with your key*: the recording goes to the service you picked, with your key.
+  - **AI voice** (*Spoken replies: who speaks → AI voice*): the text Siri says goes to the same service, which sends back the audio.
+  - **Conversation**, when you ask Siri something: the conversation's messages (its last exchanges), today's date and, unless the conversation is anonymous, the names of your installed apps go to the same service. Nothing about your files is sent.
+  - How each service treats what it gets is set by its own terms: for example, Groq says it doesn't train on API data, OpenAI says API data isn't used for training by default, and Google says the free tier of the Gemini API may be used to improve its products (the paid tier isn't). Check your service's policy before choosing it.
+  - Turn off *Weather in the bar* and *Conversations with the AI*, and use Windows voice typing (or no voice), and the mod never goes online.
+- **Hey Siri** listens with Windows' offline recognizer on this PC; nothing is sent until the phrase is heard.
+- **Test voice and microphone** records 4 seconds on this PC only to measure the level (never saved or sent); its only request online is a check that the AI service accepts your key.
+- Timers and reminders are kept in `Reminders.txt` in the mod's storage folder. To show its notifications under its own name, the mod gives Windows the name "Siri Plus Launchpad" (`HKEY_CURRENT_USER\Software\Classes\AppUserModelId\Windhawk.SiriPlusLaunchpad`, as any desktop app that shows notifications; removed when the mod is turned off); the timer pill's place is kept in the mod's settings.
+- Conversations are kept in `Chats.txt` in the mod's storage folder (never when anonymous or with *Conversations: keep them on this PC* off); the × in the side list deletes one. Your AI key is kept encrypted for your Windows user in the mod's folder (`AiKey.bin`): never in a log or a backup. Paste it in the mod's panel; one typed in Windhawk's settings is moved there, and Windhawk's field can then be cleared.
 - Its own files (icons restored from a backup, the colors found for the gallery's images) are kept in the mod's storage folder, which Windhawk removes together with the mod. The gallery's images are only read from the folder you choose; backups are written only where you choose. **Create desktop shortcut** adds a shortcut to your desktop only when you pick it, and never replaces a file already there.
-- The clipboard history lives in memory only and is never written to disk.
+- The clipboard history lives in memory only and is never written to disk. A picture you drag out is saved as a PNG in a `Siri Plus` folder inside your temporary folder, so it can be dropped as a file; that folder is emptied when the mod is turned off.
 - **Phone** (off by default): reads Phone Link's Start card and a temporary copy of its notifications list, on this PC only. The copy is written to the mod's storage folder (`Phone` subfolder) and deleted right after reading (a copy left by an interrupted read is deleted the next time the launcher starts); nothing is changed or sent. Notifications you clear are remembered (by their id only) until Phone Link drops them.
 
 ## Compatibility
 - **Right after a Windows update**: Windhawk may not have the symbols for the new Windows files yet, and the mod can't place its Start hook. It keeps working in a temporary way until they arrive: the Windows key and clicks on the Start button are caught directly and open the launcher as always; only Ctrl+Esc or a touch on the Start button shows Windows' own Start menu for a moment before the launcher takes its place. Nothing needs to be done; the normal way comes back by itself the next time the mod loads with the symbols available.
 - **Category shortcuts from any program** (off by default): when *Shortcuts → Also with the launcher closed* is on, Ctrl+1 … Ctrl+5 are registered as system hotkeys, so other programs no longer get them (for example, the browser's Ctrl+1 for the first tab). Leave it off, or pick other combinations, if you need those keys elsewhere.
 - **Fullscreen Start** (`fullscreen-start`): don't enable both. Each one replaces the Start menu through the same hook without calling the original, so only one of them would get the Windows key.
+- **Voice shortcut and Alt+Space**: Spotlight Launcher and PowerToys Run also use Alt+Space. Only one program can have it; when it is taken, the log says so and the shortcut doesn't work: pick another one in *Voice shortcut* (for example Ctrl+Shift+Space).
 - **Spotlight Launcher**: it adds a separate search bar on Alt+Space and leaves the Start menu alone. This mod replaces the Start menu itself (Windows key and Start button) and adds app tabs, folders, files, clipboard history and actions. Both can be used together.
 
 ---

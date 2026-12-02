@@ -23,14 +23,37 @@ Aperte a **tecla Windows** (ou clique em **Iniciar**) e digite, ou escolha o que
 - **Opções de energia**: digite *desligar*, *reiniciar*, *suspender*, *bloquear* ou *sair*, ou use o botão de energia flutuante (desligado por padrão; ligue em *Barra Siri*)
 - **Atalhos de teclado**: Ctrl+1 … Ctrl+5 levam a Aplicativos, Arquivos, Ações, Área de transferência e Celular, e também podem abrir o menu de qualquer programa (opcional)
 - **Ícones personalizados**: dê a qualquer app um ícone seu, de uma pasta de ícones (como um pacote baixado), com busca e filtro de cor
-- **Temas**: Vidro (vidro transparente, como no Mac OS 27 Finder Bar, sobre um desfoque ao vivo ou parado), Vidro líquido (o fundo se curva nas bordas), Vidro personalizado (a sua cor no topo, ficando transparente embaixo), Claro, Escuro, OLED (preto profundo) e Siri (degradê do macOS 27), com efeito vidro opcional em Claro, Escuro e OLED, botões de vidro, retroiluminação colorida animada e detalhes cromados. **Todo tema pode ser personalizado** em *Aparência*, logo abaixo do tema, guarda os seus próprios ajustes e tem o botão *Restaurar tema padrão*
+- **Temas**: Vidro (vidro transparente, como no Mac OS 27 Finder Bar, sobre um desfoque ao vivo ou parado), Vidro líquido (o fundo se curva nas bordas), Vidro personalizado (a sua cor no topo, ficando transparente embaixo), Vidro fumê (o Vidro fosco sob um tom escuro esfumaçado, como nos cartões da Siri do macOS 27), Claro, Escuro e OLED (preto profundo), com efeito vidro opcional em Claro, Escuro e OLED, botões de vidro, retroiluminação colorida animada e detalhes cromados. **Todo tema pode ser personalizado** em *Aparência*, logo abaixo do tema, guarda os seus próprios ajustes e tem o botão *Restaurar tema padrão*
 - **Painel de configurações**: o botão **⋯** no fim da barra abre todas as configurações num painel no estilo do macOS, aplicadas na hora. Ele só mostra o que vale para o tema e o modo escolhidos
 - **Celular**: o seu celular vinculado no Vincular ao Celular, com a bateria e as notificações chegando (opcional, desligado por padrão)
 - **Mova a barra**: segure a barra Siri e arraste para qualquer lugar, em qualquer monitor
 - **Backup**: salve configurações, pastas, abas e ícones personalizados num arquivo e restaure, mesmo depois de reinstalar
+- **Voz**: clique no microfone, aperte **Alt+Espaço** em qualquer programa (configurável) ou diga **"Hey Siri"** (desligado por padrão). Uma IA com a sua chave gratuita (Groq, Gemini, OpenAI, Mistral ou outro serviço compatível) escreve o que você disse, ou a digitação por voz do Windows (Win+H). Diga *abrir o Spotify*, *fechar o Spotify*, *mudar para o Chrome*, *abrir a pasta Downloads*, *encontre o arquivo contrato*, *timer de 10 minutos*, *me lembre às 15h de ligar para a Ana*, *pausar* / *próxima música*, *ligar o modo escuro*, *tempo em Recife*, ou faça uma pergunta
+- **Timers e lembretes**: por voz; enquanto um timer corre, uma notificação do Windows (ou uma pílula nas cores do tema) conta o tempo, e quando acaba uma notificação fica na tela com som
+- **Conversa**: uma pergunta (falada ou digitada) abre um cartão da Siri que responde com a mesma IA e pode fazer o que você pede; conversas numa lista lateral, ou nenhuma com o botão **anônimo**
+- **Tempo**: *tempo* ou *tempo em Londres* mostra um cartão com a temperatura, as próximas horas e os próximos 7 dias
+- **Pré-visualização**: um clique numa imagem, vídeo, música, PDF ou documento do Office mostra ali mesmo
+- **Ajuda**: uma seção *Ajuda* no painel de configurações explica cada recurso passo a passo, do iniciante ao avançado, com índice, pesquisa e a chave gratuita da Groq passo a passo
 - **Seu idioma**: segue o idioma do Windows, ou escolha um (inglês, português, espanhol, francês, alemão, italiano e chinês simplificado)
 
 ---
+
+## Novidades da 2.0
+
+- **Voz**: clique no microfone, aperte **Alt+Espaço** em qualquer programa (configurável) ou diga **"Hey Siri"** / **"Oi Siri"** (desligado por padrão). Uma IA com a sua própria chave gratuita (**Groq**, **Gemini**, OpenAI, Mistral ou outro serviço compatível) escreve o que você disse, ou a digitação por voz do Windows (Win+H) escreve.
+- **Hey Siri**: o reconhecedor offline do próprio Windows ouve neste PC apenas a frase (nada é enviado até ele ouvir); diga junto com o pedido, num fôlego só (*Hey Siri, abrir o Spotify*). *Hey Siri: sensibilidade* (Baixa, Normal, Alta).
+- **Comandos de voz**: abrir, fechar e **mudar para** apps; **abrir pastas e encontrar arquivos** (*abrir a pasta Downloads*, *encontre o arquivo contrato*); **timers e lembretes**; **música e vídeo** (*pausar*, *próxima música*); desligar, reiniciar e hibernar com 5 segundos para cancelar; ações rápidas; a previsão do tempo; *ponto pdf* vira *.pdf*.
+- **Timers e lembretes**: *timer de 10 minutos*, *me lembre às 15h de ligar para a Ana*, *lembrete amanhã às 9 de pagar a conta*. Enquanto um timer corre, uma notificação do Windows conta o tempo na tela (ou uma pílula nas cores do tema, ou as duas); quando acaba, uma notificação fica na tela com som. Ficam salvos neste PC.
+- **Conversa com a Siri**: uma pergunta (falada ou digitada) abre um cartão da Siri que responde com a mesma IA e pode fazer o que você pede (abrir um app, pesquisar, mostrar o tempo, fazer uma ação); conversas guardadas numa lista lateral, ou nenhuma com o botão **anônimo**.
+- **Respostas faladas** (desligadas por padrão): a Siri diz "Abrindo Spotify", a previsão do tempo ou o que a pesquisa encontrou, com uma voz do Windows (offline) ou uma voz natural de IA (Gemini ou OpenAI).
+- **Cartão do tempo**: temperatura, as próximas horas e os próximos 7 dias; *amanhã*, um dia da semana ou *esta semana* respondem para aquele dia.
+- **Pré-visualização**: um clique numa imagem, vídeo, música, PDF ou documento do Office mostra ali mesmo; Enter ou **Abrir** abre.
+- **Prateleira Drop**: arraste arquivos, textos ou imagens para o topo central da tela para guardar (esquerda) ou apagar (direita); eles ficam na categoria Área de transferência, em **Drop**.
+- **Tema Vidro fumê**: o Vidro fosco sob um tom escuro esfumaçado, como nos cartões da Siri do macOS 27. Substitui o tema Degradê Siri (quem usava passa para o Vidro fumê).
+- **Ajuda**: uma seção *Ajuda* no painel de configurações explica cada recurso passo a passo, do iniciante ao avançado, com um **índice** (cada assunto ou ajuste a um clique), pesquisa própria, *Comece em 5 minutos*, **a chave gratuita da Groq passo a passo** e **Testar voz e microfone**: ouve por 4 segundos mostrando o nível ao vivo, depois confere o microfone, o Hey Siri e a chave da IA e diz o que corrigir.
+- **Cartão de novidades**: logo depois de instalar ou atualizar, o menu abre uma vez com um cartão das novidades e um botão para a Ajuda.
+- **Sua chave de IA protegida**: guardada criptografada para o seu usuário do Windows (nunca nas configurações do Windhawk, num log ou num backup).
+- **Correções**: o vidro não fica mais com a cor de uma janela que você fechou; serviços de IA ocupados (503) são chamados de novo; o "Obrigado." que o Whisper inventa no silêncio é ignorado.
 
 ## Novidades da 1.3.0
 
@@ -192,6 +215,17 @@ A grade clássica do Launchpad com páginas ou rolagem vertical, pastas e um bot
 - **Recursos**: Mensagens, Chamadas, Fotos e Enviar arquivos abrem no Vincular ao Celular, além de *Abrir Vincular ao Celular* e *Abrir tela do telefone*.
 - Como funciona: lê, só neste PC, o cartão que o Vincular ao Celular mantém para o Iniciar e uma cópia temporária da lista de notificações dele, apagada logo depois da leitura. Nada é alterado no Vincular ao Celular e nada é enviado a lugar nenhum. Responder a uma notificação não é possível daqui: o Vincular ao Celular não oferece um jeito de outros programas enviarem.
 
+## Voz e conversa
+- **Configurações com a voz ligada**: o microfone fica no lugar do botão **⋯**. Para abrir as configurações, **clique com o botão direito no microfone**: ele vira uma engrenagem; clique na engrenagem.
+- **Ouvir**: clique no microfone no fim da barra, aperte o **atalho de voz** (**Alt+Espaço** por padrão, em qualquer programa, mesmo com o menu fechado) ou diga **"Hey Siri"** / **"Oi Siri"** (*Pesquisa por voz → Hey Siri*, desligado por padrão). **Esc** cancela.
+- **Reconhecimento**: **IA com sua chave** (padrão: **Groq**, gratuita e recomendada, **Gemini**, OpenAI, Mistral ou outro endereço compatível) ou a **digitação por voz do Windows** (Win+H).
+- **Comandos**: *abrir* / *fechar* / *mudar para* um app; *abrir a pasta Downloads* (Documentos, Imagens, Área de trabalho, Lixeira…) abre na hora, *abrir a pasta Projetos* / *abrir o arquivo orçamento ponto xlsx* procura e abre quando só um tem esse nome, *encontre o arquivo contrato* só procura; *timer de 10 minutos*, *me lembre em meia hora de tirar o bolo*, *me lembre às 15h30 da reunião*, *quanto falta?*, *cancelar o timer*; *pausar*, *continuar*, *próxima música*, *música anterior*; *desligar*, *reiniciar*, *hibernar* (5 segundos, Esc cancela), *suspender*, *bloquear*; *buscar por …*; ações (*ligar o Bluetooth*, *modo escuro*); *tempo em Recife*. Uma pergunta ou um cumprimento (*tudo bem?*, *bom dia*) vai para a conversa.
+- **Timer em andamento** (*Mostrar o timer*): **Notificação** (padrão: uma notificação do Windows que fica na tela com barra e tempo restante), **Pílula** (nas cores do tema, sempre visível; arraste para onde quiser, botão direito cancela), **Ambas** ou **Nenhum**.
+- **Conversa** (*Conversas com a IA*, precisa da chave): um cartão no lugar da barra, com a lista lateral das conversas guardadas; o botão **anônimo** não guarda nada e não envia nada sobre este PC.
+- **Respostas faladas** (desligadas por padrão): uma voz do Windows (offline) ou uma voz natural de IA (Gemini ou OpenAI).
+- **Hey Siri: sensibilidade**: Normal atende à frase bem ouvida; Alta também à meio ouvida (mais ativações falsas com conversa ou TV); Baixa só à frase claramente ouvida. Precisa do reconhecedor em inglês do Windows (Inglês (Estados Unidos) com fala).
+- **Testar voz e microfone** (no topo da *Ajuda*): confere o microfone, o Hey Siri e a chave e diz o que corrigir.
+
 ## Painel de configurações
 - Clique no botão **⋯** no fim da barra (em todos os modos). Uma janela no estilo dos Ajustes do Sistema do macOS nasce da barra: as seções à esquerda, com um campo de pesquisa no topo, e as configurações da seção escolhida à direita. Toda mudança vale na hora.
 - Seções: **Geral** (modo, idioma, como abre), **Aparência** (o tema e, logo abaixo, tudo o que é dele), **Pesquisa** (pesquisa geral, Arquivos e Área de transferência), **Celular** (Vincular ao Celular), **Atalhos de teclado** (Siri original), **Apps e ícones**, **Desempenho** e **Backup e padrões** (também a aparência da janela de configurações: a do tema, ou um vidro claro ou escuro próprio). A parte abaixo do tema (*Personalizar tema*) reúne tudo o que é do tema e do modo escolhidos: o visual, o vidro, os menus e, conforme o modo, a Barra Siri e o tamanho dos resultados, ou a janela, além das animações. Cada tema guarda os seus valores, e o que o tema ou o modo não usa fica oculto. Todo ajuste tem uma linha curta dizendo o que faz; o que depende de um interruptor ou do modo de desempenho Leve fica cinza e diz o motivo.
@@ -213,7 +247,7 @@ Todas as opções estão no painel **⋯** (em sete idiomas) e na aba **Configur
 | Bloco | Opções |
 |---|---|
 | ① Modo | Siri original (padrão), Flutuante, Janela, Tela cheia; Flutuante: abrir a caixa de resultados ao clicar ou ao passar o mouse |
-| ② Tema | Vidro, Vidro líquido, Vidro personalizado, Claro, Siri (degradê do macOS 27), Escuro, OLED |
+| ② Tema | Vidro, Vidro líquido, Vidro personalizado, Vidro fumê, Claro, Escuro, OLED |
 | Idioma | Automático (Windows) ou English, Português, Español, Français, Deutsch, Italiano, 中文（简体） |
 | Desempenho | **Leve (mais rápido)** funciona com qualquer tema e foi feito para que PCs menos potentes aproveitem o mod com fluidez: desliga o vidro líquido, o desfoque ao vivo, o desfoque atrás dos menus e as sombras, limita a 60 quadros por segundo e deixa as animações mais calmas; um limite de quadros (automático, 120, 60 ou 30); e *Desenhar com*: a placa de vídeo (padrão) ou o processador (experimental, para notebooks com duas placas de vídeo) |
 | ③ Aparência (como todo tema começa) | Transparência do vidro (Claro e OLED começam sólidos), arredondamento dos cantos, desfoque do fundo (0 = sem desfoque), desfoque atrás dos menus de clique direito, cor do texto (automática: no Vidro líquido, preto sobre fundos claros; ou branco ou preto), refração nas bordas (0 = sem curvatura; o Vidro nunca curva) com modo ao vivo opcional, seleção nos menus (vidro, colorida, fosca ou duas cores misturadas) e suas cores, efeito vidro em Claro/Escuro/OLED, botões de vidro, anel cromado no botão de configurações, borda cromada animada, retroiluminação animada (intensidade, 1 a 5 cores), cor, força e alcance do Vidro personalizado. No painel ⋯, *Personalizar tema* guarda esses ajustes, os da barra, da janela e das animações para cada tema |
@@ -251,7 +285,15 @@ Todas as opções estão no painel **⋯** (em sete idiomas) e na aba **Configur
 - Opcional: [Everything](https://www.voidtools.com) para pesquisa de arquivos instantânea (rode normalmente, não como administrador)
 
 ## Privacidade e arquivos
-- O mod nunca acessa a internet.
+- O mod só acessa a internet para o que você pede, e só os serviços citados aqui:
+  - **Tempo**, quando você pede: a cidade que você diz vai para a geocodificação do Open-Meteo (ou, sem cidade, a localização do Windows dá as coordenadas e o BigDataCloud o nome do lugar), e o Open-Meteo dá a previsão. Serviços gratuitos, sem conta.
+  - **Voz por IA**, quando você usa o microfone com *IA com sua chave*: a gravação vai para o serviço que você escolheu, com a sua chave.
+  - **Voz da IA** (*Respostas faladas: quem fala → Voz por IA*): o texto que a Siri fala vai para o mesmo serviço, que devolve o áudio.
+  - **Conversa**, quando você pergunta algo à Siri: as mensagens da conversa (as últimas trocas), a data de hoje e, a não ser que a conversa seja anônima, os nomes dos seus apps instalados vão para o mesmo serviço. Nada sobre os seus arquivos é enviado.
+  - Como cada serviço trata o que recebe depende dos termos dele (por exemplo, a Groq diz que não treina com dados da API; o Google diz que o nível gratuito da API do Gemini pode ser usado para melhorar os produtos dele). Confira antes de escolher.
+  - Desligue *Tempo na barra* e *Conversas com a IA* e use a digitação por voz do Windows (ou nenhuma voz), e o mod nunca acessa a internet.
+- O **Hey Siri** ouve com o reconhecedor offline do Windows neste PC; nada é enviado até a frase ser ouvida. **Testar voz e microfone** grava 4 segundos só para medir o nível (nunca salvo nem enviado); o único acesso à internet é conferir se o serviço aceita a sua chave.
+- As conversas ficam em `Chats.txt` e os timers e lembretes em `Reminders.txt`, na pasta de armazenamento do mod. A sua chave de IA fica criptografada para o seu usuário do Windows (`AiKey.bin`): nunca num log ou num backup. Para mostrar as notificações com o próprio nome, o mod informa ao Windows o nome "Siri Plus Launchpad" (`HKEY_CURRENT_USER\Software\Classes\AppUserModelId\Windhawk.SiriPlusLaunchpad`), como qualquer app que mostra notificações; apagado quando o mod é desligado.
 - Os arquivos dele (ícones restaurados de um backup, as cores encontradas nas imagens da galeria) ficam na pasta de armazenamento do mod, que o Windhawk apaga junto com o mod. As imagens da galeria só são lidas da pasta que você escolhe; backups só são gravados onde você escolhe. **Criar atalho na área de trabalho** só cria um atalho quando você pede, e nunca substitui um arquivo que já esteja lá.
 - O histórico da área de transferência fica só na memória e nunca é gravado em disco.
 - **Celular** (desligado por padrão): lê o cartão do Iniciar do Vincular ao Celular e uma cópia temporária da lista de notificações dele, só neste PC. A cópia é gravada na pasta de armazenamento do mod (subpasta `Phone`) e apagada logo depois da leitura (uma cópia deixada por uma leitura interrompida é apagada na próxima vez que o menu inicia); nada é alterado nem enviado. As notificações que você limpa são lembradas (só pelo identificador) até o Vincular ao Celular descartá-las.
