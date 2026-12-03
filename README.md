@@ -237,12 +237,29 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 ## Voice and conversation
 - **Listening**: click the microphone at the end of the bar, press the **voice shortcut** (none by default: pick one in *Voice shortcut*, such as Ctrl+Shift+Space; it works from any program, even with the launcher closed: it opens and listens at once) or say **"Hey Siri"** / **"Oi Siri"** (*Voice search → Hey Siri*, off by default). Press the shortcut or click the microphone again to send at once; **Esc** cancels.
 - **Engines** (*Speech recognition*): **AI with your key** (default) records on this PC and sends the recording, only when you use the microphone, to the service you pick: **Groq** (Whisper, free key, recommended), **Google Gemini** (free key), **OpenAI**, **Mistral** or **another** OpenAI-compatible address, with an optional model name. Or **Windows voice typing** (Win+H), with its panel kept out of sight.
-- **Commands**: *open <app>* opens it with an "Opening…" status; *close <app>* (*fechar*) closes its windows, as their X would (typed, it shows as a *Close <app>* row); *shut down*, *restart*, *hibernate* and *sign out* wait 5 seconds (Esc cancels), *sleep* and *lock* happen at once; *search for <words>* (or *pesquisar por*, *buscar por*) types only the words in the general search; actions such as *turn on Bluetooth* or *dark mode* run with their status pill; *weather (in <city>)* shows the weather card; a file type said aloud (*dot pdf*, *ponto docx*) is written as *.pdf*, *.docx*.
-  - *open the Downloads folder* (Documents, Pictures, Desktop, Recycle Bin, This PC…) opens it at once; *open the Projects folder* / *open the file budget.xlsx* looks for it in Files and opens it when just one has that name (else the list shows them); *find the file contract* / *onde está a pasta Fotos* only looks for it and shows it.
-  - *set a timer for 10 minutes* (*timer de 10 minutos*), *remind me in half an hour to take the cake out*, *me lembre às 15h30 da reunião*, *lembrete amanhã às 9 de pagar a conta*; *how much time is left?*, *my reminders*, *cancel the timer*. They are kept on this PC (one due while it was off shows when it starts, up to 2 days later).
-  - *pause*, *play*, *next song*, *previous song*: the media keys, for the app playing (Spotify, the browser, Media Player…).
-  - *switch to Chrome* (*mudar para o WhatsApp*): its window comes to the front (not open: it opens).
-  - A question (*what…*, *how do I…*, a question mark) or a greeting (*tudo bem?*, *bom dia*) goes to the conversation. Anything else is typed in the bar.
+- **Commands**: everything Siri understands today, in English or Portuguese (say "Hey Siri" and the command in one breath, or click the microphone first):
+
+| What | Say | What happens |
+|---|---|---|
+| Open an app | *open Spotify* / *abrir o Spotify* | It opens, with an "Opening…" status |
+| Close an app | *close Spotify* / *fechar o Spotify* | Its windows close, as their X would (the app may still ask to save) |
+| Switch to an app | *switch to Chrome* / *mudar para o WhatsApp* / *ir para…* | Its window comes to the front (not open: it opens) |
+| Known folders | *open the Downloads folder* / *abrir a pasta Documentos* (Documents, Pictures, Music, Videos, Desktop, Screenshots, OneDrive, your user folder, Recycle Bin, This PC) | Opens at once |
+| Any folder or file | *open the Projects folder*, *open the file budget dot xlsx* | Looked for in Files: opens when just one has that name, else the list shows them |
+| Find without opening | *find the file contract* / *onde está a pasta Fotos* | Shown in Files, and how many were found is said |
+| Search | *search for invoice* / *buscar por contrato* / *pesquisar por…* | Only the words go to the general search |
+| Timer | *set a timer for 10 minutes* / *timer de 10 minutos* | Countdown notification (or pill); at the end a notification with a sound |
+| Reminder | *remind me in half an hour to take the cake out*, *me lembre às 15h30 da reunião*, *lembrete amanhã às 9 de pagar a conta* | A notification at that time (kept on this PC) |
+| Timers left | *how much time is left?* / *quanto falta?*, *my reminders* / *meus lembretes*, *cancel the timer* / *cancelar o timer* | Says what is left, lists or cancels |
+| Music and video | *pause*, *play* / *continuar*, *next song* / *próxima música*, *previous song* / *música anterior* | The media keys, for the app playing |
+| Quick actions | *dark mode* / *light mode*, *turn on (off) Bluetooth*, *turn on (off) Wi-Fi*, *mute* / *unmute*, *mute the microphone*, *volume up (down)*, *brightness up (down)*, *turn on (off) Game Mode*, *transparency effects*, *minimize all windows*, *arrange windows side by side*, *cascade windows* | Done at once, with a status pill |
+| Power | *shut down* / *desligar*, *restart* / *reiniciar*, *hibernate* / *hibernar*, *sign out* / *sair da conta* | After 5 seconds (Esc cancels) |
+| | *sleep* / *suspender*, *lock* / *bloquear a tela* | At once |
+| Weather | *weather*, *weather in Recife*, *weather tomorrow*, *weather on Friday* / *na sexta*, *this week's weather* | The weather card (here uses Windows' location) |
+| File names | *report dot docx* / *relatório ponto pdf* (also spelled: *ponto p d f*) | Written as *report.docx*, *relatório.pdf* |
+| Questions and chat | *what is…*, *how do I…*, *qual a distância até a Lua?*, *bom dia*, *tudo bem?* | The conversation card answers (needs the AI key) and can also do what you ask |
+
+  Timers, reminders, music, *switch to*, folders and files work by voice (typed, they only search). Anything else is typed in the bar, as if you had typed it.
 - **Running timer** (*Show the running timer*): **Notification** (default: a Windows notification that stays on screen with a bar and the time left), **Pill** (a small pill in the theme's colors, always on top; drag it anywhere, right click to cancel), **Both** or **None**.
 - **Conversation** (*Conversations with the AI*, needs the AI key): a question opens a card in the bar's place, with your messages on the right and the answers below. The microphone in the card goes on with the same conversation; the text field takes typing (Ctrl+V pastes); the wheel scrolls. The answer can carry out what you asked (open or close an app, search, show the weather, run an action). The expand button shows the side list of kept conversations (click one to go on with it, its × deletes it); **+** starts a new one.
 - **Privacy controls**: the **anonymous** button (glasses) makes the conversation one that is kept nowhere and sends nothing about this PC (no app names); *Conversations: keep them on this PC* off keeps nothing at all; *Conversations: anonymous by default* makes it the default.

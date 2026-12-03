@@ -234,7 +234,29 @@ A grade clássica do Launchpad com páginas ou rolagem vertical, pastas e um bot
 - **Configurações com a voz ligada**: o microfone fica no lugar do botão **⋯**. Para abrir as configurações, **clique com o botão direito no microfone**: ele vira uma engrenagem; clique na engrenagem.
 - **Ouvir**: clique no microfone no fim da barra, aperte o **atalho de voz** (nenhum por padrão: escolha um em *Atalho da voz*; funciona em qualquer programa, mesmo com o menu fechado. As teclas escolhidas deixam de funcionar nos outros programas: Alt+Espaço abre o menu de cada janela) ou diga **"Hey Siri"** / **"Oi Siri"** (*Pesquisa por voz → Hey Siri*, desligado por padrão). **Esc** cancela.
 - **Reconhecimento**: **IA com sua chave** (padrão: **Groq**, gratuita e recomendada, **Gemini**, OpenAI, Mistral ou outro endereço compatível) ou a **digitação por voz do Windows** (Win+H).
-- **Comandos**: *abrir* / *fechar* / *mudar para* um app; *abrir a pasta Downloads* (Documentos, Imagens, Área de trabalho, Lixeira…) abre na hora, *abrir a pasta Projetos* / *abrir o arquivo orçamento ponto xlsx* procura e abre quando só um tem esse nome, *encontre o arquivo contrato* só procura; *timer de 10 minutos*, *me lembre em meia hora de tirar o bolo*, *me lembre às 15h30 da reunião*, *quanto falta?*, *cancelar o timer*; *pausar*, *continuar*, *próxima música*, *música anterior*; *desligar*, *reiniciar*, *hibernar* (5 segundos, Esc cancela), *suspender*, *bloquear*; *buscar por …*; ações (*ligar o Bluetooth*, *modo escuro*); *tempo em Recife*. Uma pergunta ou um cumprimento (*tudo bem?*, *bom dia*) vai para a conversa.
+- **Comandos**: tudo o que a Siri entende hoje, em português ou inglês (diga "Hey Siri" e o comando num fôlego só, ou clique no microfone antes):
+
+| O quê | Diga | O que acontece |
+|---|---|---|
+| Abrir um app | *abrir o Spotify* | Abre, com o aviso "Abrindo…" |
+| Fechar um app | *fechar o Spotify* | As janelas dele fecham, como pelo X (o app ainda pode perguntar se quer salvar) |
+| Mudar para um app | *mudar para o Chrome* / *ir para o WhatsApp* | A janela dele vem para frente (se não estiver aberto, abre) |
+| Pastas conhecidas | *abrir a pasta Downloads* (Documentos, Imagens, Músicas, Vídeos, Área de trabalho, Capturas de tela, OneDrive, pasta pessoal, Lixeira, Este computador) | Abre na hora |
+| Qualquer pasta ou arquivo | *abrir a pasta Projetos*, *abrir o arquivo orçamento ponto xlsx* | Procurado em Arquivos: abre se só um tem esse nome, senão a lista mostra |
+| Encontrar sem abrir | *encontre o arquivo contrato* / *onde está a pasta Fotos* | Mostrado em Arquivos, e a Siri diz quantos achou |
+| Pesquisar | *buscar por contrato* / *pesquisar por fatura* | Só as palavras vão para a pesquisa geral |
+| Timer | *timer de 10 minutos* | Notificação contando o tempo (ou pílula); no fim, notificação com som |
+| Lembrete | *me lembre em meia hora de tirar o bolo*, *me lembre às 15h30 da reunião*, *lembrete amanhã às 9 de pagar a conta* | Uma notificação na hora (fica salvo neste PC) |
+| Timers em andamento | *quanto falta?*, *meus lembretes*, *cancelar o timer* | Diz quanto falta, lista ou cancela |
+| Música e vídeo | *pausar*, *continuar*, *próxima música*, *música anterior* | As teclas de mídia, para o app que está tocando |
+| Ações rápidas | *modo escuro* / *modo claro*, *ativar (desativar) o Bluetooth*, *ativar (desativar) o Wi-Fi*, *silenciar* / *ativar o som*, *desativar o microfone*, *aumentar (diminuir) o volume*, *aumentar (diminuir) o brilho*, *ativar (desativar) o Modo de Jogo*, *efeitos de transparência*, *minimizar todas as janelas*, *organizar as janelas lado a lado*, *organizar as janelas em cascata* | Feitas na hora, com uma pílula de status |
+| Energia | *desligar*, *reiniciar*, *hibernar*, *sair da conta* | Depois de 5 segundos (Esc cancela) |
+| | *suspender*, *bloquear a tela* | Na hora |
+| Tempo | *previsão do tempo*, *tempo em Recife*, *previsão para amanhã*, *tempo na sexta*, *previsão da semana* | O cartão do tempo (sem cidade, usa a localização do Windows) |
+| Nomes de arquivo | *relatório ponto pdf* (soletrado também: *ponto p d f*) | Escrito como *relatório.pdf* |
+| Perguntas e conversa | *qual…*, *como faço…*, *qual a distância até a Lua?*, *bom dia*, *tudo bem?* | O cartão da conversa responde (precisa da chave da IA) e também pode fazer o que você pede |
+
+  Timers, lembretes, música, *mudar para*, pastas e arquivos funcionam por voz (digitados, só pesquisam). Qualquer outra coisa é escrita na barra, como se você tivesse digitado.
 - **Timer em andamento** (*Mostrar o timer*): **Notificação** (padrão: uma notificação do Windows que fica na tela com barra e tempo restante), **Pílula** (nas cores do tema, sempre visível; arraste para onde quiser, botão direito cancela), **Ambas** ou **Nenhum**.
 - **Conversa** (*Conversas com a IA*, precisa da chave): um cartão no lugar da barra, com a lista lateral das conversas guardadas; o botão **anônimo** não guarda nada e não envia nada sobre este PC.
 - **Respostas faladas** (desligadas por padrão): uma voz do Windows (offline) ou uma voz natural de IA (Gemini ou OpenAI).
