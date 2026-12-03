@@ -6,7 +6,16 @@ Um mod do [Windhawk](https://windhawk.net) que substitui o menu Iniciar do Windo
 
 Aperte a **tecla Windows** (ou clique em **Iniciar**) e digite, ou escolha o que quer pesquisar no menu que desce da barra.
 
-![Modo Siri original](screenshots/siri-plus-launchpad-1.3.0.webp)
+![Siri Plus Launchpad 2.0: categorias, abas de apps, arquivos, ações, área de transferência, celular e a prateleira Drop](screenshots/siri-plus-launchpad-2.0.webp)
+
+### Novo na 2.0: é só falar
+Diga **"Hey Siri"** (ou aperte o seu atalho de voz) e peça: *qual a previsão do tempo em São Paulo*, *abrir a pasta Documentos*, *procurar por "contrato"*, *abrir o Spotify*, *timer de 10 minutos*, *desativar o Wi-Fi*, ou faça qualquer pergunta.
+
+![Comandos de voz do Siri Plus Launchpad 2.0](screenshots/voice-2.0.webp)
+
+▶ Vídeos completos: [comandos de voz](screenshots/voice-2.0.mp4) · [tour pelo lançador](screenshots/siri-plus-launchpad-2.0.mp4)
+
+> **Primeira vez? Comece pela Ajuda.** Clique em **⋯** no fim da barra (com a *Pesquisa por voz* ligada: botão direito no microfone, depois a engrenagem) e abra **Ajuda**: um índice de todos os assuntos, pesquisa própria, *Comece em 5 minutos*, a chave gratuita da Groq passo a passo e *Testar voz e microfone*.
 
 ---
 
@@ -40,9 +49,15 @@ Aperte a **tecla Windows** (ou clique em **Iniciar**) e digite, ou escolha o que
 
 ## Novidades da 2.0
 
+> As maiores novidades: **comandos de voz** e **ações rápidas**. Primeira vez no mod? **⋯ → Ajuda** explica tudo passo a passo.
+
 - **Voz**: clique no microfone, aperte um **atalho de voz** que você escolher (nenhum por padrão) ou diga **"Hey Siri"** / **"Oi Siri"** (desligado por padrão). Uma IA com a sua própria chave gratuita (**Groq**, **Gemini**, OpenAI, Mistral ou outro serviço compatível) escreve o que você disse, ou a digitação por voz do Windows (Win+H) escreve.
 - **Hey Siri**: o reconhecedor offline do próprio Windows ouve neste PC apenas a frase (nada é enviado até ele ouvir); diga junto com o pedido, num fôlego só (*Hey Siri, abrir o Spotify*). *Hey Siri: sensibilidade* (Baixa, Normal, Alta).
 - **Comandos de voz**: abrir, fechar e **mudar para** apps; **abrir pastas e encontrar arquivos** (*abrir a pasta Downloads*, *encontre o arquivo contrato*); **timers e lembretes**; **música e vídeo** (*pausar*, *próxima música*); desligar, reiniciar e hibernar com 5 segundos para cancelar; ações rápidas; a previsão do tempo; *ponto pdf* vira *.pdf*.
+- **Ações rápidas, como na nova pesquisa do Windows**: em **Ações** (Ctrl+3), na pesquisa geral e por voz: modo escuro/claro, Bluetooth, Wi-Fi, silenciar o som ou o microfone, volume, brilho, Modo de Jogo, efeitos de transparência, minimizar todas as janelas, organizar as janelas lado a lado ou em cascata. Cada uma mostra o que vai fazer agora (*Desativar o Wi-Fi* com ele ligado). **Hibernar** entra nas opções de energia.
+- **Arquivos**: botões para mostrar só **Documentos**, **Pastas**, **Imagens** ou **Músicas e Filmes**; cada resultado diz o tipo e a pasta.
+- **Imagens na área de transferência**: capturas de tela e imagens copiadas entram no histórico com miniatura; arraste uma para fora como imagem ou arquivo PNG.
+- **Executar como administrador** no menu do botão direito dos apps.
 - **Timers e lembretes**: *timer de 10 minutos*, *me lembre às 15h de ligar para a Ana*, *lembrete amanhã às 9 de pagar a conta*. Enquanto um timer corre, uma notificação do Windows conta o tempo na tela (ou uma pílula nas cores do tema, ou as duas); quando acaba, uma notificação fica na tela com som. Ficam salvos neste PC.
 - **Conversa com a Siri**: uma pergunta (falada ou digitada) abre um cartão da Siri que responde com a mesma IA e pode fazer o que você pede (abrir um app, pesquisar, mostrar o tempo, fazer uma ação); conversas guardadas numa lista lateral, ou nenhuma com o botão **anônimo**.
 - **Respostas faladas** (desligadas por padrão): a Siri diz "Abrindo Spotify", a previsão do tempo ou o que a pesquisa encontrou, com uma voz do Windows (offline) ou uma voz natural de IA (Gemini ou OpenAI).
@@ -162,7 +177,7 @@ Uma barra de pesquisa no estilo do macOS 27.
   - Depois as categorias automáticas: Utilitários, Produtividade, Entretenimento, Social, Criatividade, Leitura e Outros.
   - Depois até **6 abas suas**, por exemplo "Jogos".
 - **Primeira linha**: apps abertos ou instalados por último, ou os mais usados (configurável), separados do resto por uma linha fina.
-- **Ações**: Bloquear, Suspender, Reiniciar, Desligar, Sair, Configurações, Gerenciador de Tarefas, Explorador de Arquivos, Painel de Controle, Captura de tela e Esvaziar Lixeira. Desligar funciona como o do próprio Windows (inicialização rápida quando ligada) e avisa antes de desconectar outros usuários ainda conectados.
+- **Ações**: Bloquear, Suspender, Hibernar, Reiniciar, Desligar, Sair, Configurações, Gerenciador de Tarefas, Explorador de Arquivos, Painel de Controle, Captura de tela e Esvaziar Lixeira, e os ajustes rápidos como os da nova pesquisa do Windows: modo escuro ou claro, Bluetooth, Wi-Fi, silenciar o som ou o microfone, aumentar ou diminuir o volume e o brilho, Modo de Jogo, efeitos de transparência, minimizar todas as janelas e organizar as janelas lado a lado ou em cascata. Cada uma diz o que vai fazer agora (*Desativar o Wi-Fi* com o Wi-Fi ligado), e todas podem ser ditas por voz. Desligar funciona como o do próprio Windows (inicialização rápida quando ligada) e avisa antes de desconectar outros usuários ainda conectados.
 - **Configurações do Windows**: na busca geral, cerca de 60 páginas das Configurações (Tela, Aplicativos de inicialização, Personalização, Windows Update, Wi-Fi, Bluetooth, Privacidade, Acessibilidade...) são encontradas pelo nome ou pelo que você digitaria para procurá-las (*monitor*, *papel de parede*, *boot*...), em inglês ou português, e abrem com Enter. Aparecem sob um título próprio, até 4 por vez, e dependem da aba **Ações** estar ativada.
 - **Abrir local do arquivo**: clique com o botão direito em um arquivo ou pasta encontrado na busca e escolha *Abrir local do arquivo* para vê-lo no Explorador de Arquivos, já selecionado.
 
