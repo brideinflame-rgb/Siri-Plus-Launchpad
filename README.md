@@ -47,6 +47,12 @@ Say **"Hey Siri"** (or press your voice shortcut) and ask: *what's the weather i
 
 ---
 
+## What's new in 2.0.1
+
+- Turning on the **Drop shelf** in the launcher's own settings now works at once: dragging a file to the top of the screen or shaking it opens the shelf (before, it only started after a change in Windhawk's settings).
+- The **Phone** category turned on there shows the phone's notifications at once, and a new **icon size** reloads the icons sharp at that size, without closing the launcher.
+- The What's new card doesn't show again for this fix release.
+
 ## What's new in 2.0
 
 > The biggest news: **voice commands** and **quick actions**. New to the mod? **⋯ → Help** explains everything step by step.

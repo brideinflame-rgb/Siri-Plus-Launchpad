@@ -47,6 +47,12 @@ Diga **"Hey Siri"** (ou aperte o seu atalho de voz) e peça: *qual a previsão d
 
 ---
 
+## Novidades da 2.0.1
+
+- Ligar a **prateleira Drop** nas configurações do próprio lançador agora funciona na hora: arrastar um arquivo até o topo da tela ou sacudi-lo abre a prateleira (antes só passava a funcionar depois de mudar nas configurações do Windhawk).
+- A categoria **Celular** ligada ali mostra as notificações do celular na hora, e um novo **tamanho de ícone** recarrega os ícones nítidos nesse tamanho, sem fechar o lançador.
+- O cartão de novidades não aparece de novo nesta versão de correção.
+
 ## Novidades da 2.0
 
 > As maiores novidades: **comandos de voz** e **ações rápidas**. Primeira vez no mod? **⋯ → Ajuda** explica tudo passo a passo.
