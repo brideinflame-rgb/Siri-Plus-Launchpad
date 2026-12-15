@@ -361,6 +361,11 @@ All options are in the **⋯** settings panel (in seven languages) and in the mo
 
 ---
 
+## Community
+Join the **Windhawk Mods by Thiago** Discord server for news, help and to share your setup:
+
+**[Join on Discord](https://discord.gg/RVXwxDtMPS)**
+
 ## Support the project
 If you enjoy Siri Plus Launchpad, you can support its development with a Pix donation:
 
