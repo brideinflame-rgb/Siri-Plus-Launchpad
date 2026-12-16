@@ -57,6 +57,8 @@ Say **"Hey Siri"** (or press your voice shortcut) and ask: *what's the weather i
 - **Tab order:** right-click a tab → *Move left* / *Move right*.
 - **Keep Windows' Start and Search away from the Windows key:** for docks that hide when Start or Search comes up (Nexus Dock, for example).
 - **Clearer AI errors:** HTTP 403 now says it is usually the country or network, not the key, and points to Windows voice typing, which needs no key.
+- **Mac-style icon tiles** (Apps and icons, off by default): every app's icon becomes a rounded-square tile. Square and round (Android) icons fill it; logos sit on a tile that is automatic, light, dark, custom or the icon's most common color. Small icons that Windows puts on a gray plate are taken off it.
+- **Discord:** the Help and the mod's page link to the **Windhawk Mods by Thiago** server: https://discord.gg/RVXwxDtMPS
 - **Black icons:** when Windows returns app icons without color (its icon cache busy), they are asked again and replaced.
 
 ## What's new in 2.0.1

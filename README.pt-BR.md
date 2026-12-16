@@ -57,6 +57,8 @@ Diga **"Hey Siri"** (ou aperte o seu atalho de voz) e peça: *qual a previsão d
 - **Ordem das abas:** clique direito numa aba → *Mover para a esquerda* / *Mover para a direita*.
 - **Afastar o Iniciar e a Pesquisa do Windows da tecla Windows:** para docks que se escondem quando o Iniciar ou a Pesquisa aparecem (o Nexus Dock, por exemplo).
 - **Erros da IA mais claros:** o HTTP 403 agora explica que costuma ser o país ou a rede, e não a chave, e indica a digitação por voz do Windows, que não precisa de chave.
+- **Ícones em blocos estilo Mac** (Apps e ícones, desligado por padrão): o ícone de cada app vira um bloco de cantos arredondados. Ícones quadrados e redondos (Android) preenchem o bloco; logos ficam sobre um bloco automático, claro, escuro, personalizado ou na cor que mais aparece no ícone. Ícones pequenos que o Windows põe sobre uma placa cinza saem dela.
+- **Discord:** a Ajuda e a página do mod levam ao servidor **Windhawk Mods by Thiago**: https://discord.gg/RVXwxDtMPS
 - **Ícones pretos:** quando o Windows devolve ícones de apps sem cor (cache de ícones ocupado), eles são pedidos de novo e trocados.
 
 ## Novidades da 2.0.1
