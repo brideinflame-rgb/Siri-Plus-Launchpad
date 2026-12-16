@@ -47,6 +47,16 @@ Say **"Hey Siri"** (or press your voice shortcut) and ask: *what's the weather i
 
 ---
 
+## What's new in 2.1
+
+- **Scrolling:** the settings' scroll bar and the page dots beside the apps can be dragged; touchpads scroll smoothly in the apps' grid, and touchpad drivers that scroll with scroll-bar messages work too.
+- **Shortcut that opens the launcher** (Settings → Opening): Ctrl or Alt + a key, from any program; none by default.
+- **Open showing the apps:** Original Siri can open on Applications right away.
+- **Tab order:** right-click a tab → *Move left* / *Move right*.
+- **Keep Windows' Start and Search away from the Windows key:** for docks that hide when Start or Search comes up (Nexus Dock, for example).
+- **Clearer AI errors:** HTTP 403 now says it is usually the country or network, not the key, and points to Windows voice typing, which needs no key.
+- **Black icons:** when Windows returns app icons without color (its icon cache busy), they are asked again and replaced.
+
 ## What's new in 2.0.1
 
 - Turning on the **Drop shelf** in the launcher's own settings now works at once: dragging a file to the top of the screen or shaking it opens the shelf (before, it only started after a change in Windhawk's settings).

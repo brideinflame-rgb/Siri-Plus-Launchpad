@@ -47,6 +47,16 @@ Diga **"Hey Siri"** (ou aperte o seu atalho de voz) e peça: *qual a previsão d
 
 ---
 
+## Novidades da 2.1
+
+- **Rolagem:** a barra de rolagem das configurações e os pontos de página ao lado dos apps podem ser arrastados; o touchpad rola suave na grade de apps, e drivers de touchpad que rolam com mensagens de barra de rolagem também funcionam.
+- **Atalho que abre o menu** (Configurações → Abertura): Ctrl ou Alt + uma tecla, de qualquer programa; nenhum por padrão.
+- **Abrir mostrando os aplicativos:** a Siri original pode abrir já em Aplicativos.
+- **Ordem das abas:** clique direito numa aba → *Mover para a esquerda* / *Mover para a direita*.
+- **Afastar o Iniciar e a Pesquisa do Windows da tecla Windows:** para docks que se escondem quando o Iniciar ou a Pesquisa aparecem (o Nexus Dock, por exemplo).
+- **Erros da IA mais claros:** o HTTP 403 agora explica que costuma ser o país ou a rede, e não a chave, e indica a digitação por voz do Windows, que não precisa de chave.
+- **Ícones pretos:** quando o Windows devolve ícones de apps sem cor (cache de ícones ocupado), eles são pedidos de novo e trocados.
+
 ## Novidades da 2.0.1
 
 - Ligar a **prateleira Drop** nas configurações do próprio lançador agora funciona na hora: arrastar um arquivo até o topo da tela ou sacudi-lo abre a prateleira (antes só passava a funcionar depois de mudar nas configurações do Windhawk).
