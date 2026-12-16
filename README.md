@@ -6,6 +6,8 @@ A [Windhawk](https://windhawk.net) mod that replaces the Windows 11 Start menu w
 
 Press the **Windows key** (or click **Start**) and type, or pick what you want to search from the menu that drops down from the bar.
 
+💬 **Community:** news, help and setups on the **Windhawk Mods by Thiago** Discord server: **[Join on Discord](https://discord.gg/RVXwxDtMPS)**
+
 ![Siri Plus Launchpad 2.0: categories, app tabs, files, actions, clipboard, phone and the Drop shelf](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/siri-plus-launchpad-2.0.webp)
 
 ### New in 2.0: just say it

@@ -6,6 +6,8 @@ Um mod do [Windhawk](https://windhawk.net) que substitui o menu Iniciar do Windo
 
 Aperte a **tecla Windows** (ou clique em **Iniciar**) e digite, ou escolha o que quer pesquisar no menu que desce da barra.
 
+💬 **Comunidade:** novidades, ajuda e desktops no servidor do Discord **Windhawk Mods by Thiago**: **[Entrar no Discord](https://discord.gg/RVXwxDtMPS)**
+
 ![Siri Plus Launchpad 2.0: categorias, abas de apps, arquivos, ações, área de transferência, celular e a prateleira Drop](screenshots/siri-plus-launchpad-2.0.webp)
 
 ### Novo na 2.0: é só falar
