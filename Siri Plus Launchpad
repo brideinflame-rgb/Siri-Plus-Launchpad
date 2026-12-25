@@ -10908,6 +10908,39 @@ AnimFx ComputeAnim() {
     return fx;
 }
 
+// ---------- The highlight under the mouse ----------
+// One highlight that glides from row to row, quick at first and settling softly, instead of jumping; it fades in where the
+// mouse comes in and fades out where it leaves. What is kept is how far it still is from its row, so it stays right while
+// the list scrolls or the box moves
+struct HoverGlide {
+    int at = -1;                 // the row it is on, or on its way to
+    float a = 0, danger = 0;     // how visible it is; how red (over Delete and the like)
+    D2D1_RECT_F off{};           // from that row to where it is now
+    bool Moving() const { return off.left != 0 || off.top != 0 || off.right != 0 || off.bottom != 0; }
+    bool Pending(int goal, bool red = false) const { return goal >= 0 ? goal != at || a < 1 || Moving() || danger != (red ? 1.0f : 0.0f) : a > 0; }
+    D2D1_RECT_F Rect(const D2D1_RECT_F& row) const {
+        return D2D1::RectF(row.left + off.left, row.top + off.top, row.right + off.right, row.bottom + off.bottom);
+    }
+    // One frame; `goal` is the row wanted (-1 = none), `rowRect(i)` where a row is now. Returns true while something moves
+    template <class F> bool Step(float dt, int goal, bool red, F rowRect) {
+        dt *= g_settings.animSpeed;
+        const float want = red ? 1.0f : 0.0f;
+        if (goal >= 0 && goal != at) {
+            if (at >= 0 && a > 0) {
+                D2D1_RECT_F now = Rect(rowRect(at)), to = rowRect(goal);
+                off = D2D1::RectF(now.left - to.left, now.top - to.top, now.right - to.right, now.bottom - to.bottom);
+            } else { off = {}; danger = want; }
+            at = goal;
+        }
+        const float keep = std::exp(-dt * 28);   // (the same feel at any refresh rate)
+        for (float* v : {&off.left, &off.top, &off.right, &off.bottom}) { *v *= keep; if (std::fabs(*v) < 0.3f) *v = 0; }
+        if (goal >= 0) danger = want > danger ? std::min(want, danger + dt / 0.10f) : std::max(want, danger - dt / 0.10f);
+        a = goal >= 0 ? std::min(1.0f, a + dt / 0.09f) : std::max(0.0f, a - dt / 0.14f);
+        if (a <= 0) *this = HoverGlide{};
+        return Pending(goal, red);
+    }
+};
+
 // ---------- Context menu ----------
 struct MenuItem { std::wstring text; int id = 0; bool separator = false; bool danger = false; PCWSTR glyph = nullptr; PCWSTR hint = nullptr;
                   std::wstring sub; };   // sub: a second, fainter line (the last conversation in the categories menu)
@@ -10916,6 +10949,8 @@ struct PopupMenu {
     std::vector<MenuItem> items; int hover = -1, folder = -1, appIdx = -1, folderApp = -1; float itemH = 32, sepH = 9;
     bool category = false;   // Original Siri: the categories menu shown when hovering the bar
     bool keyboard = false;   // opened by Esc: stays until the mouse has been over it once
+    HoverGlide glide;        // the highlight
+    float reveal = 1;        // opening: the rows come in one after another, from the top
 };
 PopupMenu g_menu;
 
@@ -10926,6 +10961,18 @@ float MenuItemTop(int i) {
     float y = g_menu.rect.top + (g_menu.category ? 8 : 6) * g_layout.scale;
     for (int k = 0; k < i; k++) y += MenuItemH(g_menu.items[k]);
     return y;
+}
+
+D2D1_RECT_F MenuRowRect(int i) {
+    const float in = (g_menu.category ? 8 : 6) * g_layout.scale, top = MenuItemTop(i);
+    return D2D1::RectF(g_menu.rect.left + in, top, g_menu.rect.right - in, top + MenuItemH(g_menu.items[i]));
+}
+int MenuGlideGoal() { return g_menu.open && g_menu.hover < (int)g_menu.items.size() ? g_menu.hover : -1; }
+bool MenuGlideRed() { int i = MenuGlideGoal(); return i >= 0 && g_menu.items[i].danger; }
+float MenuRowReveal(int i) {
+    if (g_menu.reveal >= 1) return 1;
+    float late = 0.55f * i / std::max(1, (int)g_menu.items.size() - 1);
+    return Ease(std::clamp((g_menu.reveal - late) / 0.45f, 0.0f, 1.0f));
 }
 
 int MenuHit(float x, float y) {
@@ -11338,6 +11385,32 @@ bool DrawMenuSelection(const D2D1_RECT_F& row, float radius, bool danger) {
         g_target->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(row.left + half, row.top + half, row.right - half, row.bottom - half), rr, rr), rim.Get(), bw);
     return false;
 }
+// The menus' highlight, where it is now. Returns true when it is a solid color (`shown`: how much of it is there)
+bool DrawMenuGlide(float radius, D2D1_RECT_F& at, float& shown) {
+    const HoverGlide& g = g_menu.glide;
+    shown = 0;
+    if (g.at < 0 || g.at >= (int)g_menu.items.size() || g.a <= 0) return false;
+    at = g.Rect(MenuRowRect(g.at));
+    shown = Ease(g.a) * MenuRowReveal(g.at);
+    if (shown <= 0.004f) return false;
+    if (g_settings.menuSelection != 0) {
+        const bool layer = shown < 0.999f;
+        bool solid = false;
+        if (layer) PushOpacity(shown);
+        if (g.danger < 1) solid = DrawMenuSelection(at, radius, false);
+        if (g.danger > 0) {
+            if (g.danger < 1) PushOpacity(g.danger);
+            solid = DrawMenuSelection(at, radius, true);
+            if (g.danger < 1) g_target->PopLayer();
+        }
+        if (layer) g_target->PopLayer();
+        return solid;
+    }
+    if (g.danger > 0) Fill(at, D2D1::ColorF(1, 0.3f, 0.3f, 0.20f * shown * g.danger), radius);
+    if (g_menu.category && !g_settings.glassButtons) Fill(at, Fg(0.11f * shown), radius);
+    else DrawGlassButton(at, radius, shown, g_menu.category ? 1.5f : 1.2f, false);   // Glass selection: clear glass
+    return false;
+}
 D2D1_COLOR_F MenuInk(bool onColor, float a) { return onColor ? D2D1::ColorF(1, 1, 1, std::min(1.0f, a + 0.05f)) : Fg(a); }
 // A result under the mouse (weak) or the one Enter opens (strong): the menus' selection color when the theme has one
 // (Colored, Frosted color, Two colors), otherwise clear glass (or a plain veil with glass buttons off).
@@ -11361,20 +11434,18 @@ void DrawCategoryMenu(const D2D1_RECT_F& r, float rad, float e) {
     PushOpacity(e);
     DrawThemedShape(r, rad, BlurStrength() > 0 ? GetBackdropBitmap() : nullptr, true);
 
+    D2D1_RECT_F lit{};
+    float litA = 0;
+    const bool solid = DrawMenuGlide(std::max(4 * s, rad - 8 * s), lit, litA);   // (concentric with the menu)
     for (int i = 0; i < (int)g_menu.items.size(); i++) {
         const MenuItem& it = g_menu.items[i];
-        float top = MenuItemTop(i);
-        D2D1_RECT_F row = D2D1::RectF(r.left + 8 * s, top, r.right - 8 * s, top + MenuItemH(it));
+        const float in = MenuRowReveal(i);
+        if (in <= 0.004f) continue;
+        D2D1_RECT_F row = MenuRowRect(i);
         float cy = (row.top + row.bottom) / 2;
-        bool onColor = false;
+        const bool onColor = solid && litA > 0.5f && cy >= lit.top && cy < lit.bottom;
+        if (in < 1) PushOpacity(in);
         const bool plain = g_settings.siriOriginal;   // as macOS: the bare icon and shortcut, no tiles around them
-        if (i == g_menu.hover) {
-            float rowRad = std::max(4 * s, rad - 8 * s);   // concentric with the menu
-            bool custom = g_settings.menuSelection != 0;
-            if (custom) onColor = DrawMenuSelection(row, rowRad, false);
-            else if (g_settings.glassButtons) DrawGlassButton(row, rowRad, 1.0f, 1.5f, false);   // Glass selection: clear glass
-            else Fill(row, Fg(0.11f), rowRad);
-        }
         if (it.glyph && g_glyphLargeFormat) {
             if (g_settings.glassButtons && !plain) {   // the icon on its own little glass tile
                 float tc = row.left + 26 * s, ts = std::min(34 * s, g_menu.itemH - 6 * s) / 2;
@@ -11419,6 +11490,7 @@ void DrawCategoryMenu(const D2D1_RECT_F& r, float rad, float e) {
             g_target->DrawText(it.text.c_str(), (UINT32)it.text.size(), g_categoryFormat.Get(),
                                D2D1::RectF(row.left + 54 * s, row.top, row.right - keyW - 24 * s, row.bottom), g_brush.Get());
         }
+        if (in < 1) g_target->PopLayer();
     }
     g_target->PopLayer();
 }
@@ -11489,23 +11561,23 @@ void DrawPopupMenu(const D2D1::Matrix3x2F& base) {
     g_brush->SetColor(g_settings.darkText ? D2D1::ColorF(0.45f, 0.47f, 0.52f, 0.35f) : D2D1::ColorF(1, 1, 1, 0.16f));
     g_target->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(r.left + half, r.top + half, r.right - half, r.bottom - half), rr, rr), g_brush.Get(), bw);
 
+    D2D1_RECT_F lit{};
+    float litA = 0;
+    const bool solid = DrawMenuGlide(8 * s, lit, litA);
     for (int i = 0; i < (int)g_menu.items.size(); i++) {
         const MenuItem& it = g_menu.items[i]; float top = MenuItemTop(i);
+        const float in = MenuRowReveal(i);
+        if (in <= 0.004f) continue;
         if (it.separator) {
             float y = std::round(top + g_menu.sepH / 2) + 0.5f;
-            g_brush->SetColor(Fg(0.12f));
+            g_brush->SetColor(Fg(0.12f * in));
             g_target->DrawLine(D2D1::Point2F(r.left + 12 * s, y), D2D1::Point2F(r.right - 12 * s, y), g_brush.Get(), 1.0f);
             continue;
         }
-        D2D1_RECT_F row = D2D1::RectF(r.left + 6 * s, top, r.right - 6 * s, top + g_menu.itemH);
-        bool onColor = false;
-        if (i == g_menu.hover) {
-            if (g_settings.menuSelection != 0) onColor = DrawMenuSelection(row, 8 * s, it.danger);
-            else {
-                if (it.danger) Fill(row, D2D1::ColorF(1, 0.3f, 0.3f, 0.20f), 8 * s);
-                DrawGlassButton(row, 8 * s, 1.0f, 1.2f, false);
-            }
-        }
+        D2D1_RECT_F row = MenuRowRect(i);
+        const float cy = (row.top + row.bottom) / 2;
+        const bool onColor = solid && litA > 0.5f && cy >= lit.top && cy < lit.bottom;
+        if (in < 1) PushOpacity(in);
         float textLeft = row.left + 10 * s;
         if (it.glyph && g_glyphFormat) {
             g_brush->SetColor(MenuInk(onColor, 0.85f));
@@ -11521,6 +11593,7 @@ void DrawPopupMenu(const D2D1::Matrix3x2F& base) {
             g_brush->SetColor(MenuInk(onColor, 0.45f + (onColor ? 0.25f : 0.0f)));
             g_target->DrawText(it.hint, (UINT32)wcslen(it.hint), g_hintFormat.Get(), D2D1::RectF(row.left, row.top, row.right - 12 * s, row.bottom), g_brush.Get());
         }
+        if (in < 1) g_target->PopLayer();
     }
     g_target->PopLayer();   // (the themed shape has its own rim)
 }
@@ -13632,6 +13705,45 @@ void DrawPhoneBoxBar(const Layout& L, const std::vector<int>& items, float scrol
     Fill(D2D1::RectF(x, thumbTop, x + w, thumbTop + thumbH), Fg(0.45f * alpha), w / 2);
 }
 
+// Results under the mouse (lists, grids and folders): the same gliding highlight as in the menus
+HoverGlide g_rowGlide;
+int g_rowGlideItem = -1, g_rowGlidePlace = 0;   // what it is on, and in which list: with another one there it doesn't linger
+D2D1_RECT_F ResultRowRect(int i) {
+    D2D1_RECT_F r = CellAtIn(g_layout, g_scroll, i).highlight;
+    // Rows with an X (a copy, a notification): the highlight stops before the X, which is a button of its own
+    if (g_openFolderIndex < 0 && g_layout.list && ClipRows() && i < (int)g_layoutItems.size() && g_layoutItems[i] >= 0 &&
+        !IsFolderItem(g_layoutItems[i]) && RowHasX(ResolveApp(g_layoutItems[i])))
+        r.right = ClipDeleteRect(r).left - 6 * g_layout.scale;
+    return r;
+}
+int RowGlideGoal() {   // (the row Enter opens and the ones picked have their own, stronger highlight)
+    int i = g_hover;
+    if (i < 0 || i >= (int)g_layoutItems.size() || i == g_selected || g_layoutItems[i] < 0) return -1;
+    if (g_openFolderIndex >= 0) return i;
+    App* app = IsFolderItem(g_layoutItems[i]) ? nullptr : ResolveApp(g_layoutItems[i]);
+    if (IsSelected(i) || (!app && !IsFolderItem(g_layoutItems[i])) || (app && IsGroupTitle(app))) return -1;
+    return i;
+}
+bool RowGlideStep(float dt) {
+    const int goal = RowGlideGoal(), place = g_siriTab * 1000 + g_openFolderIndex;
+    const int at = g_rowGlide.at;
+    if (at >= 0 && (place != g_rowGlidePlace || at >= (int)g_layoutItems.size() || (goal != at && g_layoutItems[at] != g_rowGlideItem))) g_rowGlide = HoverGlide{};
+    const bool moving = g_rowGlide.Step(dt, goal, false, ResultRowRect);
+    g_rowGlidePlace = place;
+    if (g_rowGlide.at >= 0) g_rowGlideItem = g_layoutItems[g_rowGlide.at];
+    return moving;
+}
+void DrawRowGlide() {
+    const HoverGlide& g = g_rowGlide;
+    if (g.at < 0 || g.at >= (int)g_layoutItems.size() || g_rowGlidePlace != g_siriTab * 1000 + g_openFolderIndex) return;
+    if (RowGlideGoal() != g.at && g_layoutItems[g.at] != g_rowGlideItem) return;
+    const float a = Ease(g.a);
+    if (a <= 0.004f) return;
+    if (a < 0.999f) PushOpacity(a);
+    DrawResultHighlight(g.Rect(ResultRowRect(g.at)), 12 * g_layout.scale, false);
+    if (a < 0.999f) g_target->PopLayer();
+}
+
 void DrawMainGrid(const Layout& L, const std::vector<int>& items, float scroll, float alpha, bool interactive, int hiddenFolderItem, float hiddenFade) {
     float s = L.scale;
     if (interactive) {
@@ -13662,6 +13774,7 @@ void DrawMainGrid(const Layout& L, const std::vector<int>& items, float scroll, 
     g_target->PushAxisAlignedClip(D2D1::RectF(panelClip ? L.clipLeft : 0, L.viewTop, panelClip ? L.clipRight : (float)L.width, L.viewBottom),
                                   D2D1_ANTIALIAS_MODE_ALIASED);
     int first, last; VisibleRange(L, scroll, (int)items.size(), first, last);
+    if (interactive) DrawRowGlide();
 
     for (int i = first; i < last; i++) {
         int item = items[i];
@@ -13674,14 +13787,10 @@ void DrawMainGrid(const Layout& L, const std::vector<int>& items, float scroll, 
         }
 
         bool sel = interactive && IsSelected(i);
-        // Rows with an X (a copy, a notification): the highlight stops before the X, which is a button of its own
-        D2D1_RECT_F hl = c.highlight;
-        if (interactive && L.list && ClipRows() && RowHasX(IsFolderItem(item) ? nullptr : ResolveApp(item)))
-            hl.right = ClipDeleteRect(c.highlight).left - 6 * s;
+        const D2D1_RECT_F hl = interactive ? ResultRowRect(i) : c.highlight;
         bool onColor = false;   // the row is a solid selection color: its text is white
         if (sel) Fill(hl, D2D1::ColorF(0.04f, 0.52f, 1.0f, 0.22f), 12 * s);
-        else if (interactive && (i == g_selected || i == g_hover))
-            onColor = DrawResultHighlight(hl, 12 * s, i == g_selected);
+        else if (interactive && i == g_selected) onColor = DrawResultHighlight(hl, 12 * s, true);
         auto ink = [&](float a) { return MenuInk(onColor, a); };
         float dragDim = (interactive && ((i == g_pressed && g_isDragging) || i == g_dragItem || (sel && GroupDrag()))) ? 0.4f : 1.0f;
         float opacity = dragDim * alpha * PageFade(L, scroll, i);
@@ -13950,6 +14059,7 @@ void DrawFolderPanel(float t, const D2D1_RECT_F& from, float fromPad, bool settl
     int first = 0, last = count;
     if (settled) VisibleRange(L, g_scroll, count, first, last);
 
+    if (settled) DrawRowGlide();
     float labelFade = std::clamp((t - 0.5f) / 0.5f, 0.0f, 1.0f);
     for (int i = first; i < last; i++) {
         int appIdx = g_layoutItems[i];
@@ -13957,7 +14067,7 @@ void DrawFolderPanel(float t, const D2D1_RECT_F& from, float fromPad, bool settl
         App& app = *folder.apps[appIdx];
         Cell c = CellAtIn(L, g_scroll, i);
 
-        bool onColor = settled && (i == g_selected || i == g_hover) && DrawResultHighlight(c.highlight, 12 * s, i == g_selected);
+        bool onColor = settled && i == g_selected && DrawResultHighlight(c.highlight, 12 * s, true);
 
         D2D1_RECT_F slot = FolderMiniSlot(from, appIdx, fromPad);
         float delay = std::min(appIdx, 8) * 0.035f;
@@ -17463,6 +17573,12 @@ void DrawTabs(const Layout& L) {
     }
 }
 
+HoverGlide g_powerGlide;
+D2D1_RECT_F PowerCellRect(int i) {
+    const D2D1_RECT_F& r = g_layout.siriPower;
+    const float seg = (r.right - r.left) / 5, in = 5 * g_layout.scale;
+    return D2D1::RectF(r.left + i * seg + in, r.top + in, r.left + (i + 1) * seg - in, r.bottom - in);
+}
 void DrawPowerPill(const Layout& L) {
     const D2D1_RECT_F& r = L.siriPower;
     float e = PowerPillEase();
@@ -17471,12 +17587,16 @@ void DrawPowerPill(const Layout& L) {
     float labelAlpha = e * e, inset = 5 * s;
     float rad = std::max(0.0f, (r.bottom - r.top) / 2 - inset);
     g_target->PushAxisAlignedClip(r, D2D1_ANTIALIAS_MODE_ALIASED);
+    const float lit = g_powerGlide.at >= 0 ? Ease(g_powerGlide.a) : 0.0f;   // the option under the mouse, over the one already picked
+    if (g_powerPillPick >= 0 && g_powerPillPick < 5) {
+        float a = labelAlpha * (g_powerGlide.at == g_powerPillPick ? 1 - lit : 1.0f);
+        if (a > 0.004f) DrawGlassButton(PowerCellRect(g_powerPillPick), rad, a, 1.25f);
+    }
+    if (lit > 0.004f) DrawGlassButton(g_powerGlide.Rect(PowerCellRect(g_powerGlide.at)), rad, labelAlpha * lit, 1.8f);
     for (int i = 0; i < 5; i++) {
         D2D1_RECT_F seg = D2D1::RectF(r.left + i * segment, r.top, r.left + (i + 1) * segment, r.bottom);
-        D2D1_RECT_F cell = D2D1::RectF(seg.left + inset, seg.top + inset, seg.right - inset, seg.bottom - inset);
+        D2D1_RECT_F cell = PowerCellRect(i);
         bool strong = i == g_powerPillPick || i == g_powerPillHover;
-        float level = i == g_powerPillHover ? 1.8f : (i == g_powerPillPick ? 1.25f : 0.0f);
-        if (level > 0) DrawGlassButton(cell, rad, labelAlpha, level);
         if (i == g_powerPillFocus) {
             g_brush->SetColor(Fg(0.7f * labelAlpha));
             g_target->DrawRoundedRectangle(D2D1::RoundedRect(cell, rad, rad), g_brush.Get(), 1.5f * s);
@@ -18044,6 +18164,11 @@ void UpdateRowExpand() {
     g_rowExpandKey.clear(); g_rxPixels.clear(); g_rxBitmap.Reset(); g_rxW = g_rxH = 0; g_rowExpandAnim = 0; g_rowExpandOpen = false;
     if (g_rowIsVideo) { g_rowIsVideo = false; VideoClose(); }
 }
+// A highlight that isn't yet where (or as visible as) it should be: the frames take it there
+bool GlidesPending() {
+    return (g_menu.open && g_menu.glide.Pending(MenuGlideGoal(), MenuGlideRed())) || g_rowGlide.Pending(RowGlideGoal()) ||
+           g_powerGlide.Pending(g_powerPillHover);
+}
 void Render() {
     g_rowPillRect = D2D1::RectF(0, 0, 0, 0);   // (drawn again if still there)
     UpdateRowExpand();
@@ -18191,7 +18316,7 @@ present:
     BLENDFUNCTION blend{AC_SRC_OVER, 0, (BYTE)std::lround(windowAlpha * 255), AC_SRC_ALPHA};
     UpdateLayeredWindow(g_wnd, nullptr, &origin, &extent, g_surface.dc, &fromCorner, 0, &blend, ULW_ALPHA);
     UpdateGlass(L, fx.m, windowAlpha);
-    if (JiggleActive() && !g_frameTimer) StartFrames();
+    if ((JiggleActive() || GlidesPending()) && !g_frameTimer) StartFrames();
 }
 
 // Frames are paced by a high-resolution waitable timer at the monitor refresh rate
@@ -18323,6 +18448,7 @@ void HideNow() {
     g_openFolderIndex = -1; g_folderAnim = 0.0f; g_folderClosing = false; g_renaming = false; g_mainItems.clear();
     g_shown = false; g_closing = false; g_appear = 0; g_backdropImage = {}; FreeSurface(g_surface); g_trackingMouse = false;
     g_menu.open = false; g_selection.clear(); g_powerHover = false;
+    g_menu.glide = g_rowGlide = g_powerGlide = HoverGlide{};
     g_clearHover = false; g_histClearHover = false; g_backHover = false;
     g_pickerChip = kNoChip; g_chipRename = -1; g_chipPress = false;
     ResetPowerPill();
@@ -18384,8 +18510,12 @@ void OnFrame() {
         float tgt = g_menu.closing ? 0.0f : 1.0f, st = dt * g_settings.animSpeed / (g_menu.closing ? 0.10f : 0.15f);
         g_menu.anim = g_menu.closing ? std::max(0.0f, g_menu.anim - st) : std::min(1.0f, g_menu.anim + st);
         if (g_menu.closing && g_menu.anim <= 0) g_menu.open = false;
-        animating |= g_menu.open && g_menu.anim != tgt;
+        if (g_menu.reveal < 1 && !g_menu.closing) g_menu.reveal = std::min(1.0f, g_menu.reveal + dt * g_settings.animSpeed / 0.26f);
+        animating |= g_menu.open && (g_menu.anim != tgt || (g_menu.reveal < 1 && !g_menu.closing));
+        if (g_menu.open) animating |= g_menu.glide.Step(dt, MenuGlideGoal(), MenuGlideRed(), MenuRowRect);
     }
+    animating |= RowGlideStep(dt);
+    animating |= g_powerGlide.Step(dt, g_powerPillHover, false, PowerCellRect);
     if (g_openFolderIndex >= 0) {
         float folderTarget = g_folderClosing ? 0.0f : 1.0f;
         if (g_folderAnim != folderTarget) {
@@ -23053,6 +23183,7 @@ void OpenMenu(float x, float y, std::vector<MenuItem> items, bool alignRight = f
     left = std::clamp(left, m, std::max(m, L.width - w - m)); top = std::clamp(top, m, std::max(m, L.height - h - m));
     g_menu.rect = D2D1::RectF(left, top, left + w, top + h); g_menu.origin = D2D1::Point2F(x, y);
     g_menu.open = true; g_menu.closing = false; g_menu.anim = 0; g_menu.hover = -1; g_menu.category = false;
+    g_menu.glide = HoverGlide{}; g_menu.reveal = 0;
     StartFrames(); Render();
 }
 
@@ -27876,7 +28007,8 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
                 bool mh = HitMore(mx, my);
                 if (mh != g_moreHover) { SetMoreHover(mh); Render(); }
                 int h = MenuHit(mx, my);
-                if (h != g_menu.hover) { g_menu.hover = h; Render(); }
+                if (h < 0 && g_menu.hover >= 0 && InRect(g_menu.rect, mx, my)) h = g_menu.hover;   // (over a line between rows: stays)
+                if (h != g_menu.hover) { g_menu.hover = h; StartFrames(); }   // (drawn at the screen's pace, not at the mouse's)
                 return 0;
             }
             int x = GET_X_LPARAM(lParam), y = GET_Y_LPARAM(lParam);
@@ -27974,9 +28106,9 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
                 bool hc = HitHistClear((float)x, (float)y);
                 if (hc != g_histClearHover) { g_histClearHover = hc; Render(); }
                 int pc = PowerChoiceAt((float)x, (float)y);
-                if (pc != g_powerPillHover) { g_powerPillHover = pc; Render(); }
+                if (pc != g_powerPillHover) { g_powerPillHover = pc; StartFrames(); }
                 int hover = ItemAt(x, y);
-                if (hover != g_hover) { g_hover = hover; Render(); }
+                if (hover != g_hover) { g_hover = hover; StartFrames(); }
                 int xh = ClipRows() && hover >= 0 && hover < (int)g_layoutItems.size() && RowHasX(ResolveApp(g_layoutItems[hover])) &&
                          InRect(ClipDeleteRect(CellAtIn(g_layout, g_scroll, hover).highlight), (float)x, (float)y) ? hover : -1;
                 if (xh != g_clipXHover) { g_clipXHover = xh; Render(); }
