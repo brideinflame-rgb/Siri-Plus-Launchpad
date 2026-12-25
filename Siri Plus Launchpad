@@ -169,7 +169,7 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 - Pictures show their thumbnail and size in the list.
 - Click an item to copy it again, or **drag it out** of the launcher and drop it where you want it: text goes in as text; a picture goes in as a picture (Paint, Word, chats) or as a PNG file (a folder, the desktop, a browser upload). Floating and Original Siri leave the rest of the screen free for this; Window and Fullscreen cover it.
 - Turning the category off also stops monitoring and clears the history.
-- **Drop shelf** (off by default, *Search → Clipboard → Drop shelf*): drag files, folders, text or a picture from any program to the **top center of the screen** (or **shake** it from side to side while dragging, if chosen in *How the Drop shelf opens*: then the shelf opens right under the mouse) and a shelf comes out of the top edge, as a floating **pill** (default) or a **notch** (*Drop shelf look*), drawn with the Siri's theme (glass with live blur, backlight, chrome edge) or a theme of its own (*Drop shelf theme*), with the colors you pick for each part (green and red by default). Its **left part keeps** what you drop; its **right part deletes** it: files go to the **Recycle Bin** (with Windows' own confirmation, if it's on), and a row dragged out of the launcher just leaves its list. It shows up at the top of the Clipboard category under **Drop**: drag it out again into any program, right-click → **Preview** on a picture (or a video: it plays, with its sound; a click on it pauses, its speaker button mutes it) to see it larger in a card under the bar (its X closes it; the other button, or a click on the picture, opens it in its app), click a file to open it, a text to copy it, **×** removes it, right-click → **Clear the Drop**. Files are kept **where they are** (nothing is copied or moved; one that is deleted or moved leaves the Drop); texts and pictures are kept by the mod, pictures as PNG files in your user's folder. The Drop is remembered after restarting. The strip at the top only takes drags while a mouse button is held, so clicks there reach the window under it. With **Mac OS 27 Finder Bar** and its desktops dots in the center of the bar, drag onto **the dots** instead: the shelf comes out of them and opens right under the bar (dropping on the dots themselves keeps it).
+- **Drop shelf** (off by default, *Search → Clipboard → Drop shelf*): drag files, folders, text or a picture from any program to the **top center of the screen** (or **shake** it from side to side while dragging, if chosen in *How the Drop shelf opens*: then the shelf opens right under the mouse) and a shelf comes out of the top edge, as a floating **pill** (default) or a **notch** (*Drop shelf look*), drawn with the Siri's theme (glass with live blur, backlight, chrome edge) or a theme of its own (*Drop shelf theme*), with the colors you pick for each part (green and red by default). Its **left part keeps** what you drop; its **right part deletes** it: files go to the **Recycle Bin** (with Windows' own confirmation, if it's on), and a row dragged out of the launcher just leaves its list. It shows up at the top of the Clipboard category under **Drop**: drag it out again into any program, right-click → **Preview** on a picture (or a video: it plays, with its sound; a click on it pauses, its speaker button mutes it) to see it larger in a card under the bar (its X closes it; the other button, or a click on the picture, opens it in its app), click a file to open it, a text to copy it, its **copy button** (or Ctrl+C) to copy it, files included, **×** removes it, right-click → **Clear the Drop**. Files are kept **where they are** (nothing is copied or moved; one that is deleted or moved leaves the Drop); texts and pictures are kept by the mod, pictures as PNG files in your user's folder. The Drop is remembered after restarting. The strip at the top only takes drags while a mouse button is held, so clicks there reach the window under it. With **Mac OS 27 Finder Bar** and its desktops dots in the center of the bar, drag onto **the dots** instead: the shelf comes out of them and opens right under the bar (dropping on the dots themselves keeps it).
 
 ## Apps and icons
 - **Search** apps by typing.
@@ -4949,8 +4949,8 @@ const CfgItem kCfgItems[] = {
      L"The Clipboard category keeps the texts and pictures you copy while the mod runs, in memory only (never saved to disk). Items that password managers mark as secret are skipped.\nClick an item to copy it again, or drag it out into any program. Right-click → Preview shows the whole text or the larger picture (Preview with: a click does it instead). Delete, or right-click, removes it; right-click → Clear clipboard empties everything.\nSearch → Clipboard: Items kept and How long a copy stays.",
      L"A categoria Área de transferência guarda os textos e imagens que você copia enquanto o mod roda, só na memória (nunca gravados no disco). Itens que gerenciadores de senha marcam como secretos ficam de fora.\nClique num item para copiá-lo de novo, ou arraste-o para qualquer programa. Clique direito → Pré-visualizar mostra o texto inteiro ou a imagem maior (Pré-visualizar com: um clique faz isso no lugar). Delete, ou o clique direito, remove; clique direito → Limpar área de transferência esvazia tudo.\nPesquisa → Área de transferência: Itens guardados e Por quanto tempo uma cópia fica.", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgInfo, L"#h.14", L"14. Drop shelf", L"14. Prateleira Drop",
-     L"Drag files, folders, text or a picture to the top center of the screen (or shake it while dragging, if chosen) and a shelf comes out: drop on the left part to keep it, on the right part to delete it (files go to the Recycle Bin).\nWith Mac OS 27 Finder Bar and its desktops dots in the center, drag onto the dots: the shelf opens under the bar.\nWhat you keep shows under Drop in the Clipboard category: drag it out again, click to open or copy, right-click → Preview to see it, × removes.\nSearch → Drop shelf, How the Drop shelf opens, Drop shelf look (pill or notch), Drop shelf theme and its two colors.",
-     L"Arraste arquivos, pastas, texto ou uma imagem até o centro do topo da tela (ou sacuda enquanto arrasta, se escolhido) e uma prateleira aparece: solte na parte esquerda para guardar, na direita para apagar (arquivos vão para a Lixeira).\nCom o Mac OS 27 Finder Bar e a cápsula das áreas de trabalho no centro, arraste até a cápsula: a prateleira abre abaixo da barra.\nO que você guarda aparece em Drop, na categoria Área de transferência: arraste de novo, clique para abrir ou copiar, clique direito → Pré-visualizar para ver, × remove.\nPesquisa → Prateleira Drop, Como a prateleira Drop abre, Formato da prateleira Drop (pílula ou notch), Tema da prateleira Drop e suas duas cores.", 0, 0, 0, nullptr, nullptr, 0},
+     L"Drag files, folders, text or a picture to the top center of the screen (or shake it while dragging, if chosen) and a shelf comes out: drop on the left part to keep it, on the right part to delete it (files go to the Recycle Bin).\nWith Mac OS 27 Finder Bar and its desktops dots in the center, drag onto the dots: the shelf opens under the bar.\nWhat you keep shows under Drop in the Clipboard category: drag it out again, click to open or copy, the copy button copies it (files too, to paste them in a folder or a chat), right-click → Preview to see it, × removes.\nSearch → Drop shelf, How the Drop shelf opens, Drop shelf look (pill or notch), Drop shelf theme and its two colors.",
+     L"Arraste arquivos, pastas, texto ou uma imagem até o centro do topo da tela (ou sacuda enquanto arrasta, se escolhido) e uma prateleira aparece: solte na parte esquerda para guardar, na direita para apagar (arquivos vão para a Lixeira).\nCom o Mac OS 27 Finder Bar e a cápsula das áreas de trabalho no centro, arraste até a cápsula: a prateleira abre abaixo da barra.\nO que você guarda aparece em Drop, na categoria Área de transferência: arraste de novo, clique para abrir ou copiar, o botão de copiar copia (arquivos também, para colar numa pasta ou num chat), clique direito → Pré-visualizar para ver, × remove.\nPesquisa → Prateleira Drop, Como a prateleira Drop abre, Formato da prateleira Drop (pílula ou notch), Tema da prateleira Drop e suas duas cores.", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgGroup, L"#h.g5", L"Voice", L"Voz", nullptr, nullptr, 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgInfo, L"#h.15", L"15. Turn the voice on", L"15. Ligar a voz",
      L"Search → Voice search puts a microphone at the end of the bar, in the place of the ⋯ button (from then on, right-click the microphone to reach the settings: it turns into a gear). Speech recognition chooses who writes what you say:\n• AI with your key (recommended): the mod records and an AI service of your choice writes it, any phrase.\n• Windows voice typing: Windows' own dictation (Win+H), with its own panel.",
@@ -6679,6 +6679,8 @@ UINT g_rxSerial, g_wgSerial, g_pvSerial;
 [[clang::no_destroy]] std::wstring g_rowExpandPath;  // the file shown under it
 D2D1_RECT_F g_rowPillRect;   // its "Open" pill as last drawn (empty: none)
 bool g_rowPillHot;
+D2D1_RECT_F g_rowCopyRect;   // and its "Copy" one, for a file of the Drop
+bool g_rowCopyHot;
 // A second click on a preview, soon enough after the first: a double click (opens the file)
 bool PreviewDoubleClick() {
     static DWORD last;
@@ -6689,6 +6691,30 @@ bool PreviewDoubleClick() {
 }
 void Close();
 void CopyText(const std::wstring& text);
+// A file put on the clipboard, as Explorer's Copy does (pasted in folders, chats, e-mails...)
+bool CopyFileToClipboard(const std::wstring& path) {
+    if (GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES) return false;   // (deleted or moved)
+    size_t bytes = sizeof(DROPFILES) + (path.size() + 2) * sizeof(WCHAR);
+    HGLOBAL mem = GlobalAlloc(GMEM_MOVEABLE | GMEM_ZEROINIT, bytes);
+    if (!mem) return false;
+    auto* d = (DROPFILES*)GlobalLock(mem);
+    if (!d) { GlobalFree(mem); return false; }
+    d->pFiles = sizeof(DROPFILES);
+    d->fWide = TRUE;
+    memcpy((BYTE*)d + sizeof(DROPFILES), path.c_str(), path.size() * sizeof(WCHAR));
+    GlobalUnlock(mem);
+    if (!OpenClipboard(g_wnd)) { GlobalFree(mem); return false; }
+    EmptyClipboard();
+    bool ok = SetClipboardData(CF_HDROP, mem) != nullptr;
+    if (!ok) GlobalFree(mem);
+    CloseClipboard();
+    return ok;
+}
+// Copied from a preview, or from its row: the launcher closes, ready to paste
+void CopyPreviewedFile(const std::wstring& path) {
+    if (CopyFileToClipboard(path)) Close(); else MessageBeep(MB_OK);
+}
+bool IsDropFile(const std::wstring& path);   // a file kept in the Drop: its preview has a Copy pill too
 void OpenPreviewedFile(const std::wstring& path) {
     std::wstring p = path;   // (closing clears it)
     if (IsPreviewCopy(p)) {   // a copy: back on the clipboard
@@ -11344,6 +11370,13 @@ D2D1_RECT_F OpenPillRect(const D2D1_RECT_F& pic, float s) {
     if (pic.right - pic.left < w + 2 * m || pic.bottom - pic.top < h + 2 * m) return D2D1::RectF(0, 0, 0, 0);   // (too small a picture)
     return D2D1::RectF(pic.right - m - w, pic.top + m, pic.right - m, pic.top + m + h);
 }
+// Beside it, "Copy", for a file of the Drop (none where the picture is too narrow for both)
+D2D1_RECT_F CopyPillRect(const D2D1_RECT_F& pic, float s, const std::wstring& path) {
+    D2D1_RECT_F open = OpenPillRect(pic, s);
+    float step = open.right - open.left + std::round(8 * s);
+    if (open.right <= open.left || open.left - step < pic.left + std::round(10 * s) || !IsDropFile(path)) return D2D1::RectF(0, 0, 0, 0);
+    return D2D1::RectF(open.left - step, open.top, open.right - step, open.bottom);
+}
 // How bright the picture is under the pill (0 dark .. 1 bright); pixels: the picture as drawn in pic (any size)
 float PillBackdropLuma(const std::vector<UINT32>& px, int pw, int ph, const D2D1_RECT_F& pic, const D2D1_RECT_F& pill) {
     if (px.empty() || pw <= 0 || ph <= 0 || (size_t)pw * ph > px.size() || pic.right <= pic.left || pic.bottom <= pic.top) return 0.0f;
@@ -13708,6 +13741,7 @@ void DrawHistoryHeader(const Layout& L) {
 
 // Clipboard rows: the small X at the right end that removes that copy
 int g_clipXHover = -1;
+int g_clipCopyHover = -1;   // the copy button of something of the Drop
 std::wstring ClipWhen(const std::wstring& key);
 // A copied text's icon: a white sheet with its corner folded and lines of writing, as macOS shows it
 void DrawTextSheet(const D2D1_RECT_F& r, float opacity) {
@@ -13733,10 +13767,17 @@ D2D1_RECT_F ClipDeleteRect(const D2D1_RECT_F& row) {
     float s = g_layout.scale, cy = (row.top + row.bottom) / 2, d = std::round((g_siriTab == 2 ? 28 : 24) * s);
     return D2D1::RectF(row.right - 10 * s - d, cy - d / 2, row.right - 10 * s, cy + d / 2);
 }
+// Something of the Drop has both: copy, then the X
+D2D1_RECT_F ClipCopyRect(const D2D1_RECT_F& row) {
+    D2D1_RECT_F x = ClipDeleteRect(row);
+    float step = x.right - x.left + 6 * g_layout.scale;
+    return D2D1::RectF(x.left - step, x.top, x.right - step, x.bottom);
+}
 bool ClipRows() { return (g_siriTab == 2 || g_siriTab == 6) && g_openFolderIndex < 0 && g_layout.list; }
 // Rows with an X: a copy in the clipboard, or a phone notification
 // A copy of the history has a button that copies it again, as in Spotlight (right-click or Delete removes it); the rest, an X
 bool RowCopies(const App* a) { return a && a->kind == 2 && !IsDropItem(a->target); }
+bool RowDrop(const App* a) { return a && a->kind == 2 && IsDropItem(a->target); }
 bool RowHasX(const App* a) { return a && (a->kind == 2 || (a->kind == 8 && !a->key.empty())); }
 
 IDWriteTextLayout* LabelLayout(App& app, const D2D1_RECT_F& r) {
@@ -13799,7 +13840,7 @@ D2D1_RECT_F ResultRowRect(int i) {
     // Rows with an X (a copy, a notification): the highlight stops before the X, which is a button of its own
     if (g_openFolderIndex < 0 && g_layout.list && ClipRows() && i < (int)g_layoutItems.size() && g_layoutItems[i] >= 0 &&
         !IsFolderItem(g_layoutItems[i]) && RowHasX(ResolveApp(g_layoutItems[i])))
-        r.right = ClipDeleteRect(r).left - 6 * g_layout.scale;
+        r.right = (RowDrop(ResolveApp(g_layoutItems[i])) ? ClipCopyRect(r) : ClipDeleteRect(r)).left - 6 * g_layout.scale;
     return r;
 }
 int RowGlideGoal() {   // (the row Enter opens and the ones picked have their own, stronger highlight)
@@ -13976,14 +14017,24 @@ void DrawMainGrid(const Layout& L, const std::vector<int>& items, float scroll, 
                         D2D1_POINT_2F xc = D2D1::Point2F((x.left + x.right) / 2, (x.top + x.bottom) / 2);
                         float arm = 4 * s;
                         g_brush->SetColor(Fg((i == g_clipXHover ? 0.95f : i == g_hover ? 0.60f : 0.28f) * opacity));
-                        if (RowCopies(&app)) {   // two sheets: the front one filled, the edge of the one behind
+                        auto sheets = [&](D2D1_POINT_2F at, bool hot) {   // two sheets: the front one filled, the edge of the one behind
                             float w = 4.0f * s, h = 5.0f * s, off = 1.5f * s;
-                            g_brush->SetColor(Fg((i == g_clipXHover ? 1.0f : 0.85f) * opacity));
-                            D2D1_RECT_F front = D2D1::RectF(xc.x - w - off, xc.y - h + off, xc.x + w - off, xc.y + h + off);
+                            g_brush->SetColor(Fg((hot ? 1.0f : 0.85f) * opacity));
+                            D2D1_RECT_F front = D2D1::RectF(at.x - w - off, at.y - h + off, at.x + w - off, at.y + h + off);
                             g_target->FillRoundedRectangle(D2D1::RoundedRect(front, 1.6f * s, 1.6f * s), g_brush.Get());
                             float l = front.left + 3 * s, top = front.top - 2.4f * s, right = front.right + 2.6f * s, bottom = front.bottom - 3 * s;
                             g_target->DrawLine(D2D1::Point2F(l, top), D2D1::Point2F(right, top), g_brush.Get(), 1.3f * s);
                             g_target->DrawLine(D2D1::Point2F(right, top), D2D1::Point2F(right, bottom), g_brush.Get(), 1.3f * s);
+                        };
+                        if (RowDrop(&app)) {
+                            D2D1_RECT_F cp = ClipCopyRect(c.highlight);
+                            nameRect.right = std::min(nameRect.right, cp.left - 8 * s);
+                            Fill(cp, Fg((i == g_clipCopyHover ? 0.30f : 0.15f) * opacity), (cp.right - cp.left) / 2);
+                            sheets(D2D1::Point2F((cp.left + cp.right) / 2, (cp.top + cp.bottom) / 2), i == g_clipCopyHover);
+                            g_brush->SetColor(Fg((i == g_clipXHover ? 0.95f : i == g_hover ? 0.60f : 0.28f) * opacity));
+                        }
+                        if (RowCopies(&app)) {
+                            sheets(xc, i == g_clipXHover);
                         } else {
                         g_target->DrawLine(D2D1::Point2F(xc.x - arm, xc.y - arm), D2D1::Point2F(xc.x + arm, xc.y + arm), g_brush.Get(), 1.4f * s);
                         g_target->DrawLine(D2D1::Point2F(xc.x - arm, xc.y + arm), D2D1::Point2F(xc.x + arm, xc.y - arm), g_brush.Get(), 1.4f * s);
@@ -14099,6 +14150,8 @@ void DrawMainGrid(const Layout& L, const std::vector<int>& items, float scroll, 
                     float luma = g_rowIsVideo ? PillBackdropLuma(g_vid.pixels, g_vid.dw, g_vid.dh, pic, pr) : PillBackdropLuma(g_rxPixels, g_rxW, g_rxH, pic, pr);
                     DrawOpenPill(nullptr, nullptr, pr, s, g_rowPillHot, luma > 0.55f, IsPreviewCopy(g_rowExpandPath));
                     g_rowPillRect = pr;
+                    g_rowCopyRect = CopyPillRect(pic, s, g_rowExpandPath);
+                    DrawOpenPill(nullptr, nullptr, g_rowCopyRect, s, g_rowCopyHot, luma > 0.55f, true);
                 }
             }
             g_target->PopLayer();
@@ -16300,6 +16353,7 @@ int WidgetHit(float x, float y) {
     if (!(g_wg.kind == 1 && WeatherShort()) && InRect(WidgetButton(r, false, s), x, y)) return 1;
     if (g_wg.kind >= 2 && !IsPreviewCopy(g_wg.path) && InRect(WidgetButton(r, true, s), x, y)) return 2;
     if (g_wg.kind >= 2 && !(g_wg.kind == 3 && g_vid.doc) && InRect(OpenPillRect(WidgetPicture(r, s), s), x, y)) return 6;   // "Open"
+    if (g_wg.kind >= 2 && !(g_wg.kind == 3 && g_vid.doc) && InRect(CopyPillRect(WidgetPicture(r, s), s, g_wg.path), x, y)) return 7;   // "Copy"
     if (g_wg.kind == 3 && InRect(VideoMuteRect(WidgetPicture(r, s), s), x, y)) return 5;   // the sound
     if (g_wg.kind >= 2 && InRect(WidgetPicture(r, s), x, y)) return 3;
     return InRect(r, x, y) ? 4 : 0;
@@ -17280,6 +17334,7 @@ void DrawSiriWidget(const Layout& L) {
                 D2D1_RECT_F pr = OpenPillRect(pic, s);
                 float luma = g_wg.kind == 3 ? PillBackdropLuma(g_vid.pixels, g_vid.dw, g_vid.dh, pic, pr) : PillBackdropLuma(g_wg.pixels, g_wg.pw, g_wg.ph, pic, pr);
                 DrawOpenPill(nullptr, nullptr, pr, s, hover == 6, luma > 0.55f, IsPreviewCopy(g_wg.path));
+                DrawOpenPill(nullptr, nullptr, CopyPillRect(pic, s, g_wg.path), s, hover == 7, luma > 0.55f, true);
             }
             g_target->PopLayer();
         }
@@ -18256,6 +18311,7 @@ bool GlidesPending() {
            g_powerGlide.Pending(g_powerPillHover);
 }
 void Render() {
+    g_rowCopyRect = D2D1::RectF(0, 0, 0, 0);
     g_rowPillRect = D2D1::RectF(0, 0, 0, 0);   // (drawn again if still there)
     UpdateRowExpand();
     if (g_rowIsVideo && g_rowExpandIdx >= 0) { g_rxW = g_vid.dw; g_rxH = g_vid.dh; }   // (its size comes with the video)
@@ -19335,6 +19391,7 @@ bool StartQuickStatus(const std::wstring& target) {
 }
 
 void SetSiriTab(int tab);
+void CopyDropItem(const std::wstring& key);
 bool g_launchByClick;   // the item was clicked (not Enter, not Ctrl+digit)
 bool PreviewClipItem(const std::wstring& item);
 std::wstring ClipPreviewPath(const std::wstring& key);
@@ -20136,6 +20193,16 @@ bool ToggleRowVideo(const std::wstring& key, const std::wstring& path);
 bool PreviewFile(const std::wstring& key, const std::wstring& path);
 bool StartVideoWidget(const std::wstring& path);
 bool IsVideoFile(const std::wstring& path);
+bool IsDropFile(const std::wstring& path) {
+    for (auto& d : g_dropItems) if (d.type != 1 && !_wcsicmp(d.value.c_str(), path.c_str())) return true;
+    return false;
+}
+void CopyDropItem(const std::wstring& key) {
+    DropItem* d = FindDropItem(key);
+    if (!d) return;
+    std::wstring value = d->value;
+    if (d->type == 1) { CopyText(value); Close(); } else CopyPreviewedFile(value);
+}
 void OpenDropItem(const std::wstring& key) {
     DropItem* d = FindDropItem(key);
     if (!d) return;
@@ -21598,6 +21665,7 @@ void DrawPreview() {
             if (!g_vid.doc) {
                 D2D1_RECT_F pr = OpenPillRect(pic, s);
                 DrawOpenPill(rt, br, pr, s, g_pv.hover == 5, PillBackdropLuma(g_vid.pixels, g_vid.dw, g_vid.dh, pic, pr) > 0.55f);
+                DrawOpenPill(rt, br, CopyPillRect(pic, s, g_pv.path), s, g_pv.hover == 6, PillBackdropLuma(g_vid.pixels, g_vid.dw, g_vid.dh, pic, pr) > 0.55f, true);
             }
             rt->PopLayer();
         }
@@ -21615,6 +21683,7 @@ void DrawPreview() {
             {
                 D2D1_RECT_F pr = OpenPillRect(pic, s);
                 DrawOpenPill(rt, br, pr, s, g_pv.hover == 5, PillBackdropLuma(g_pv.pixels, g_pv.pw, g_pv.ph, pic, pr) > 0.55f, IsPreviewCopy(g_pv.path));
+                DrawOpenPill(rt, br, CopyPillRect(pic, s, g_pv.path), s, g_pv.hover == 6, PillBackdropLuma(g_pv.pixels, g_pv.pw, g_pv.ph, pic, pr) > 0.55f, true);
             }
             rt->PopLayer();
             rt->DrawRoundedRectangle(D2D1::RoundedRect(pic, 14 * s, 14 * s), (br->SetColor(D2D1::ColorF(1, 1, 1, 0.12f)), br), 1.0f * s);
@@ -21640,6 +21709,7 @@ int PreviewHit(POINT client) {
     if (!IsPreviewCopy(g_pv.path) && InRect(D2D1::RectF(card.right - 16 * s - bd, by - 4 * s, card.right - 8 * s, by + bd + 4 * s), x, y)) return 2;
     float ix = (card.left + card.right - g_pv.pw) / 2, iy = card.top + g.head;
     if (!(g_pv.video && g_vid.doc) && InRect(OpenPillRect(D2D1::RectF(ix, iy, ix + g_pv.pw, iy + g_pv.ph), s), x, y)) return 5;   // "Open"
+    if (!(g_pv.video && g_vid.doc) && InRect(CopyPillRect(D2D1::RectF(ix, iy, ix + g_pv.pw, iy + g_pv.ph), s, g_pv.path), x, y)) return 6;   // "Copy"
     if (g_pv.video && InRect(VideoMuteRect(D2D1::RectF(ix, iy, ix + g_pv.pw, iy + g_pv.ph), s), x, y)) return 4;   // the sound
     if (InRect(D2D1::RectF(ix, iy, ix + g_pv.pw, iy + g_pv.ph), x, y)) return 3;
     return 0;
@@ -21698,6 +21768,7 @@ LRESULT CALLBACK PreviewWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             if (h == 1) ClosePreview();
             else if (h == 4) VideoToggleMute();
             else if (h == 5) OpenPreviewInApp();
+            else if (h == 6) { std::wstring path = g_pv.path; ClosePreview(true); CopyPreviewedFile(path); }
             else if (h == 3 && g_pv.video && !g_vid.doc) VideoTogglePause();
             else if (h == 3 && !PreviewDoubleClick()) {}   // (a look: a double click on it opens the file)
             else if (h == 2 || h == 3) OpenPreviewInApp();
@@ -22723,6 +22794,7 @@ void OnKeyDown(WPARAM key) {
     // Clipboard: Ctrl+C copies the row chosen with the arrows, Delete removes it (the text typed comes first when it is being edited)
     if (g_siriTab == 2 && g_openFolderIndex < 0 && !QueryHasSelection() && g_selected >= 0 && g_selected < (int)g_layoutItems.size())
         if (const App* a = ResolveApp(g_layoutItems[g_selected]); a && a->kind == 2) {
+            if (ctrlDown && (key == 'C' || key == 'c') && RowDrop(a)) { CopyDropItem(a->target); return; }
             if (ctrlDown && (key == 'C' || key == 'c') && RowCopies(a)) { LaunchApp(g_layoutItems[g_selected]); return; }
             if (key == VK_DELETE && g_query.empty()) { std::wstring gone = a->target; RemoveClipItem(gone); return; }
         }
@@ -28392,6 +28464,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
                 bool ch = HitClear((float)x, (float)y);
                 if (ch != g_clearHover) { g_clearHover = ch; Render(); }
                 if (bool rp = InRect(g_rowPillRect, (float)x, (float)y); rp != g_rowPillHot) { g_rowPillHot = rp; Render(); }
+                if (bool rc = InRect(g_rowCopyRect, (float)x, (float)y); rc != g_rowCopyHot) { g_rowCopyHot = rc; Render(); }
                 if (g_wg.active && g_wg.phase == 1) {   // the widget's buttons light up under the mouse
                     static int lastWidgetHover = -1;
                     int wh = WidgetHit((float)x, (float)y);
@@ -28412,7 +28485,9 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
                 if (hover != g_hover) { g_hover = hover; StartFrames(); }
                 int xh = ClipRows() && hover >= 0 && hover < (int)g_layoutItems.size() && RowHasX(ResolveApp(g_layoutItems[hover])) &&
                          InRect(ClipDeleteRect(CellAtIn(g_layout, g_scroll, hover).highlight), (float)x, (float)y) ? hover : -1;
-                if (xh != g_clipXHover) { g_clipXHover = xh; Render(); }
+                int cp = ClipRows() && hover >= 0 && hover < (int)g_layoutItems.size() && RowDrop(ResolveApp(g_layoutItems[hover])) &&
+                         InRect(ClipCopyRect(CellAtIn(g_layout, g_scroll, hover).highlight), (float)x, (float)y) ? hover : -1;
+                if (xh != g_clipXHover || cp != g_clipCopyHover) { g_clipXHover = xh; g_clipCopyHover = cp; Render(); }
             }
             return 0;
         }
@@ -28429,7 +28504,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             if (g_menu.open && g_menu.hover >= 0) { g_menu.hover = -1; Render(); }
             // The mouse left the launcher (or crossed a see-through gap): the categories menu closes if it really went away
             if (g_menu.open && g_menu.category && !g_menu.keyboard) SetTimer(hwnd, kTimerMenuLeave, 120, nullptr);
-            g_clipXHover = -1;
+            g_clipXHover = g_clipCopyHover = -1;
             if (g_hover >= 0) { g_hover = -1; Render(); } return 0;
         case WM_LBUTTONDOWN: {
             if (g_closing) return 0;
@@ -28442,7 +28517,8 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
                 if (mx >= x0 && mx < x0 + g_rxW && my >= top && my < top + g_rxH + 2 * L.scale && my < L.viewBottom) {
                     g_ignoreUp = true;
                     D2D1_RECT_F pic = D2D1::RectF(x0, top + 2 * L.scale, x0 + g_rxW, top + 2 * L.scale + g_rxH);
-                    if (InRect(g_rowPillRect, mx, my) && !g_rowExpandPath.empty()) OpenPreviewedFile(g_rowExpandPath);   // its "Open" pill
+                    if (InRect(g_rowCopyRect, mx, my) && IsDropFile(g_rowExpandPath)) { std::wstring path = g_rowExpandPath; CopyPreviewedFile(path); }
+                    else if (InRect(g_rowPillRect, mx, my) && !g_rowExpandPath.empty()) OpenPreviewedFile(g_rowExpandPath);   // its "Open" pill
                     else if (g_rowIsVideo && !g_vid.doc) {   // a video: pause / play, or its sound
                         if (InRect(VideoMuteRect(pic, L.scale), mx, my)) VideoToggleMute(); else VideoTogglePause();
                     } else if (PreviewDoubleClick() && !g_rowExpandPath.empty()) OpenPreviewedFile(g_rowExpandPath);   // (a look; a double click opens it)
@@ -28460,6 +28536,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
                 }
                 else if (hit == 4) {}   // (the card itself)
                 else if (hit == 5) VideoToggleMute();
+                else if (hit == 7) { std::wstring path = g_wg.path; CopyPreviewedFile(path); }
                 else if (hit == 3 && g_wg.kind == 3 && !g_vid.doc) VideoTogglePause();
                 else if (hit == 3 && !PreviewDoubleClick()) {}   // (a look: a double click opens it)
                 else if (hit == 2 || hit == 3 || hit == 6) {
@@ -28601,6 +28678,12 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             }
             if (ClipRows()) {
                 int idx = ItemAt(x, y);
+                if (idx >= 0 && RowDrop(ResolveApp(g_layoutItems[idx])) && InRect(ClipCopyRect(CellAtIn(g_layout, g_scroll, idx).highlight), (float)x, (float)y)) {
+                    g_clipCopyHover = -1;
+                    g_ignoreUp = true;
+                    CopyDropItem(ResolveApp(g_layoutItems[idx])->target);
+                    return 0;
+                }
                 if (idx >= 0 && RowHasX(ResolveApp(g_layoutItems[idx])) && InRect(ClipDeleteRect(CellAtIn(g_layout, g_scroll, idx).highlight), (float)x, (float)y)) {
                     App* a = ResolveApp(g_layoutItems[idx]);
                     g_clipXHover = -1;
