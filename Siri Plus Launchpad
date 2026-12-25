@@ -169,7 +169,7 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 - Pictures show their thumbnail and size in the list.
 - Click an item to copy it again, or **drag it out** of the launcher and drop it where you want it: text goes in as text; a picture goes in as a picture (Paint, Word, chats) or as a PNG file (a folder, the desktop, a browser upload). Floating and Original Siri leave the rest of the screen free for this; Window and Fullscreen cover it.
 - Turning the category off also stops monitoring and clears the history.
-- **Drop shelf** (off by default, *Search → Clipboard → Drop shelf*): drag files, folders, text or a picture from any program to the **top center of the screen** (or **shake** it from side to side while dragging, if chosen in *How the Drop shelf opens*: then the shelf opens right under the mouse) and a shelf comes out of the top edge, as a floating **pill** (default) or a **notch** (*Drop shelf look*), drawn with the Siri's theme (glass with live blur, backlight, chrome edge) or a theme of its own (*Drop shelf theme*), with the colors you pick for each part (green and red by default). Its **left part keeps** what you drop; its **right part deletes** it: files go to the **Recycle Bin** (with Windows' own confirmation, if it's on), and a row dragged out of the launcher just leaves its list. It shows up at the top of the Clipboard category under **Drop**: drag it out again into any program, right-click → **Preview** on a picture (or a video: it plays, with its sound; a click on it pauses, its speaker button mutes it) to see it larger in a card under the bar (its X closes it; the other button, or a click on the picture, opens it in its app), click a file to open it, a text to copy it, its **copy button** (or Ctrl+C) to copy it, files included, **×** removes it, right-click → **Clear the Drop**. Files are kept **where they are** (nothing is copied or moved; one that is deleted or moved leaves the Drop); texts and pictures are kept by the mod, pictures as PNG files in your user's folder. The Drop is remembered after restarting. The strip at the top only takes drags while a mouse button is held, so clicks there reach the window under it. With **Mac OS 27 Finder Bar** and its desktops dots in the center of the bar, drag onto **the dots** instead: the shelf comes out of them and opens right under the bar (dropping on the dots themselves keeps it).
+- **Drop shelf** (off by default, *Search → Clipboard → Drop shelf*): drag files, folders, text or a picture from any program to the **top center of the screen** (or **shake** it from side to side while dragging, if chosen in *How the Drop shelf opens*: then the shelf opens right under the mouse) and a shelf comes out of the top edge, as a floating **pill** (default) or a **notch** (*Drop shelf look*), drawn with the Siri's theme (glass with live blur, backlight, chrome edge) or a theme of its own (*Drop shelf theme*), with the colors you pick for each part (green and red by default). Its **left part keeps** what you drop; its **right part deletes** it: files go to the **Recycle Bin** (with Windows' own confirmation, if it's on), and a row dragged out of the launcher just leaves its list. It shows up at the top of the Clipboard category under **Drop**: drag it out again into any program, right-click → **Preview** on a picture (or a video: it plays, with its sound; a click on it pauses, its speaker button mutes it) to see it larger in a card under the bar (its X closes it; the other button, or a click on the picture, opens it in its app), click a file to open it, a text to copy it, its **copy button** to copy it, files included, **×** removes it, right-click → **Clear the Drop**. Files are kept **where they are** (nothing is copied or moved; one that is deleted or moved leaves the Drop); texts and pictures are kept by the mod, pictures as PNG files in your user's folder. The Drop is remembered after restarting. The strip at the top only takes drags while a mouse button is held, so clicks there reach the window under it. With **Mac OS 27 Finder Bar** and its desktops dots in the center of the bar, drag onto **the dots** instead: the shelf comes out of them and opens right under the bar (dropping on the dots themselves keeps it).
 
 ## Apps and icons
 - **Search** apps by typing.
@@ -15995,10 +15995,11 @@ bool WindowsLocation(double& lat, double& lon) {
     return false;
 }
 // The place asked among Photon's answers (GeoJSON): the one with that very name, a city before a district or a farm; one
-// under another name ("Nova York": New York) only if it is a city, and never one with no name
-bool PhotonPlace(const std::string& j, const std::wstring& asked, std::wstring& place, double& lat, double& lon) {
+// under another name ("Nova York": New York) only if it is a city, one that only begins with it ("São Paulo de Olivença")
+// after all of those, and never one with no name. How good it is: 0 none, 4 or more that very name
+int PhotonPlace(const std::string& j, const std::wstring& asked, std::wstring& place, double& lat, double& lon) {
     size_t at = j.find("\"features\"");
-    if (at == std::string::npos || (at = j.find('[', at)) == std::string::npos) return false;
+    if (at == std::string::npos || (at = j.find('[', at)) == std::string::npos) return 0;
     std::wstring want = SpokenKey(asked.substr(0, asked.find(L',')));
     int best = 0, depth = 0;
     bool text = false;
@@ -16018,6 +16019,7 @@ bool PhotonPlace(const std::string& j, const std::wstring& asked, std::wstring& 
             JsonString(one, "type", one.find("\"properties\"") == std::string::npos ? 0 : one.find("\"properties\""), type);
             bool same = SpokenKey(name) == want, city = kind == L"city" || kind == L"town" || kind == L"municipality" || type == L"city";
             int score = (same ? 4 : 0) + (city ? 2 : 0) + (kind == L"city" ? 1 : 0);
+            if (!same && score && SpokenKey(name).starts_with(want)) score = 1;
             if ((!same && !city) || score <= best) continue;   // (as good as one before: that one, the best known)
             best = score;
             lon = where[0]; lat = where[1];
@@ -16025,7 +16027,24 @@ bool PhotonPlace(const std::string& j, const std::wstring& asked, std::wstring& 
             if (JsonString(one, "country", 0, country) && !country.empty()) place += L", " + country;
         }
     }
-    return best > 0;
+    return best;
+}
+// Brazil's capitals and a few large cities: known here, for when Open-Meteo's place search doesn't answer (its names are
+// shared by many villages, farms and other cities)
+bool KnownCity(const std::wstring& asked, bool portuguese, std::wstring& place, double& lat, double& lon) {
+    static const struct { PCWSTR name; float lat, lon; } kCities[] = {
+        {L"São Paulo", -23.55f, -46.64f}, {L"Rio de Janeiro", -22.91f, -43.18f}, {L"Brasília", -15.78f, -47.93f}, {L"Salvador", -12.98f, -38.49f},
+        {L"Fortaleza", -3.72f, -38.54f}, {L"Belo Horizonte", -19.92f, -43.94f}, {L"Manaus", -3.10f, -60.02f}, {L"Curitiba", -25.43f, -49.27f},
+        {L"Recife", -8.05f, -34.88f}, {L"Goiânia", -16.68f, -49.25f}, {L"Belém", -1.46f, -48.50f}, {L"Porto Alegre", -30.03f, -51.23f},
+        {L"São Luís", -2.53f, -44.30f}, {L"Maceió", -9.67f, -35.74f}, {L"Campo Grande", -20.44f, -54.65f}, {L"Natal", -5.79f, -35.21f},
+        {L"Teresina", -5.09f, -42.80f}, {L"João Pessoa", -7.12f, -34.86f}, {L"Aracaju", -10.91f, -37.07f}, {L"Cuiabá", -15.60f, -56.10f},
+        {L"Porto Velho", -8.76f, -63.90f}, {L"Florianópolis", -27.60f, -48.55f}, {L"Macapá", 0.04f, -51.07f}, {L"Rio Branco", -9.97f, -67.81f},
+        {L"Vitória", -20.32f, -40.34f}, {L"Boa Vista", 2.82f, -60.67f}, {L"Palmas", -10.17f, -48.33f}, {L"Campinas", -22.91f, -47.06f},
+        {L"Guarulhos", -23.46f, -46.53f}, {L"Santos", -23.96f, -46.33f}};
+    std::wstring want = SpokenKey(asked);   // (with a state or country after it, "Santos, Portugal", it is looked for)
+    for (auto& k : kCities)
+        if (SpokenKey(k.name) == want) { place = std::wstring(k.name) + (portuguese ? L", Brasil" : L", Brazil"); lat = k.lat; lon = k.lon; return true; }
+    return false;
 }
 struct WeatherJob { std::wstring city; bool portuguese; UINT gen; int day; };
 struct WeatherResult { WeatherInfo info; UINT gen; };
@@ -16048,10 +16067,22 @@ DWORD WINAPI WeatherThread(void* param) {
             found = true;
             JsonString(j, "name", at, w.place);
             if (JsonString(j, "country", at, country) && !country.empty()) w.place += L", " + country;
+        } else if (KnownCity(job->city, job->portuguese, w.place, lat, lon)) {
+            found = true;
+            Wh_Log(L"Weather: place known here (%ls)", w.place.c_str());
         } else if (!netcancel::g_quit) {
             // Open-Meteo's place search didn't answer, refused or doesn't know it: Photon (komoot, OpenStreetMap's places, free)
-            std::string p = HttpGet(L"photon.komoot.io", L"/api/?limit=10&osm_tag=place&q=" + UrlEncode(job->city));
-            if (PhotonPlace(p, job->city, w.place, lat, lon)) {
+            // Cities first (many are kept there as areas, not as "place"); without that very name, any kind of place
+            std::string p = HttpGet(L"photon.komoot.io", L"/api/?limit=10&layer=city&q=" + UrlEncode(job->city));
+            int good = PhotonPlace(p, job->city, w.place, lat, lon);
+            if (good < 4 && !netcancel::g_quit) {
+                std::string p2 = HttpGet(L"photon.komoot.io", L"/api/?limit=10&osm_tag=place&q=" + UrlEncode(job->city));
+                std::wstring place;
+                double la = 0, lo = 0;
+                if (int other = PhotonPlace(p2, job->city, place, la, lo); other > good) { good = other; w.place = place; lat = la; lon = lo; }
+                if (p.empty()) p = p2;
+            }
+            if (good > 0) {
                 found = true;
                 Wh_Log(L"Weather: place from Photon (%ls)", w.place.c_str());
             } else if (!p.empty()) j = p;   // (it answered, without the place: "couldn't find")
@@ -22794,7 +22825,6 @@ void OnKeyDown(WPARAM key) {
     // Clipboard: Ctrl+C copies the row chosen with the arrows, Delete removes it (the text typed comes first when it is being edited)
     if (g_siriTab == 2 && g_openFolderIndex < 0 && !QueryHasSelection() && g_selected >= 0 && g_selected < (int)g_layoutItems.size())
         if (const App* a = ResolveApp(g_layoutItems[g_selected]); a && a->kind == 2) {
-            if (ctrlDown && (key == 'C' || key == 'c') && RowDrop(a)) { CopyDropItem(a->target); return; }
             if (ctrlDown && (key == 'C' || key == 'c') && RowCopies(a)) { LaunchApp(g_layoutItems[g_selected]); return; }
             if (key == VK_DELETE && g_query.empty()) { std::wstring gone = a->target; RemoveClipItem(gone); return; }
         }
@@ -24082,6 +24112,29 @@ HRESULT SetMicrophone(ISpRecognizer* rec, IUnknown* fallback) {
     Wh_Log(L"Hey Siri: Windows' default microphone%ls%ls", caps.szPname[0] ? L" (for calls: " : L"", caps.szPname[0] ? (std::wstring(caps.szPname) + L")").c_str() : L"");
     return rec->SetInput(fallback, TRUE);
 }
+// The microphone recorded for a third of a second, and thrown away. true: told to stop meanwhile
+bool WakeMicrophone(HANDLE stop) {
+    WAVEFORMATEX f{};
+    f.wFormatTag = WAVE_FORMAT_PCM; f.nChannels = 1; f.nSamplesPerSec = 16000; f.wBitsPerSample = 16; f.nBlockAlign = 2; f.nAvgBytesPerSec = 32000;
+    HWAVEIN in = nullptr;
+    UINT device = quickaudio::CommsWaveIn();
+    if (waveInOpen(&in, device, &f, 0, 0, CALLBACK_NULL | (device == WAVE_MAPPER ? 0 : WAVE_MAPPED)) != MMSYSERR_NOERROR) {
+        Wh_Log(L"Hey Siri: the microphone could not be woken");
+        return false;
+    }
+    std::vector<short> data(16000);
+    WAVEHDR h{};
+    h.lpData = (LPSTR)data.data(); h.dwBufferLength = (DWORD)(data.size() * 2);
+    waveInPrepareHeader(in, &h, sizeof(h));
+    waveInAddBuffer(in, &h, sizeof(h));
+    waveInStart(in);
+    bool stopped = WaitForSingleObject(stop, 350) == WAIT_OBJECT_0;
+    waveInReset(in);
+    Wh_Log(L"Hey Siri: microphone woken (%u bytes came)", h.dwBytesRecorded);
+    waveInUnprepareHeader(in, &h, sizeof(h));
+    waveInClose(in);
+    return stopped;
+}
 // Listens until stopped; true: its audio stopped or stalled, to be started again
 bool Listen(HANDLE stop) {
     HRESULT hr;
@@ -24142,16 +24195,20 @@ bool Listen(HANDLE stop) {
     }
     // Events; every 20 s a look at the audio: when it stopped or stalls (the microphone went away or another program
     // took it), the listener starts again
+    // First the microphone is opened for a moment as the button does: seen, one that gave the recognizer nothing until then
+    if (WakeMicrophone(stop)) { rec->SetRecoState(SPRST_INACTIVE); return false; }
     HANDLE waits[2] = {stop, ctx->GetNotifyEventHandle()};
     ULONGLONG lastPos = 0;
+    bool looked = false;
     int sounds = 0, others = 0;
     for (;;) {
-        DWORD w = WaitForMultipleObjects(2, waits, FALSE, 20000);
+        DWORD w = WaitForMultipleObjects(2, waits, FALSE, looked ? 20000 : 4000);   // (the first look comes soon)
         if (w == WAIT_OBJECT_0 || w == WAIT_FAILED) break;   // (turned off)
         if (w == WAIT_TIMEOUT) {
             SPRECOGNIZERSTATUS st{};
             if (SUCCEEDED(rec->GetStatus(&st))) {
-                bool stalled = st.AudioStatus.State != SPAS_RUN || (lastPos && st.AudioStatus.CurDevicePos == lastPos);
+                bool stalled = st.AudioStatus.State != SPAS_RUN || st.AudioStatus.CurDevicePos == lastPos;   // (still at 0: it never started)
+                looked = true;
                 if (stalled) {
                     Wh_Log(L"Hey Siri: the microphone's audio %ls: listening again", st.AudioStatus.State != SPAS_RUN ? L"stopped" : L"stalled");
                     rec->SetRecoState(SPRST_INACTIVE);
@@ -24556,9 +24613,17 @@ void UpdateCategoryHotkeys() {
 void StartVoice();
 void ToggleVoice();
 bool VoiceShown();
+void CfgCommitEdit();
+void CfgAbort();
 void OnVoiceShortcut() {
     if (!g_settings.voiceSearch) return;
     if (g_shown && !g_closing && g_voiceListening) { ToggleVoice(); return; }
+    if (g_shown && g_cfg.active) {   // the settings are open (just turned on there, and tried): saved and closed, then it listens
+        if (g_alert.active) return;     // (a question, or the voice test, is on the screen)
+        if (!g_cfg.closing) CfgCommitEdit();
+        CfgAbort();
+        HideNow();
+    }
     if (!g_shown || g_closing) Open();
     // Listening at once, while the bar comes in (no wait for the animation: the first words aren't lost)
     g_voiceForce = true;
