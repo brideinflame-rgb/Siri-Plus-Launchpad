@@ -668,7 +668,7 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
     $name:pt-BR: "Desfoque atrás dos menus de contexto (%, 0 = nenhum)"
     $description: The icons and the window under a right-click menu are blurred. 100 = default, up to 200
     $description:pt-BR: "Os ícones e a janela sob um menu de clique direito ficam desfocados. 100 = padrão, até 200"
-  - menuSelection: glass
+  - menuSelection: color
     $name: "Selection in menus and results"
     $name:pt-BR: "Seleção nos menus e nos resultados"
     $description: How the item under the mouse is highlighted in the menus and in the search results. Colored and Frosted use the selection color
@@ -716,7 +716,7 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
     $name:pt-BR: "Temas Claro, Escuro e OLED: efeito vidro"
     $description: "Light on the top, the thickness of the glass at the edges and a beveled rim"
     $description:pt-BR: "Brilho no topo, a espessura do vidro nas bordas e uma borda chanfrada"
-  - glassButtons: true
+  - glassButtons: false
     $name: Glass buttons
     $name:pt-BR: Botões de vidro
     $description: "Buttons, tabs, shortcut keys, menu icons and the settings controls as clear polished glass"
@@ -2157,10 +2157,10 @@ struct Settings {
     int blurAmount = 60;
     int menuBlur = 100;            // blur behind context menus, % of the default
     int menuText = -1;             // text color: -1 automatic (clear glass: by the background), 0 white, 1 black
-    int menuSelection = 0;         // menus, item under the mouse: 0 glass, 1 solid color, 2 frosted color, 3 two colors blended
+    int menuSelection = 1;         // menus, item under the mouse: 0 glass, 1 solid color, 2 frosted color, 3 two colors blended
     D2D1_COLOR_F menuSelectionColor2 = D2D1::ColorF(0xB44BFF);
     D2D1_COLOR_F menuSelectionColor = D2D1::ColorF(0x447FEF);
-    bool glassButtons = true;      // buttons, tabs, keycaps, menu icons and the panel's controls as clear polished glass
+    bool glassButtons = false;     // buttons, tabs, keycaps, menu icons and the panel's controls as clear polished glass
     bool backlight = false;        // a colored glow around the bar, the box and the buttons
     D2D1_COLOR_F backlightColors[5] = {D2D1::ColorF(0x2F6BFF), D2D1::ColorF(0xB44BFF), D2D1::ColorF(0xFF4B8B), D2D1::ColorF(0xFFB020), D2D1::ColorF(0x20D3A0)};
     int backlightCount = 3;        // how many of those colors turn around the shape
@@ -5161,10 +5161,10 @@ const CfgDefault kCfgDefaults[] = {
     {L"appearance.blur", L"60"},
     {L"appearance.menuBlur", L"100"},
     {L"appearance.menuTextColor", L"auto"},
-    {L"appearance.menuSelection", L"glass"},
+    {L"appearance.menuSelection", L"color"},
     {L"appearance.menuSelectionColor2", L"#B44BFF"},
     {L"appearance.menuSelectionColor", L"#447FEF"},
-    {L"appearance.glassButtons", L"1"},
+    {L"appearance.glassButtons", L"0"},
     {L"appearance.backlight", L"0"},
     {L"appearance.backlightColors", L"3"},
     {L"appearance.backlightIntensity", L"70"},
@@ -11462,7 +11462,7 @@ void DrawCategoryMenu(const D2D1_RECT_F& r, float rad, float e) {
             if (plain) {}
             else if (g_settings.glassButtons) DrawGlassButton(key, 7 * s, 1.0f, onColor ? 1.3f : 0.9f, false);
             else Fill(key, onColor ? D2D1::ColorF(1, 1, 1, 0.18f) : Fg(0.08f), 7 * s);
-            g_brush->SetColor(MenuInk(onColor, plain ? 0.42f : 0.55f));
+            g_brush->SetColor(MenuInk(onColor, onColor ? 0.85f : plain ? 0.42f : 0.55f));
             g_target->DrawText(it.hint, (UINT32)wcslen(it.hint), g_keyFormat.Get(), key, g_brush.Get());
         }
         if (it.id == kMenuChatLast) {   // the last conversation: Siri's sphere, its title and how its answer starts
