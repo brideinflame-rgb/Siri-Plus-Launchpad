@@ -169,7 +169,7 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 - Pictures show their thumbnail and size in the list.
 - Click an item to copy it again, or **drag it out** of the launcher and drop it where you want it: text goes in as text; a picture goes in as a picture (Paint, Word, chats) or as a PNG file (a folder, the desktop, a browser upload). Floating and Original Siri leave the rest of the screen free for this; Window and Fullscreen cover it.
 - Turning the category off also stops monitoring and clears the history.
-- **Drop shelf** (off by default, *Search → Clipboard → Drop shelf*): drag files, folders, text or a picture from any program to the **top center of the screen** (or **shake** it from side to side while dragging, if chosen in *How the Drop shelf opens*: then the shelf opens right under the mouse) and a shelf comes out of the top edge, as a floating **pill** (default) or a **notch** (*Drop shelf look*), drawn with the Siri's theme (glass with live blur, backlight, chrome edge) or a theme of its own (*Drop shelf theme*), with the colors you pick for each part (green and red by default). Its **left part keeps** what you drop; its **right part deletes** it: files go to the **Recycle Bin** (with Windows' own confirmation, if it's on), and a row dragged out of the launcher just leaves its list. It shows up at the top of the Clipboard category under **Drop**: drag it out again into any program, click a picture (or a video: it plays, with its sound; a click on it pauses, its speaker button mutes it) to see it larger in a card under the bar (its X closes it; the other button, or a click on the picture, opens it in its app), another file to open it, a text to copy it, **×** removes it, right-click → **Clear the Drop**. Files are kept **where they are** (nothing is copied or moved; one that is deleted or moved leaves the Drop); texts and pictures are kept by the mod, pictures as PNG files in its storage folder. The Drop is remembered after restarting. The strip at the top only takes drags while a mouse button is held, so clicks there reach the window under it.
+- **Drop shelf** (off by default, *Search → Clipboard → Drop shelf*): drag files, folders, text or a picture from any program to the **top center of the screen** (or **shake** it from side to side while dragging, if chosen in *How the Drop shelf opens*: then the shelf opens right under the mouse) and a shelf comes out of the top edge, as a floating **pill** (default) or a **notch** (*Drop shelf look*), drawn with the Siri's theme (glass with live blur, backlight, chrome edge) or a theme of its own (*Drop shelf theme*), with the colors you pick for each part (green and red by default). Its **left part keeps** what you drop; its **right part deletes** it: files go to the **Recycle Bin** (with Windows' own confirmation, if it's on), and a row dragged out of the launcher just leaves its list. It shows up at the top of the Clipboard category under **Drop**: drag it out again into any program, click a picture (or a video: it plays, with its sound; a click on it pauses, its speaker button mutes it) to see it larger in a card under the bar (its X closes it; the other button, or a click on the picture, opens it in its app), another file to open it, a text to copy it, **×** removes it, right-click → **Clear the Drop**. Files are kept **where they are** (nothing is copied or moved; one that is deleted or moved leaves the Drop); texts and pictures are kept by the mod, pictures as PNG files in your user's folder. The Drop is remembered after restarting. The strip at the top only takes drags while a mouse button is held, so clicks there reach the window under it.
 
 ## Apps and icons
 - **Search** apps by typing.
@@ -292,13 +292,13 @@ All options are in the **⋯** settings panel (in seven languages) and in the mo
   - Turn off *Weather in the bar* and *Conversations with the AI*, use Windows voice typing (or no voice) and the Windows voice for spoken replies, and the mod never goes online.
 - **Hey Siri** listens with Windows' offline recognizer on this PC; nothing is sent until the phrase is heard. Once it is, what is said in the same breath (*Hey Siri, open Spotify*) goes to your AI service right away, with no click; with *Hey Siri: sensitivity → High*, also after a phrase the recognizer only half heard.
 - **Test voice and microphone** records 4 seconds on this PC only to measure the level (never saved or sent).
-- Files of your own (the conversations, the timers, the AI key, pictures dragged out) are kept in a folder for your Windows user only, inside the mod's storage folder (`Users\<your user's SID>`): other accounts of the PC can't open it.
+- Files of your own (the conversations, the timers, the AI key, pictures dragged out or kept in the Drop, the phone's temporary copy) are kept in a folder for your Windows user only, inside the mod's storage folder (`Users\<your user's SID>`): other accounts of the PC can't open it.
 - Timers and reminders are kept in `Reminders.txt` there. To show its notifications under its own name, the mod gives Windows the name "Siri Plus Launchpad" (`HKEY_CURRENT_USER\Software\Classes\AppUserModelId\Windhawk.SiriPlusLaunchpad`, as any desktop app that shows notifications; a volatile key, so Windows itself drops it at sign-out; also removed when the mod is turned off and when the launcher starts); the timer pill's place is kept in the mod's settings.
-- Conversations are kept in `Chats.txt` there (never when anonymous or with *Conversations: keep them on this PC* off); the × in the side list deletes one. Your AI key is kept encrypted for your Windows user (`AiKey.bin`): never in a log or a backup. Paste it in the mod's panel; one typed in Windhawk's settings is moved there, and Windhawk's field can then be cleared.
+- Conversations are kept in `Chats.txt` there (never when anonymous or with *Conversations: keep them on this PC* off); the × in the side list deletes one. Your AI key is kept encrypted for your Windows user (`AiKeys.bin`): never in a log or a backup. Each service, and each address of *Another*, has its own key, sent only to it. Paste it in the mod's panel; one typed in Windhawk's settings is moved there, and Windhawk's field can then be cleared.
 - Its own files (icons restored from a backup, the colors found for the gallery's images) are kept in the mod's storage folder, which Windhawk removes together with the mod. The gallery's images are only read from the folder you choose; backups are written only where you choose. **Create desktop shortcut** adds a shortcut to your desktop only when you pick it, and never replaces a file already there.
 - The clipboard history lives in memory only (pictures compressed) and is never written to disk. A picture you drag out is saved as a PNG in your user's folder (`Pictures`), one file per picture, so it can be dropped as a file; that folder is emptied when the launcher starts and when the mod is turned off.
 - **Quick actions change Windows settings** when you pick or say them, and they stay changed: dark mode (`AppsUseLightTheme`, `SystemUsesLightTheme`) and transparency (`EnableTransparency`) in `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize`, Game Mode (`AutoGameModeEnabled` in `HKEY_CURRENT_USER\Software\Microsoft\GameBar`), Bluetooth and Wi-Fi on or off, brightness (DDC/CI changes the monitor's own setting), volume and mute.
-- **Phone** (off by default): reads Phone Link's Start card and a temporary copy of its notifications list, on this PC only. The copy is written to the mod's storage folder (`Phone` subfolder) and deleted right after reading (a copy left by an interrupted read is deleted the next time the launcher starts); nothing is changed or sent. Notifications you clear are remembered (by their id only) until Phone Link drops them.
+- **Phone** (off by default): reads Phone Link's Start card and a temporary copy of its notifications list, on this PC only. The copy is written to your user's folder (`Phone` subfolder) and deleted right after reading (a copy left by an interrupted read is deleted the next time the launcher starts); nothing is changed or sent. Notifications you clear are remembered (by their id only) until Phone Link drops them.
 
 ## Compatibility
 - **Right after a Windows update**: Windhawk may not have the symbols for the new Windows files yet, and the mod can't place its Start hook. It keeps working in a temporary way until they arrive: the Windows key and clicks on the Start button are caught directly and open the launcher as always; only Ctrl+Esc or a touch on the Start button shows Windows' own Start menu for a moment before the launcher takes its place. Nothing needs to be done; the normal way comes back by itself the next time the mod loads with the symbols available.
@@ -1840,6 +1840,8 @@ const ZhTranslation kZhTranslations[] = {
     {L"Restore backup", L"恢复备份"},
     {L"Could not save the backup in this place.", L"无法在此位置保存备份。"},
     {L"\n\n%d icon(s) were left out: the picture is no longer on disk.", L"\n\n有 %d 个图标被略过：图片已不在磁盘上。"},
+    {L"This backup changes the AI service's address\n\nYour voice and conversations would be sent to the address below. Continue only if you know it. Your keys are not sent to it.", L"此备份会更改 AI 服务的地址\n\n您的语音和对话将被发送到下面的地址。仅在您认识该地址时才继续。您的密钥不会发送给它。"},
+    {L"This address isn't encrypted (http): others on the network could read your key and what you say. Prefer https", L"此地址未加密 (http)：网络上的其他人可能会读取您的密钥和您说的话。请优先使用 https"},
     {L"This file is not a Siri Plus Launchpad backup.", L"此文件不是 Siri Plus Launchpad 备份。"},
     {L"Restore this backup?\n\nThe current settings, folders, tabs and custom icons are replaced by the ones in the file.", L"要恢复此备份吗？\n\n当前的设置、文件夹、标签和自定义图标将被文件中的内容替换。"},
     {L"Backup restored.\n\n%d custom icon(s) back.", L"备份已恢复。\n\n已恢复 %d 个自定义图标。"},
@@ -3388,6 +3390,16 @@ const CfgTranslation kCfgTranslations[] = {
      L"\n\n%d icône(s) laissée(s) de côté : l’image n’est plus sur le disque.",
      L"\n\n%d Symbol(e) ausgelassen: das Bild ist nicht mehr auf dem Datenträger.",
      L"\n\n%d icona/e esclusa/e: l’immagine non è più sul disco."},
+    {L"This backup changes the AI service's address\n\nYour voice and conversations would be sent to the address below. Continue only if you know it. Your keys are not sent to it.",
+     L"Esta copia de seguridad cambia la dirección del servicio de IA\n\nTu voz y tus conversaciones se enviarían a la dirección de abajo. Continúa solo si la conoces. Tus claves no se le envían.",
+     L"Cette sauvegarde change l’adresse du service d’IA\n\nVotre voix et vos conversations seraient envoyées à l’adresse ci-dessous. Continuez seulement si vous la connaissez. Vos clés ne lui sont pas envoyées.",
+     L"Diese Sicherung ändert die Adresse des KI-Dienstes\n\nIhre Stimme und Ihre Unterhaltungen würden an die Adresse unten gesendet. Fahren Sie nur fort, wenn Sie sie kennen. Ihre Schlüssel werden nicht dorthin gesendet.",
+     L"Questo backup cambia l’indirizzo del servizio di IA\n\nLa tua voce e le tue conversazioni verrebbero inviate all’indirizzo qui sotto. Continua solo se lo conosci. Le tue chiavi non gli vengono inviate."},
+    {L"This address isn't encrypted (http): others on the network could read your key and what you say. Prefer https",
+     L"Esta dirección no está cifrada (http): otros en la red podrían leer tu clave y lo que dices. Mejor usa https",
+     L"Cette adresse n’est pas chiffrée (http) : d’autres sur le réseau pourraient lire votre clé et ce que vous dites. Préférez https",
+     L"Diese Adresse ist nicht verschlüsselt (http): Andere im Netzwerk könnten Ihren Schlüssel und das Gesagte lesen. Besser https verwenden",
+     L"Questo indirizzo non è cifrato (http): altri sulla rete potrebbero leggere la tua chiave e ciò che dici. Meglio usare https"},
     {L"This file is not a Siri Plus Launchpad backup.",
      L"Este archivo no es una copia de seguridad de Siri Plus Launchpad.",
      L"Ce fichier n’est pas une sauvegarde de Siri Plus Launchpad.",
@@ -5349,19 +5361,44 @@ std::wstring UserStorageDir() {
     }
     return dir;
 }
-namespace secretkey {
-std::wstring g_cache;
-bool g_loaded;
-std::wstring File() {
+// A folder of this user's own inside it (made if needed; it takes that folder's permissions)
+std::wstring UserFolder(PCWSTR name) {
     std::wstring dir = UserStorageDir();
-    return dir.empty() ? std::wstring() : dir + L"\\AiKey.bin";
+    if (dir.empty()) return {};
+    dir += std::wstring(L"\\") + name;
+    CreateDirectoryW(dir.c_str(), nullptr);
+    return dir;
 }
-const std::wstring& Load() {
-    if (g_loaded) return g_cache;
-    g_loaded = true;
-    std::wstring path = File();
+// The AI keys: each one belongs to the service it was given for ("groq", "gemini"... or, for "Another", its address), and
+// is only ever sent there. Another service, or another address (changed by hand or by a restored backup), has no key
+// until one is given for it
+namespace secretkey {
+constexpr WCHAR kNoAddress[] = L"custom|";   // "Another" with no address yet: its key waits for the address
+std::map<std::wstring, std::wstring> g_keys;
+bool g_loaded;
+std::wstring File(PCWSTR name) {
+    std::wstring dir = UserStorageDir();
+    return dir.empty() ? std::wstring() : dir + L"\\" + name;
+}
+std::wstring Clean(const std::wstring& t) {   // no spaces around it, no control characters
+    std::wstring o;
+    for (wchar_t c : t) if (c >= 0x20) o += c;
+    while (!o.empty() && iswspace(o.back())) o.pop_back();
+    while (!o.empty() && iswspace(o.front())) o.erase(0, 1);
+    return o;
+}
+// Whose key it is. An address counts up to its first "/" (https://host:port): its path can change and keep the key
+std::wstring Slot(const std::wstring& provider, const std::wstring& url) {
+    if (provider != L"custom") return provider == L"gemini" || provider == L"openai" || provider == L"mistral" ? provider : L"groq";
+    std::wstring u = Clean(url);
+    size_t scheme = u.find(L"://"), end = u.find(L'/', scheme == std::wstring::npos ? 0 : scheme + 3);
+    std::wstring slot = kNoAddress + u.substr(0, end);
+    for (wchar_t& c : slot) c = (wchar_t)towlower(c);
+    return slot;
+}
+bool Read(const std::wstring& path, std::wstring& text) {
     HANDLE f = path.empty() ? INVALID_HANDLE_VALUE : CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
-    if (f == INVALID_HANDLE_VALUE) return g_cache;
+    if (f == INVALID_HANDLE_VALUE) return false;
     std::string data;
     DWORD size = GetFileSize(f, nullptr), read = 0;
     if (size != INVALID_FILE_SIZE && size < 65536) {
@@ -5369,32 +5406,76 @@ const std::wstring& Load() {
         if (!ReadFile(f, data.data(), size, &read, nullptr) || read != size) data.clear();
     }
     CloseHandle(f);
+    if (data.empty()) return false;
     DATA_BLOB in{(DWORD)data.size(), (BYTE*)data.data()}, out{};
-    if (!data.empty() && CryptUnprotectData(&in, nullptr, nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out) && out.pbData) {
-        g_cache.assign((const wchar_t*)out.pbData, out.cbData / sizeof(wchar_t));
-        SecureZeroMemory(out.pbData, out.cbData);
-        LocalFree(out.pbData);
-    } else if (!data.empty()) {
+    if (!CryptUnprotectData(&in, nullptr, nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out) || !out.pbData) {
         Wh_Log(L"AI key: the kept key couldn't be read (another Windows user?)");
+        return false;
     }
-    return g_cache;
+    text.assign((const wchar_t*)out.pbData, out.cbData / sizeof(wchar_t));
+    SecureZeroMemory(out.pbData, out.cbData);
+    LocalFree(out.pbData);
+    return true;
 }
-// Keeps it (empty: forgets it); false when it couldn't be kept
-bool Save(const std::wstring& key) {
-    std::wstring path = File();
+// Every key, encrypted for this Windows user, one per line: whose it is, a tab, the key
+bool Store(const std::map<std::wstring, std::wstring>& keys) {
+    std::wstring path = File(L"AiKeys.bin"), text;
     if (path.empty()) return false;
-    g_loaded = true;
-    if (key.empty()) { DeleteFileW(path.c_str()); g_cache.clear(); return true; }
-    DATA_BLOB in{(DWORD)(key.size() * sizeof(wchar_t)), (BYTE*)key.data()}, out{};
-    if (!CryptProtectData(&in, L"Siri Plus Launchpad", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out) || !out.pbData) return false;
-    HANDLE f = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (keys.empty()) return DeleteFileW(path.c_str()) || GetLastError() == ERROR_FILE_NOT_FOUND;
+    for (const auto& [slot, key] : keys) text += slot + L"\t" + key + L"\n";
+    DATA_BLOB in{(DWORD)(text.size() * sizeof(wchar_t)), (BYTE*)text.data()}, out{};
+    bool ok = CryptProtectData(&in, L"Siri Plus Launchpad", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out) && out.pbData;
+    SecureZeroMemory(text.data(), text.size() * sizeof(wchar_t));
+    if (!ok) return false;
+    std::wstring tmp = path + L".tmp";   // (written beside it first: a failed write never loses the keys there)
+    HANDLE f = CreateFileW(tmp.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
     DWORD written = 0;
-    bool ok = f != INVALID_HANDLE_VALUE && WriteFile(f, out.pbData, out.cbData, &written, nullptr) && written == out.cbData;
+    ok = f != INVALID_HANDLE_VALUE && WriteFile(f, out.pbData, out.cbData, &written, nullptr) && written == out.cbData;
     if (f != INVALID_HANDLE_VALUE) CloseHandle(f);
     LocalFree(out.pbData);
-    if (ok) g_cache = key;
-    Wh_Log(L"AI key: %ls", ok ? L"kept (encrypted)" : L"couldn't be kept");
+    ok = ok && MoveFileExW(tmp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING);
+    if (!ok) DeleteFileW(tmp.c_str());
     return ok;
+}
+// The key of that service (empty: none). The first time, the only key kept by versions up to 2.1.0 (AiKey.bin) becomes
+// the key of the service in use now
+std::wstring Load(const std::wstring& slot) {
+    if (!g_loaded) {
+        g_loaded = true;
+        std::wstring text, old;
+        if (Read(File(L"AiKeys.bin"), text))
+            for (size_t pos = 0; pos < text.size();) {
+                size_t end = text.find(L'\n', pos);
+                if (end == std::wstring::npos) end = text.size();
+                size_t tab = text.find(L'\t', pos);
+                if (tab != std::wstring::npos && tab < end) g_keys[text.substr(pos, tab - pos)] = text.substr(tab + 1, end - tab - 1);
+                pos = end + 1;
+            }
+        std::wstring oldFile = File(L"AiKey.bin");
+        if (Read(oldFile, old)) {
+            if (old = Clean(old); !old.empty()) g_keys.try_emplace(slot, old);
+            if (Store(g_keys)) DeleteFileW(oldFile.c_str());
+        }
+    }
+    auto it = g_keys.find(slot);
+    return it == g_keys.end() ? std::wstring() : it->second;
+}
+// Keeps the key of that service (empty: forgets it); false when it couldn't be kept
+bool Save(const std::wstring& slot, const std::wstring& value) {
+    Load(slot);
+    std::map<std::wstring, std::wstring> keys = g_keys;
+    std::wstring key = Clean(value);
+    if (key.empty()) keys.erase(slot); else keys[slot] = key;
+    bool ok = Store(keys);
+    if (ok) g_keys = std::move(keys);
+    Wh_Log(L"AI key: %ls", !ok ? L"couldn't be kept" : key.empty() ? L"removed" : L"kept (encrypted)");
+    return ok;
+}
+// A key pasted for "Another" before its address: it goes to the address the user then types (never to a backup's)
+void GiveWaitingKey(const std::wstring& slot) {
+    if (slot.rfind(kNoAddress, 0) != 0 || slot == kNoAddress || !Load(slot).empty()) return;
+    std::wstring waiting = Load(kNoAddress);
+    if (!waiting.empty() && Save(slot, waiting)) Save(kNoAddress, L"");
 }
 }  // namespace secretkey
 
@@ -5538,7 +5619,10 @@ void LoadSettings() {
         // The key: from the encrypted store. A key typed in Windhawk's settings (or an older panel) is moved there when it
         // is new: only a fingerprint of the last one moved is remembered, so the same value isn't moved again (a key
         // removed in the panel stays removed) and a different one typed later replaces the stored one
-        s.voiceAiKey = secretkey::Load();
+        // (each service, and each address of "Another", has its own: changing it never sends one's key to the other)
+        const std::wstring slot = secretkey::Slot(s.voiceAiProvider, S(L"voiceAiUrl"));
+        if (!g_cfgOverrides.count(L"voiceAiUrl")) secretkey::GiveWaitingKey(slot);   // (the address typed in Windhawk)
+        s.voiceAiKey = secretkey::Load(slot);
         {
             std::wstring typed = S(L"voiceAiKey");
             while (!typed.empty() && iswspace(typed.back())) typed.pop_back();
@@ -5548,7 +5632,7 @@ void LoadSettings() {
             WCHAR print[24], moved[24] = {};
             swprintf(print, 24, L"%016llX", h);
             Wh_GetStringValue(L"aiKeyMoved", moved, ARRAYSIZE(moved));
-            if (!typed.empty() && wcscmp(print, moved) && secretkey::Save(typed)) {
+            if (!typed.empty() && wcscmp(print, moved) && secretkey::Save(slot, typed)) {
                 s.voiceAiKey = typed;
                 Wh_SetStringValue(L"aiKeyMoved", print);
                 if (g_cfgOverrides.erase(L"voiceAiKey")) SaveCfgOverrides();   // (no longer among the panel's values)
@@ -14609,8 +14693,10 @@ void CloseSession() {
 // A request to https://host/path (verb POST with a body, or GET); the answer's body and HTTP status.
 // receiveMs: how long the answer may take (0: the session's). A connection the service had closed
 // (error 12030 / 12152) is tried once more on a new one.
+// maxAnswer: reading stops once the answer is bigger than this (it is then cut: only for the caller to notice)
+constexpr size_t kMaxAnswer = 1u << 20;
 bool RequestOnce(PCWSTR verb, const std::wstring& url, const std::wstring& headers, const std::string& body, DWORD& status, std::string& answer,
-                 DWORD receiveMs, bool fresh, DWORD& error) {
+                 DWORD receiveMs, bool fresh, DWORD& error, size_t maxAnswer) {
     URL_COMPONENTS u{sizeof(u)};
     wchar_t host[256] = L"", path[1024] = L"";
     u.lpszHostName = host; u.dwHostNameLength = 256; u.lpszUrlPath = path; u.dwUrlPathLength = 1024;
@@ -14635,7 +14721,7 @@ bool RequestOnce(PCWSTR verb, const std::wstring& url, const std::wstring& heade
             DWORD read = 0;
             if (!WinHttpReadData(request, chunk.data(), avail, &read) || !read) break;
             answer.append(chunk.data(), read);
-            if (answer.size() > (1u << 20)) break;
+            if (answer.size() > maxAnswer) break;
         }
         ok = true;
     } else {
@@ -14648,24 +14734,25 @@ bool RequestOnce(PCWSTR verb, const std::wstring& url, const std::wstring& heade
     return ok;
 }
 bool Request(PCWSTR verb, const std::wstring& url, const std::wstring& headers, const std::string& body, DWORD& status, std::string& answer,
-             DWORD receiveMs = 0) {
+             DWORD receiveMs = 0, size_t maxAnswer = kMaxAnswer) {
     DWORD error = 0;
-    if (RequestOnce(verb, url, headers, body, status, answer, receiveMs, false, error)) return true;
+    if (RequestOnce(verb, url, headers, body, status, answer, receiveMs, false, error, maxAnswer)) return true;
     if (netcancel::g_quit) return false;
     if (error != ERROR_WINHTTP_CONNECTION_ERROR && error != ERROR_WINHTTP_INVALID_SERVER_RESPONSE && error != ERROR_WINHTTP_SECURE_FAILURE)
         return false;
     status = 0; answer.clear();
-    return RequestOnce(verb, url, headers, body, status, answer, receiveMs, true, error);   // (once more, on a new connection)
+    return RequestOnce(verb, url, headers, body, status, answer, receiveMs, true, error, maxAnswer);   // (once more, on a new connection)
 }
-bool Post(const std::wstring& url, const std::wstring& headers, const std::string& body, DWORD& status, std::string& answer, DWORD receiveMs = 0) {
-    if (!Request(L"POST", url, headers, body, status, answer, receiveMs)) return false;
+bool Post(const std::wstring& url, const std::wstring& headers, const std::string& body, DWORD& status, std::string& answer, DWORD receiveMs = 0,
+          size_t maxAnswer = kMaxAnswer) {
+    if (!Request(L"POST", url, headers, body, status, answer, receiveMs, maxAnswer)) return false;
     if ((status != 500 && status != 502 && status != 503 && status != 504) || netcancel::g_quit) return true;
     Wh_Log(L"AI: the service is busy (HTTP %u): asked again", status);
     Sleep(700);
     std::string first = answer;
     DWORD firstStatus = status;
     answer.clear(); status = 0;
-    if (Request(L"POST", url, headers, body, status, answer, receiveMs)) return true;
+    if (Request(L"POST", url, headers, body, status, answer, receiveMs, maxAnswer)) return true;
     answer = first; status = firstStatus;   // (no answer the second time: the first one's error is shown)
     return true;
 }
@@ -14841,6 +14928,38 @@ std::string Wav16(const std::string& pcm, int rate) {
     memcpy(&w[36], "data", 4); put32(40, (uint32_t)pcm.size());
     return w + pcm;
 }
+// The spoken text goes up to 3000 characters: minutes of 24 kHz audio, a third bigger still as base64
+constexpr size_t kMaxAudio = 32u << 20;
+// A WAV from the service made safe to play from memory: PlaySound gets no length, it trusts the sizes written inside, and
+// these can be bigger than what came (an answer cut short, or a service that streams and writes 0xFFFFFFFF). The sizes
+// are set to what is really there; false: not a WAV that can be played
+bool FixWav(std::string& w) {
+    if (w.size() < 12 || w.size() > 0x7FFFFFFF || w.compare(0, 4, "RIFF") != 0 || w.compare(8, 4, "WAVE") != 0) return false;
+    auto get32 = [&](size_t at) { uint32_t v; memcpy(&v, &w[at], 4); return v; };
+    auto put32 = [&](size_t at, uint32_t v) { memcpy(&w[at], &v, 4); };
+    uint16_t align = 0;
+    for (size_t at = 12; at + 8 <= w.size();) {
+        size_t size = get32(at + 4), room = w.size() - at - 8;
+        if (w.compare(at, 4, "data") == 0) {
+            if (!align) return false;   // (no format before it)
+            size = std::min(size, room);
+            size -= size % align;
+            if (!size) return false;
+            put32(at + 4, (uint32_t)size);
+            w.resize(at + 8 + size);    // (nothing after the sound is needed)
+            if (size & 1) w += '\0';    // (chunks end on an even byte)
+            put32(4, (uint32_t)(w.size() - 8));
+            return true;
+        }
+        if (size > room) return false;
+        if (w.compare(at, 4, "fmt ") == 0) {
+            if (size < 16) return false;
+            memcpy(&align, &w[at + 8 + 12], 2);
+        }
+        at += 8 + size + (size & 1);
+    }
+    return false;
+}
 // The string after "key": in a JSON answer (big ones too: the audio, as base64), from position `from`
 bool RawString(const std::string& j, const char* key, size_t from, std::string& out) {
     size_t at = j.find(std::string("\"") + key + "\"", from);
@@ -14859,11 +14978,13 @@ DWORD WINAPI Thread(void* p) {
     auto* r = new Result{job->gen, {}, job->text, {}};
     DWORD status = 0, t0 = GetTickCount();
     std::string answer;
-    if (!aivoice::Post(job->url, job->headers, job->body, status, answer, 20000)) r->error = L"no answer";
+    if (!aivoice::Post(job->url, job->headers, job->body, status, answer, 20000, kMaxAudio)) r->error = L"no answer";
     else if (status < 200 || status >= 300) {
         std::wstring detail;
         JsonString(answer, "message", 0, detail);
         r->error = L"HTTP " + std::to_wstring(status) + L": " + detail.substr(0, 200);
+    } else if (answer.size() > kMaxAudio) {   // (cut: the Windows voice says it whole)
+        r->error = L"the answer is too big";
     } else if (job->gemini) {   // the audio inside the JSON: a WAV, or raw PCM at the rate its type says
         size_t at = answer.find("\"inlineData\"");
         std::string mime, data, raw;
@@ -14880,6 +15001,7 @@ DWORD WINAPI Thread(void* p) {
         if (answer.compare(0, 4, "RIFF") == 0) r->wav = std::move(answer);
         else r->error = L"the answer is not a WAV";
     }
+    if (!r->wav.empty() && !FixWav(r->wav)) { r->wav.clear(); r->error = L"the WAV can't be played"; }
     Wh_Log(L"Speech: AI voice %ls in %u ms (%u KB)", r->error.empty() ? L"answered" : r->error.c_str(), GetTickCount() - t0, (unsigned)(r->wav.size() / 1024));
     HWND w = g_wnd;
     if (!w || !PostMessageW(w, WM_APP_TTS, 0, (LPARAM)r)) delete r;
@@ -18785,6 +18907,26 @@ void SaveDropItems() {
     for (const auto& d : g_dropItems) { data += std::to_wstring(d.type); data += L'\t'; data += DropEscape(d.value); data += kRecSep; }
     SaveLongValue(kDropKey, data);
 }
+// The mod's own copies of dropped pictures: <this user's folder>\Drop
+std::wstring DropFolder() { return UserFolder(L"Drop"); }
+// Versions up to 2.1.0 kept them in <mod storage>\Drop, which other accounts could read: brought to the user's folder.
+// Copied, not moved, so they take its permissions; the old ones go only once the list with the new places is saved
+void MoveOldDropPictures() {
+    WCHAR base[MAX_PATH];
+    if (!Wh_GetModStoragePath(base, ARRAYSIZE(base))) return;
+    std::wstring old = std::wstring(base) + L"\\Drop", prefix = ToLower(old + L"\\"), dir;
+    std::vector<std::wstring> moved;
+    for (auto& d : g_dropItems) {
+        if (d.type != 2 || ToLower(d.value).compare(0, prefix.size(), prefix) != 0) continue;
+        if (dir.empty() && (dir = DropFolder()).empty()) return;
+        std::wstring dest = dir + L"\\" + PathFindFileNameW(d.value.c_str());
+        if (!CopyFileW(d.value.c_str(), dest.c_str(), FALSE)) continue;   // (it stays where it is, still in the list)
+        moved.push_back(std::exchange(d.value, dest));
+    }
+    if (!moved.empty()) SaveDropItems();
+    for (const auto& f : moved) DeleteFileW(f.c_str());
+    RemoveDirectoryW(old.c_str());   // (only when nothing is left in it)
+}
 void LoadDropItems() {
     g_dropItems.clear();
     for (const auto& rec : Split(LoadLongValue(kDropKey), kRecSep)) {
@@ -18796,16 +18938,9 @@ void LoadDropItems() {
         if (d.value.empty() || d.type < 0 || d.type > 2) continue;
         g_dropItems.push_back(std::move(d));
     }
+    MoveOldDropPictures();
 }
 
-// The mod's own copies of dropped pictures: <mod storage>\Drop
-std::wstring DropFolder() {
-    WCHAR base[MAX_PATH];
-    if (!Wh_GetModStoragePath(base, ARRAYSIZE(base))) return {};
-    std::wstring dir = std::wstring(base) + L"\\Drop";
-    SHCreateDirectoryExW(nullptr, dir.c_str(), nullptr);
-    return dir;
-}
 void ForgetDropItem(const DropItem& d) {
     if (d.type == 2) DeleteFileW(d.value.c_str());   // a picture the mod saved: its file goes too (files you dropped are never touched)
 }
@@ -22634,14 +22769,15 @@ bool Listen(HANDLE stop) {
             } else if (e.eEventId == SPEI_SOUND_START && sounds < 3) {
                 Wh_Log(L"Hey Siri: hearing sound from the microphone");   // (the first few: the audio arrives)
                 sounds++;
-            } else if (e.eEventId == SPEI_FALSE_RECOGNITION && others < 12) {
+            } else if (e.eEventId == SPEI_FALSE_RECOGNITION) {   // (always looked at: only the log is limited)
                 float engine = -1;   // (how close it came: to tell a missed phrase from other talk)
                 SPPHRASE* phrase = nullptr;
                 auto* result = e.elParamType == SPET_LPARAM_IS_OBJECT ? (ISpRecoResult*)e.lParam : nullptr;
                 if (result && SUCCEEDED(result->GetPhrase(&phrase)) && phrase) engine = phrase->Rule.SREngineConfidence;
                 // A near miss (the phrase said with an accent the English recognizer half-knows): taken as the phrase
                 bool closeEnough = g_settings.heySiriSensitivity == 2 && engine >= kNearMiss;   // (high sensitivity only)
-                Wh_Log(L"Hey Siri: heard speech, not the phrase (engine %.2f)%ls", engine, closeEnough ? L": close enough, starting" : L"");
+                if (closeEnough || others < 12)
+                    Wh_Log(L"Hey Siri: heard speech, not the phrase (engine %.2f)%ls", engine, closeEnough ? L": close enough, starting" : L"");
                 if (closeEnough) {
                     if (phrase && phrase->Rule.pszName && !wcscmp(phrase->Rule.pszName, L"wakecmd")) KeepCommandAudio(result, phrase);
                     Tell(5);   // (a near miss: not right after Siri listened, when it is the command itself being heard)
@@ -23342,6 +23478,13 @@ std::wstring CfgItemDesc(const CfgItem& it) {
         d = CfgT(L"On: the glass follows videos and animated wallpapers (the launcher then stays out of screenshots and recordings). Off: a still picture, lighter on the PC",
                  L"Ligado: o vidro acompanha vídeos e papéis de parede animados (o menu não aparece em capturas de tela e gravações). Desligado: uma imagem parada, mais leve para o PC");
     std::wstring desc = d ? d : L"", note = CfgItemNote(it);
+    if (note.empty() && !wcscmp(it.key, L"voiceAiUrl")) {   // (http: fine on this PC, readable on the way anywhere else)
+        std::wstring at = secretkey::Slot(L"custom", CfgNow(L"voiceAiUrl")).substr(wcslen(secretkey::kNoAddress));
+        auto host = [&](PCWSTR h) { size_t n = wcslen(h); return at.compare(7, n, h) == 0 && (at.size() == 7 + n || at[7 + n] == L':'); };
+        if (at.rfind(L"http://", 0) == 0 && at.size() > 7 && !host(L"localhost") && !host(L"127.0.0.1") && !host(L"[::1]"))
+            note = CfgT(L"This address isn't encrypted (http): others on the network could read your key and what you say. Prefer https",
+                        L"Este endere\u00E7o n\u00E3o \u00E9 criptografado (http): outros na rede poderiam ler sua chave e o que voc\u00EA diz. Prefira https");
+    }
     if (note.empty()) return desc;
     return desc.empty() ? note : desc + L"\n" + note;
 }
@@ -24056,7 +24199,7 @@ void CfgSet(const CfgItem& it, const std::wstring& value, bool save = true) {
         std::wstring key = value;
         while (!key.empty() && iswspace(key.back())) key.pop_back();
         while (!key.empty() && iswspace(key.front())) key.erase(0, 1);
-        secretkey::Save(key);
+        secretkey::Save(secretkey::Slot(g_settings.voiceAiProvider, g_settings.voiceAiUrl), key);
         g_cfgOverrides.erase(L"voiceAiKey");
         g_cfgValues[it.key] = key;
         CfgApplySettings();
@@ -24076,7 +24219,13 @@ void CfgSet(const CfgItem& it, const std::wstring& value, bool save = true) {
     else g_cfgOverrides[it.key] = {value, base};
     if (save) SaveCfgOverrides(); else g_cfgOverridesDirty = true;
     g_cfgValues[it.key] = value;
+    if (!wcscmp(it.key, L"voiceAiUrl")) secretkey::GiveWaitingKey(secretkey::Slot(L"custom", value));
     CfgApplySettings();
+    if (!wcscmp(it.key, L"voiceAiUrl") || !wcscmp(it.key, L"voiceAiProvider")) {   // the field shows that service's own key
+        g_cfgValues[L"voiceAiKey"] = g_settings.voiceAiKey;
+        ++g_cfgVersion;
+        ComputeLayout(); Render();
+    }
     if (!wcscmp(it.key, L"theme")) CfgRefreshValues();   // "Customize theme" now shows the new theme's own values
 }
 
@@ -24732,7 +24881,7 @@ DWORD WINAPI PhoneNotifThread(LPVOID param) {
     HRESULT co = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
     auto* result = new PhoneNotifResult;
     WinSqlite q;
-    std::wstring tmp = ModFolder(L"Phone");   // the mod's storage (Windhawk removes it with the mod)
+    std::wstring tmp = UserFolder(L"Phone");   // this user's own folder (the phone's notifications: nobody else's to read)
     if (!tmp.empty()) tmp += L"\\";              // (OpenPhoneDb appends the file name)
     std::vector<std::wstring> made;
     if (!tmp.empty() && q.Load()) {
@@ -24795,15 +24944,19 @@ DWORD WINAPI PhoneNotifThread(LPVOID param) {
 // whether or not the Phone category is on
 void DeletePhoneLeftovers() {
     WCHAR base[MAX_PATH];
-    if (!Wh_GetModStoragePath(base, ARRAYSIZE(base))) return;
-    std::wstring dir = std::wstring(base) + L"\\Phone\\";
-    WIN32_FIND_DATAW fd;
-    HANDLE find = FindFirstFileW((dir + L"*").c_str(), &fd);
-    if (find == INVALID_HANDLE_VALUE) return;
-    do {
-        if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) DeleteFileW((dir + fd.cFileName).c_str());
-    } while (FindNextFileW(find, &fd));
-    FindClose(find);
+    std::vector<std::wstring> dirs;
+    if (std::wstring own = UserStorageDir(); !own.empty()) dirs.push_back(own + L"\\Phone");
+    if (Wh_GetModStoragePath(base, ARRAYSIZE(base))) dirs.push_back(std::wstring(base) + L"\\Phone");   // (where versions up to 2.1.0 made them)
+    for (const std::wstring& dir : dirs) {
+        WIN32_FIND_DATAW fd;
+        HANDLE find = FindFirstFileW((dir + L"\\*").c_str(), &fd);
+        if (find == INVALID_HANDLE_VALUE) continue;
+        do {
+            if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) DeleteFileW((dir + L"\\" + fd.cFileName).c_str());
+        } while (FindNextFileW(find, &fd));
+        FindClose(find);
+        RemoveDirectoryW(dir.c_str());
+    }
 }
 HANDLE g_phoneThread;
 FILETIME g_phoneNotifStamp{};
@@ -25111,6 +25264,25 @@ std::wstring RestoredIconFile(const std::wstring& target, std::wstring ext) {
     return dir + name + ext;
 }
 
+// The service (and address) the AI would use with the backup's settings, as secretkey::Slot says it
+std::wstring BackupAiSlot(const std::string& text) {
+    std::wstring provider = CfgWindhawkValue(*CfgFind(L"voiceAiProvider")), url = CfgWindhawkValue(*CfgFind(L"voiceAiUrl"));
+    for (size_t pos = 0; pos < text.size();) {
+        size_t end = text.find('\n', pos);
+        if (end == std::string::npos) end = text.size();
+        size_t a = pos + 2, b = text.find('\t', a);
+        if (text.compare(pos, 2, "S\t") == 0 && b != std::string::npos && b < end) {
+            std::wstring key, value;
+            std::string coded = text.substr(b + 1, end - b - 1);
+            if (!coded.empty() && coded.back() == '\r') coded.pop_back();
+            if (B64ToW(text.substr(a, b - a), key) && (key == L"voiceAiProvider" || key == L"voiceAiUrl") && B64ToW(coded, value))
+                (key == L"voiceAiUrl" ? url : provider) = value;
+        }
+        pos = end + 1;
+    }
+    return secretkey::Slot(provider, url);
+}
+
 void BackupImport() {
     std::wstring path;
     if (!PickBackupFile(false, path)) return;
@@ -25122,7 +25294,18 @@ void BackupImport() {
     if (BackupMessage(CfgT(L"Restore this backup?\n\nThe current settings, folders, tabs and custom icons are replaced by the ones in the file.",
                            L"Restaurar este backup?\n\nAs configurações, pastas, abas e ícones personalizados atuais serão trocados pelos do arquivo."),
                       MB_ICONQUESTION | MB_YESNO) != IDYES) return;
+    // A backup (someone else's, perhaps) that would send the voice and the conversations to another address: asked first
+    if (std::wstring slot = BackupAiSlot(text); slot.rfind(secretkey::kNoAddress, 0) == 0 && slot != secretkey::kNoAddress &&
+        slot != secretkey::Slot(g_settings.voiceAiProvider, g_settings.voiceAiUrl)) {
+        std::wstring address = slot.substr(wcslen(secretkey::kNoAddress));
+        if (address.size() > 160) address = address.substr(0, 160) + L"\u2026";
+        std::wstring ask = std::wstring(CfgT(L"This backup changes the AI service's address\n\nYour voice and conversations would be sent to the address below. Continue only if you know it. Your keys are not sent to it.",
+                                             L"Este backup muda o endere\u00E7o do servi\u00E7o de IA\n\nSua voz e suas conversas seriam enviadas ao endere\u00E7o abaixo. Continue s\u00F3 se voc\u00EA o conhece. Suas chaves n\u00E3o s\u00E3o enviadas a ele.")) +
+                           L"\n" + address;
+        if (BackupMessage(ask.c_str(), MB_ICONWARNING | MB_YESNO) != IDYES) return;
+    }
 
+    std::wstring keyInFile;
     if (!g_cfgOverridesLoaded) LoadCfgOverrides();
     g_cfgOverrides.clear();
     g_cfgLegacy.clear();
@@ -25150,7 +25333,7 @@ void BackupImport() {
             if (!it) { g_cfgLegacy[key] = value; continue; }   // a setting this version no longer has (carried over below)
             if (CfgNoValue(it->type)) continue;
             if (!wcscmp(it->key, L"voiceAiKey")) {   // (an older backup with the key: to the encrypted store)
-                if (!value.empty()) secretkey::Save(value);
+                keyInFile = value;   // (kept below, for the service the backup was using)
                 continue;
             }
             std::wstring base = CfgWindhawkValue(*it);
@@ -25188,8 +25371,9 @@ void BackupImport() {
     }
     g_customIcons = std::move(icons);
     SaveCustomIcons();
-    CfgRefreshValues();
     CfgApplySettings();
+    if (!keyInFile.empty() && secretkey::Save(secretkey::Slot(g_settings.voiceAiProvider, g_settings.voiceAiUrl), keyInFile)) CfgApplySettings();
+    CfgRefreshValues();
     g_appsTime = 0; g_appsForceSwap = true;
     StartLoadingApps();   // the apps come back with the restored icons
     Render();
