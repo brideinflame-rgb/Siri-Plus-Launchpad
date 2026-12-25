@@ -9667,7 +9667,7 @@ float ThemeShadowMargin(float s) {
     switch (ActiveTheme()) {
         case Theme::Glass: case Theme::Light: case Theme::Dark: case Theme::Oled: case Theme::Tinted: case Theme::Smoke: return std::round(18 * s);
         case Theme::Frost: return std::round(18 * s);
-        case Theme::Siri: return std::round(28 * s);   // (a deeper shadow)
+        case Theme::Siri: return std::round(44 * s);   // (a wide shadow that fades out slowly)
         default: return 0.0f;
     }
 }
@@ -13299,7 +13299,7 @@ void DrawSearchBar(const Layout& L, float a) {
             PCWSTR ph = Picking() ? (g_selection.empty() ? Tr(L"Hold an app to select it") : Tr(L"Click apps to select or deselect them")) : g_siriChosen ? TabLabel(g_siriTab)
                       : g_menu.open && g_menu.category && g_menu.hover >= 0 && g_menu.hover < (int)g_menu.items.size() && g_menu.items[g_menu.hover].id != kMenuChatLast ? g_menu.items[g_menu.hover].text.c_str()   // (what the mouse is on)
                       : ChatAvailable() ? CfgT(L"Search or Ask", L"Buscar ou Perguntar") : Tr(L"Search");   // (as macOS 27, when it can be asked)
-            g_brush->SetColor(Fg((g_siriChosen ? 0.62f : 0.4f) * a));
+            g_brush->SetColor(Fg((g_siriChosen || ActiveTheme() == Theme::Siri ? 0.62f : 0.4f) * a));
             g_target->DrawText(ph, (UINT32)wcslen(ph), fmt, text, g_brush.Get());
         }
     } else if (g_query.empty()) {
@@ -14142,6 +14142,20 @@ void DrawThemeShadow(const D2D1_RECT_F& r, float radius, float strength, float s
     }
     g_target->PopLayer();
 }
+// A shadow as light makes it: dark right under the edge, then thinner and thinner, with no visible end (`spread` is where it
+// is gone). The stacked layers get closer together near the shape, which gives that curve
+void DrawSoftShadow(const D2D1_RECT_F& r, float radius, float strength, float spread, float dy) {
+    if (g_settings.light || !g_d2d) return;
+    ID2D1PathGeometry* outside = OutsideOf(r, radius);
+    if (!outside) return;
+    g_target->PushLayer(D2D1::LayerParameters(D2D1::InfiniteRect(), outside), nullptr);
+    const int steps = 16;
+    for (int i = 0; i < steps; i++) {
+        float g = spread * (1 - std::pow((i + 0.5f) / steps, 1 / 2.6f));
+        Fill(D2D1::RectF(r.left - g, r.top - g + dy, r.right + g, r.bottom + g + dy), D2D1::ColorF(0, 0, 0, strength / steps), radius + g);
+    }
+    g_target->PopLayer();
+}
 // Everything but a rounded rectangle (the area a shadow or a glow may paint), kept for the last few shapes
 ID2D1PathGeometry* OutsideOf(const D2D1_RECT_F& r, float radius) {
     if (!g_shadowCuts || !g_d2d) return nullptr;
@@ -14210,7 +14224,7 @@ int LiquidMargin() {
     float extra = std::clamp((g_settings.refraction - 60) / 40.0f, 0.0f, 1.0f);
     int margin = (int)std::lround(64 + 120 * extra * std::max(1.0f, g_layout.scale));
     // Glass blurs much more: enough picture around for the blur to reach (or the edges would darken)
-    if (FlatGlass()) margin = std::max(margin, (int)std::lround(g_settings.blurAmount / 100.0f * 72 * std::max(1.0f, g_layout.scale)));
+    if (FlatGlass()) margin = std::max(margin, (int)std::lround(g_settings.blurAmount / 100.0f * (ActiveTheme() == Theme::Siri ? 126 : 72) * std::max(1.0f, g_layout.scale)));
     return margin;
 }
 
@@ -14366,16 +14380,18 @@ bool EnsureLiquidEffects(ID2D1DeviceContext* dc) {
 // glass, and bending all of it every frame is far too heavy). Then it gets a frosted blur instead of a light softening
 bool FlatGlass() { return ActiveTheme() == Theme::Frost || ActiveTheme() == Theme::Smoke || ActiveTheme() == Theme::Siri || g_settings.refraction <= 0 || !g_settings.siri; }
 float GlassSigma(float s) {
-    return FlatGlass() ? g_settings.blurAmount / 100.0f * 24 * s : std::pow(g_settings.blurAmount / 100.0f, 2.0f) * 4 * s;
+    // (Siri: a deeper blur, so what is behind turns into soft fields of color instead of shapes)
+    return FlatGlass() ? g_settings.blurAmount / 100.0f * (ActiveTheme() == Theme::Siri ? 42 : 24) * s : std::pow(g_settings.blurAmount / 100.0f, 2.0f) * 4 * s;
 }
 // The flat picture is the same for every shape and frame until the background is retaken: it is blurred once and kept
 // (a full-screen blur every frame would be heavy in Fullscreen)
-struct FlatCache { ComPtr<ID2D1Effect> source, blur, color; UINT version = 0, generation = 0; float sigma = -1, dx = 0, dy = 0; };
+struct FlatCache { ComPtr<ID2D1Effect> source, blur, color; UINT version = 0, generation = 0; float sigma = -1, dx = 0, dy = 0; bool vivid = false; };
 [[clang::no_destroy]] FlatCache g_lqFlat;
 void ResetFlatGlass() { g_lqFlat = FlatCache{}; }
 ID2D1Effect* FlatGlassImage(ID2D1DeviceContext* dc, ID2D1Bitmap* snap, float sigma, float dx, float dy) {
     FlatCache& c = g_lqFlat;
-    if (c.color && c.version == g_liquidVersion && c.generation == g_targetGeneration && c.sigma == sigma && c.dx == dx && c.dy == dy)
+    const bool vivid = ActiveTheme() == Theme::Siri;
+    if (c.color && c.vivid == vivid && c.version == g_liquidVersion && c.generation == g_targetGeneration && c.sigma == sigma && c.dx == dx && c.dy == dy)
         return c.color.Get();
     c = FlatCache{};
     if (FAILED(dc->CreateEffect(kClsidAffine, &c.source)) || FAILED(dc->CreateEffect(kClsidGaussianBlur, &c.blur)) ||
@@ -14391,10 +14407,19 @@ ID2D1Effect* FlatGlassImage(ID2D1DeviceContext* dc, ID2D1Bitmap* snap, float sig
     }
     D2D1_MATRIX_5X4_F cm{};
     g_lqColor->GetValue(D2D1_COLORMATRIX_PROP_COLOR_MATRIX, &cm);   // the same light touch of color as Liquid glass
+    if (vivid) {
+        // Siri: the glass darkens what is behind by dimming its light and deepening its colors (a gray veil over it, as
+        // before, left bright wallpapers muddy)
+        const float sat = 1.9f, gain = 0.56f, lw[3] = {0.2126f, 0.7152f, 0.0722f};
+        cm = D2D1_MATRIX_5X4_F{};
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++) cm.m[i][j] = ((1 - sat) * lw[i] + (i == j ? sat : 0.0f)) * gain;
+        cm.m[3][3] = 1;
+    }
     c.color->SetInputEffect(0, last);
     c.color->SetValue(D2D1_COLORMATRIX_PROP_COLOR_MATRIX, cm);
     c.color->SetValue(D2D1_PROPERTY_CACHED, TRUE);   // kept until something above changes
-    c.version = g_liquidVersion; c.generation = g_targetGeneration; c.sigma = sigma; c.dx = dx; c.dy = dy;
+    c.version = g_liquidVersion; c.generation = g_targetGeneration; c.sigma = sigma; c.dx = dx; c.dy = dy; c.vivid = vivid;
     return c.color.Get();
 }
 
@@ -14526,7 +14551,7 @@ void DrawLiquidShape(const D2D1_RECT_F& r, float radius, bool shadow) {
 // Light: bright frosted glass, white top glow, luminous rim and a soft shadow.
 // Clear glass: almost no fill, the wallpaper shows through; a thick-glass edge and a shadow projected on the wallpaper.
 // Siri (macOS 27): two glasses, measured on macOS. The bar and the answers that grow out of it are black at the top and
-// clear up evenly down to about half; the menu, Apps, Files... are an even warm gray. A hairline of light, a deep shadow.
+// clear up evenly down to about half; the menu, Apps, Files... are clearer and even. The colors behind stay alive in both. A hairline of light, a wide shadow.
 bool g_deepGlass;   // Siri theme: the shape being drawn is the bar (or a card it turned into)
 void DrawThemedShapeBody(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdrop, bool shadow);
 void DrawThemedShape(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdrop, bool shadow) {
@@ -14551,9 +14576,9 @@ void DrawThemedShapeBody(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdr
     if (h < 1 || r.right - r.left < 1) return;
     if (theme == Theme::Glass && LiquidActive() && g_surfaceMaxTransparency >= 100) { DrawLiquidShape(r, radius, shadow); return; }
     if (shadow) {
-        if (theme == Theme::Siri) {   // under the shape more than around it
-            if (g_deepGlass) DrawThemeShadow(r, radius, 0.44f, 24 * s, 10 * s);
-            else DrawThemeShadow(r, radius, 0.26f, 20 * s, 7 * s);
+        if (theme == Theme::Siri) {   // a wide soft one below, and a thin one right at the edge that lifts the glass
+            DrawSoftShadow(r, radius, 0.26f, (g_deepGlass ? 34 : 38) * s, (g_deepGlass ? 10 : 12) * s);
+            DrawThemeShadow(r, radius, 0.08f, 4 * s, 1 * s);
         } else if (theme == Theme::Glass) {
             DrawThemeShadow(r, radius, 0.16f, 10 * s, 4 * s);   // small, discreet: just a sense of depth
         } else {
@@ -14567,7 +14592,7 @@ void DrawThemedShapeBody(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdr
     if (backdrop)
         g_target->DrawBitmap(backdrop, D2D1::RectF(0, 0, (float)L.width, (float)L.height), 1, D2D1_BITMAP_INTERPOLATION_MODE_LINEAR,
                              D2D1::RectF(0, 0, g_backdropImage.sourceWidth, g_backdropImage.sourceHeight));
-    if (theme != Theme::Glass && LiquidActive()) DrawLiquidImage(r, radius);   // liquid glass: the bent background under the tint
+    const bool liquid = theme != Theme::Glass && LiquidActive() && DrawLiquidImage(r, radius);   // liquid glass: the bent background under the tint
     D2D1_GRADIENT_STOP lightBody[3] = {
         {0.0f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.52f)},
         {0.5f, D2D1::ColorF(0.97f, 0.97f, 0.99f, 0.40f)},
@@ -14585,15 +14610,21 @@ void DrawThemedShapeBody(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdr
         glassBody[1] = {0.5f, Alpha(c, a)};
         glassBody[2] = {1.0f, Alpha(c, a * 0.94f)};
     }
-    D2D1_GRADIENT_STOP siriBody[3] = {   // the menu and the boxes
-        {0.0f, D2D1::ColorF(0.130f, 0.115f, 0.108f, 0.59f)},
-        {0.5f, D2D1::ColorF(0.145f, 0.130f, 0.128f, 0.54f)},
-        {1.0f, D2D1::ColorF(0.165f, 0.155f, 0.162f, 0.45f)},
+    // Siri: a cool near-black over the picture behind, already dimmed and with deeper colors (see FlatGlassImage); without
+    // that picture (the settings, the Drop shelf) the same colors, firmer
+    constexpr int kSiriStops = 4;
+    const bool vivid = theme == Theme::Siri && liquid;
+    D2D1_GRADIENT_STOP siriBody[kSiriStops] = {   // the menu and the boxes
+        {0.0f, D2D1::ColorF(0.040f, 0.032f, 0.080f, vivid ? 0.34f : 0.62f)},
+        {0.35f, D2D1::ColorF(0.046f, 0.037f, 0.092f, vivid ? 0.285f : 0.58f)},
+        {0.7f, D2D1::ColorF(0.056f, 0.045f, 0.112f, vivid ? 0.24f : 0.54f)},
+        {1.0f, D2D1::ColorF(0.065f, 0.052f, 0.130f, vivid ? 0.20f : 0.50f)},
     };
-    if (g_deepGlass) {
-        siriBody[0] = {0.0f, D2D1::ColorF(0.0f, 0.0f, 0.0f, 0.965f)};
-        siriBody[1] = {0.5f, D2D1::ColorF(0.050f, 0.042f, 0.040f, 0.80f)};
-        siriBody[2] = {1.0f, D2D1::ColorF(0.090f, 0.078f, 0.074f, 0.57f)};
+    if (g_deepGlass) {   // the bar: black at the top, clearing up quicker and quicker to the colors behind
+        siriBody[0] = {0.0f, D2D1::ColorF(0.0f, 0.0f, 0.0f, 0.96f)};
+        siriBody[1] = {0.35f, D2D1::ColorF(0.010f, 0.008f, 0.020f, vivid ? 0.86f : 0.90f)};
+        siriBody[2] = {0.7f, D2D1::ColorF(0.030f, 0.024f, 0.060f, vivid ? 0.62f : 0.75f)};
+        siriBody[3] = {1.0f, D2D1::ColorF(0.050f, 0.040f, 0.100f, vivid ? 0.30f : 0.57f)};
     }
     // Custom liquid glass (Theme::Tinted): the color is solid at the top and gives way to clear glass further down, where the bent background shows.
     // Three separate settings: how solid the top is, where the change happens, and (Glass transparency) how clear the rest is
@@ -14632,18 +14663,25 @@ void DrawThemedShapeBody(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdr
     }
     // Glass transparency also thins out the Light, Siri and Dark glass (80 % = the theme as designed, 100 % = clear)
     float density = std::clamp((100 - transparency) / 20.0f, 0.0f, 2.5f);
-    for (auto* stops : {lightBody, siriBody, darkBody})
+    for (auto* stops : {lightBody, darkBody})
         for (int i = 0; i < 3; i++) stops[i].color.a = std::min(1.0f, stops[i].color.a * density);
+    for (auto& stop : siriBody) stop.color.a = density <= 1 ? stop.color.a * density : Lerp(stop.color.a, 1.0f, (density - 1) / 1.5f);   // (0 %: solid)
     const D2D1_GRADIENT_STOP* body = theme == Theme::Light ? lightBody : theme == Theme::Glass ? glassBody : theme == Theme::Dark ? darkBody
                                    : theme == Theme::Oled ? oledBody : siriBody;
     if (theme == Theme::Smoke)   // Smoke glass: the frosted Glass's own veil first (its milky depth), the smoke over it
         if (auto frost = MakeGradient(glassBody, 3, D2D1::Point2F(0, r.top), D2D1::Point2F(0, r.bottom))) g_target->FillRectangle(r, frost.Get());
     if (auto brush = theme == Theme::Tinted || theme == Theme::Smoke ? MakeGradient(tintBody, kTintStops, D2D1::Point2F(0, r.top), D2D1::Point2F(0, r.bottom))
-                                           : MakeGradient(body, 3, D2D1::Point2F(0, r.top), D2D1::Point2F(0, r.bottom)))
+                                           : MakeGradient(body, theme == Theme::Siri ? kSiriStops : 3, D2D1::Point2F(0, r.top), D2D1::Point2F(0, r.bottom)))
         g_target->FillRectangle(r, brush.Get());
     // A fully clear glass would let the mouse fall through to what is behind (pixels with no alpha are not hit)
     g_brush->SetColor(D2D1::ColorF(0, 0, 0, 1 / 255.0f));
     g_target->FillRectangle(r, g_brush.Get());
+    if (theme == Theme::Siri) {   // light gathering at the bottom of the glass
+        float glowH = std::min(h * 0.30f, 26 * s);
+        D2D1_GRADIENT_STOP glow[2] = {{0.0f, D2D1::ColorF(0.80f, 0.80f, 1.0f, 0.0f)}, {1.0f, D2D1::ColorF(0.80f, 0.80f, 1.0f, 0.08f)}};
+        if (auto low = MakeGradient(glow, 2, D2D1::Point2F(0, r.bottom - glowH), D2D1::Point2F(0, r.bottom)))
+            g_target->FillRectangle(D2D1::RectF(r.left, r.bottom - glowH, r.right, r.bottom), low.Get());
+    }
     const bool optics = theme == Theme::Tinted || theme == Theme::Smoke || (g_settings.glassEffect && (theme == Theme::Light || theme == Theme::Dark || theme == Theme::Oled));
     // How strong the glass light is: softer on the light theme (white on white) and on OLED (keeps the black deep)
     const float ok = theme == Theme::Light ? 0.7f : theme == Theme::Oled ? 1.0f : theme == Theme::Tinted || theme == Theme::Smoke ? 0.5f : 1.0f;
@@ -14710,10 +14748,10 @@ void DrawThemedShapeBody(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdr
         return;
     }
     if (theme == Theme::Siri) {
-        // Only a hairline: along the bottom of the bar; all around the boxes, a little brighter at the top
-        const float top = g_deepGlass ? 0.0f : 0.24f, side = g_deepGlass ? 0.03f : 0.09f, end = g_deepGlass ? 0.26f : 0.18f;
+        // Only a hairline: the light catches the bottom of the bar, and the top and bottom of the boxes
+        const float top = g_deepGlass ? 0.10f : 0.42f, side = g_deepGlass ? 0.10f : 0.13f, end = g_deepGlass ? 0.42f : 0.34f;
         D2D1_GRADIENT_STOP line[4] = {{0.0f, D2D1::ColorF(1, 1, 1, top)}, {std::min(0.4f, 22 * s / h), D2D1::ColorF(1, 1, 1, side)},
-                                      {std::max(0.6f, 1 - 22 * s / h), D2D1::ColorF(1, 1, 1, side)}, {1.0f, D2D1::ColorF(1, 1, 1, end)}};
+                                      {std::max(0.6f, 1 - 22 * s / h), D2D1::ColorF(1, 1, 1, side)}, {1.0f, D2D1::ColorF(0.88f, 0.89f, 1, end)}};
         if (auto edge = MakeGradient(line, 4, D2D1::Point2F(0, r.top), D2D1::Point2F(0, r.bottom))) {
             float bw = std::max(1.0f, 1.0f * s), half = bw / 2, rr = std::max(0.0f, radius - half);
             g_target->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(r.left + half, r.top + half, r.right - half, r.bottom - half), rr, rr), edge.Get(), bw);
