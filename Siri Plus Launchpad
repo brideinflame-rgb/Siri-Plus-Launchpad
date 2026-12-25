@@ -54,7 +54,7 @@ Say **"Hey Siri"** (or press your voice shortcut) and ask: *what's the weather i
 - **Phone**: your phone linked in Phone Link, with its battery and its notifications as they arrive (optional, off by default)
 - **Move the bar**: hold the Siri bar and drag it anywhere, on any monitor
 - **Backup**: save settings, folders, tabs and custom icons to one file and restore them, even after reinstalling
-- **Voice**: click the microphone, press a **voice shortcut** you choose (from anywhere) or say **"Hey Siri"** (off by default). An AI with your own free key (Groq, Gemini, OpenAI, Mistral or another compatible service) writes what you said, or Windows' voice typing (Win+H) does. Say *open Spotify*, *close Spotify*, *switch to Chrome*, *open the Downloads folder*, *find the file contract*, *set a timer for 10 minutes*, *remind me at 3 pm to call Ana*, *pause* / *next song*, *turn on dark mode*, *weather in Recife*, or ask a question
+- **Voice**: click the microphone, press a **voice shortcut** you choose (from anywhere) or say **"Hey Siri"** (off by default). An AI with your own free key (Groq, Gemini, OpenAI, Mistral or another compatible service) writes what you said, or Windows' voice typing (Win+H) does. Say *open Spotify*, *close Spotify*, *switch to Chrome*, *open the Downloads folder*, *find the file contract*, *set a timer for 10 minutes*, *remind me at 3 pm to call Ana*, *pause* / *next song*, *turn on dark mode*, *weather in Recife*, or ask a question Short sounds, made by the mod itself, tell when it is listening, thinking, done and answering (*Siri sounds*, with their own volume).
 - **Timers and reminders**: by voice; while a timer runs a Windows notification (or a pill in the theme's colors) counts down, and when it ends a notification stays on screen with a sound (and Siri says it, with spoken replies)
 - **Conversation**: a question (said or typed, then Enter on "— Ask Siri") opens a Siri card that answers with the same AI and can do what you ask (open an app, search, show the weather, run an action). Conversations are kept in a side list, or none at all with the **anonymous** button
 - **Weather**: *weather* or *weather in London* shows a card with the temperature, the day's high and low, the next hours and the next 7 days; *tomorrow*, a weekday (*on Friday*, *na sexta*) or *this week* answers for that day
@@ -250,7 +250,7 @@ All options are in the **⋯** settings panel (in seven languages) and in the mo
 | ⑥ Opening | Open with the Windows key and/or the Start button |
 | ⑦ Apps and icons | Icon size, text size of the results (80 to 160 %), columns, scrolling direction, jiggle, drag to the taskbar to pin, icon gallery folder |
 | Search | Ignore accents (on by default), calculator, weather in the bar and your city |
-| Voice | Voice search, while listening (Siri sphere or inside the bar), speech recognition (AI with your key or Windows voice typing), voice shortcut (none by default), Hey Siri, spoken replies and their voice, AI service, key, model and address |
+| Voice | Voice search, while listening (Siri sphere or inside the bar), Siri sounds and their volume, speech recognition (AI with your key or Windows voice typing), voice shortcut (none by default), Hey Siri, spoken replies and their voice, AI service, key, model and address |
 | Conversation | Conversations with the AI, keep them on this PC, anonymous by default, conversation model |
 | ⑧ Files | On/off, search history, list or icons, indexer, maximum results |
 | ⑨ Clipboard | On/off, number of items kept, how long a copy stays |
@@ -457,6 +457,14 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
   $options:pt-BR:
   - orb: Esfera da Siri (a barra vira a esfera)
   - bar: Dentro da barra
+- sounds: true
+  $name: Siri sounds
+  $name:pt-BR: Sons da Siri
+  $description: "Short sounds while you talk to Siri: it is listening, thinking, done, and an answer"
+  $description:pt-BR: "Sons curtos enquanto você fala com a Siri: ouvindo, pensando, pronto e resposta"
+- soundsVolume: 60
+  $name: "Siri sounds: volume (0-100)"
+  $name:pt-BR: "Sons da Siri: volume (0–100)"
 - voiceEngine: ai
   $name: Speech recognition
   $name:pt-BR: Reconhecimento de voz
@@ -506,7 +514,7 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
   - pill: Pílula
   - both: Ambas
   - none: Nenhum
-- voiceReply: none
+- voiceReply: all
   $name: "Spoken replies"
   $name:pt-BR: "Respostas faladas"
   $description: "Siri answers aloud what you asked by voice, with a Windows voice on this PC (offline): \"Opening Spotify\", \"Bluetooth on\", the weather, what a search found and, with Everything, the conversation's answers"
@@ -859,26 +867,26 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
     $name:pt-BR: "Altura da barra (px)"
     $description: "How tall the search bar is"
     $description:pt-BR: "A altura da barra de pesquisa"
-  - panelWidth: 680
+  - panelWidth: 900
     $name: "Applications: results box width (px)"
     $name:pt-BR: "Aplicativos: largura da caixa de resultados (px)"
     $description: "Also used by the general search"
     $description:pt-BR: "Também usada pela pesquisa geral"
-  - panelRows: 3
+  - panelRows: 4
     $name: "Applications: results box rows"
     $name:pt-BR: "Aplicativos: linhas da caixa de resultados"
-    $description: "How many rows show before it scrolls"
-    $description:pt-BR: "Quantas linhas aparecem antes de rolar"
-  - filesWidth: 0
+    $description: "How many rows show before it scrolls (fewer on a small screen, so the bar stays in its place)"
+    $description:pt-BR: "Quantas linhas aparecem antes de rolar (menos em uma tela pequena, para a barra ficar no lugar)"
+  - filesWidth: 900
     $name: "Files: results box width (px)"
     $name:pt-BR: "Arquivos: largura da caixa de resultados (px)"
     $description: 0 = same width as the bar
     $description:pt-BR: "0 = mesma largura da barra"
-  - filesRows: 3
+  - filesRows: 4
     $name: "Files: results box rows"
     $name:pt-BR: "Arquivos: linhas da caixa de resultados"
-    $description: "How many rows show before it scrolls"
-    $description:pt-BR: "Quantas linhas aparecem antes de rolar"
+    $description: "How many rows show before it scrolls (fewer on a small screen, so the bar stays in its place)"
+    $description:pt-BR: "Quantas linhas aparecem antes de rolar (menos em uma tela pequena, para a barra ficar no lugar)"
   - actionsRows: 3
     $name: "Actions: results box rows"
     $name:pt-BR: "Ações: linhas da caixa de resultados"
@@ -1092,7 +1100,7 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
     $name:pt-BR: "Lembrar pesquisas"
     $description: Shown when the Files search is empty
     $description:pt-BR: "Aparecem quando a pesquisa de Arquivos está vazia"
-  - view: list
+  - view: icons
     $name: Results view
     $name:pt-BR: "Exibição dos resultados"
     $description: "Files results while you type. With an empty search, recent searches always show as a list"
@@ -1886,6 +1894,12 @@ const ZhTranslation kZhTranslations[] = {
     {L"15 minutes", L"15 分钟"},
     {L"30 minutes", L"30 分钟"},
     {L"Search or Ask", L"搜索或提问"},
+    {L"Siri sounds", L"Siri 声音"},
+    {L"Siri sounds: volume", L"Siri 声音：音量"},
+    {L"How loud the sounds are", L"声音的音量大小"},
+    {L"Short sounds while you talk to Siri: it is listening, thinking, done, and an answer", L"与 Siri 对话时的提示音：正在聆听、正在思考、完成和回答"},
+    {L"Turn on Siri sounds first", L"请先开启 Siri 声音"},
+    {L"Looking into it", L"正在查询"},
     {L"Copied ", L"复制于 "},
     {L"Text", L"文本"},
     {L"Clear", L"清除"},
@@ -2193,6 +2207,8 @@ struct Settings {
     int heySiriSensitivity = 1;   // 0 low (the phrase clearly heard), 1 normal, 2 high (also half-heard)
     int timerShow = 1;            // a running timer shows: 1 as a notification, 2 as a pill on top, 3 both, 0 not
     bool voiceOrb = true;
+    bool sounds = true;       // Siri's sounds (voice)
+    int soundsVolume = 60;
     int voiceEngine = 0;          // 0 automatic, 1 Windows voice typing (Win+H), 2 the offline list, 3 AI with the user's key
     std::wstring voiceAiProvider = L"groq", voiceAiKey, voiceAiModel, voiceAiUrl;
     bool actionStatus = true;
@@ -3668,6 +3684,36 @@ const CfgTranslation kCfgTranslations[] = {
      L"Toutes les copies quittent l’historique et le contenu actuel du presse-papiers est effacé",
      L"Alle Kopien verlassen den Verlauf, und der aktuelle Inhalt der Zwischenablage wird gelöscht",
      L"Tutte le copie escono dalla cronologia e il contenuto attuale degli appunti viene cancellato"},
+    {L"Siri sounds",
+     L"Sonidos de Siri",
+     L"Sons de Siri",
+     L"Siri-Töne",
+     L"Suoni di Siri"},
+    {L"Siri sounds: volume",
+     L"Sonidos de Siri: volumen",
+     L"Sons de Siri : volume",
+     L"Siri-Töne: Lautstärke",
+     L"Suoni di Siri: volume"},
+    {L"How loud the sounds are",
+     L"Lo altos que suenan",
+     L"Le volume des sons",
+     L"Wie laut die Töne sind",
+     L"Quanto sono forti i suoni"},
+    {L"Short sounds while you talk to Siri: it is listening, thinking, done, and an answer",
+     L"Sonidos cortos mientras hablas con Siri: escuchando, pensando, listo y una respuesta",
+     L"Sons courts pendant que vous parlez à Siri : écoute, réflexion, terminé et réponse",
+     L"Kurze Töne beim Sprechen mit Siri: hört zu, denkt nach, fertig und Antwort",
+     L"Suoni brevi mentre parli con Siri: ascolto, riflessione, fatto e risposta"},
+    {L"Turn on Siri sounds first",
+     L"Activa primero los sonidos de Siri",
+     L"Activez d’abord les sons de Siri",
+     L"Zuerst die Siri-Töne einschalten",
+     L"Attiva prima i suoni di Siri"},
+    {L"Looking into it",
+     L"Consultándolo",
+     L"Je vérifie",
+     L"Ich sehe nach",
+     L"Verifico"},
     {L"Search or Ask",
      L"Buscar o preguntar",
      L"Rechercher ou demander",
@@ -4491,6 +4537,10 @@ const CfgItem kCfgItems[] = {
      L"Siri sphere: as on macOS, the bar shrinks into a glass sphere that lights up while you speak (Floating and Original Siri; Window and Fullscreen listen inside the bar). Right-click the microphone for the settings",
      L"Esfera da Siri: como no macOS, a barra se fecha numa esfera de vidro que acende enquanto você fala (Flutuante e Siri original; Janela e Tela cheia ouvem dentro da barra). Clique com o botão direito no microfone para as configurações",
      0, 0, 0, nullptr, CFG_OPTS(kOptVoiceAnim)},
+    {2, kCfgToggle, L"sounds", L"Siri sounds", L"Sons da Siri", L"Short sounds while you talk to Siri: it is listening, thinking, done, and an answer",
+     L"Sons curtos enquanto você fala com a Siri: ouvindo, pensando, pronto e resposta", 0, 0, 0, nullptr, nullptr, 0},
+    {2, kCfgSlider, L"soundsVolume", L"Siri sounds: volume", L"Sons da Siri: volume", L"How loud the sounds are", L"Quão altos são os sons",
+     0, 100, 5, nullptr, nullptr, 0},
     {2, kCfgChoice, L"voiceEngine", L"Speech recognition", L"Reconhecimento de voz",
      L"AI with your key: the mod listens itself and a speech AI (Groq's Whisper by default, free key) writes what you said, any phrase. Windows voice typing: the Win+H dictation",
      L"IA com a sua chave: o próprio mod ouve e uma IA de fala (o Whisper da Groq por padrão, chave gratuita) escreve o que você disse, qualquer frase. Digitação por voz do Windows: o ditado do Win+H",
@@ -5107,10 +5157,10 @@ const CfgDefault kCfgDefaults[] = {
     {L"appearance.tintColor", L"#050505"},
     {L"siri.pillWidth", L"560"},
     {L"siri.pillHeight", L"96"},
-    {L"siri.panelWidth", L"680"},
-    {L"siri.panelRows", L"3"},
-    {L"siri.filesWidth", L"0"},
-    {L"siri.filesRows", L"3"},
+    {L"siri.panelWidth", L"900"},
+    {L"siri.panelRows", L"4"},
+    {L"siri.filesWidth", L"900"},
+    {L"siri.filesRows", L"4"},
     {L"siri.actionsRows", L"3"},
     {L"siri.clipboardWidth", L"0"},
     {L"siri.clipboardRows", L"5"},
@@ -5121,12 +5171,14 @@ const CfgDefault kCfgDefaults[] = {
     {L"ignoreAccents", L"1"},
     {L"voiceSearch", L"1"},
     {L"voiceAnimation", L"orb"},
+    {L"sounds", L"1"},
+    {L"soundsVolume", L"60"},
     {L"voiceEngine", L"ai"},
     {L"voiceShortcut", L""},   // (none: a system-wide shortcut takes its keys from every program; the user picks one)
     {L"heySiri", L"0"},
     {L"heySiriSensitivity", L"normal"},
     {L"timerShow", L"notification"},
-    {L"voiceReply", L"none"},
+    {L"voiceReply", L"all"},
     {L"voiceReplyVoice", L"auto"},
     {L"voiceReplyEngine", L"windows"},
     {L"voiceReplyAiVoice", L""},
@@ -5186,7 +5238,7 @@ const CfgDefault kCfgDefaults[] = {
     {L"grid.dragToPin", L"1"},
     {L"files.enabled", L"1"},
     {L"files.history", L"1"},
-    {L"files.view", L"list"},
+    {L"files.view", L"icons"},
     {L"files.indexer", L"auto"},
     {L"files.maxResults", L"50"},
     {L"clipboard.enabled", L"1"},
@@ -5729,6 +5781,8 @@ void LoadSettings() {
         s.voiceReplyAiModel = S(L"voiceReplyAiModel");
     }
     s.voiceOrb = S(L"voiceAnimation") != L"bar";
+    s.sounds = I(L"sounds") != 0;
+    s.soundsVolume = std::clamp(I(L"soundsVolume"), 0, 100);
     {
         std::wstring e = S(L"voiceEngine");
         s.voiceEngine = e == L"typing" ? 1 : 3;   // (AI, also for the old "auto" and "list")
@@ -6440,6 +6494,8 @@ float g_pillIntro = 1.0f; // 0 -> 1: circle -> pill
 float g_voiceOrb = 0.0f, g_voiceOut = 0.0f;
 double g_voiceOrbAt = 0;   // when it became a sphere
 bool g_voiceSpin;          // something was heard: the dots show on the way out
+bool g_voiceWasSending;    // what was said is being understood (as of the last frame), and since when
+double g_voiceSendAt = -1e9;
 float g_voiceLevel;        // the voice's loudness, smoothed (0..1)
 // What an action is doing, shown in the bar itself (as the Siri of macOS 27 says "Working"): the bar (or the sphere)
 // becomes a short pill with turning dots and "Turning off Bluetooth…", then a check and "Bluetooth off", then the
@@ -6478,6 +6534,7 @@ struct SiriWidget {
     std::wstring path, title, info;
     std::vector<UINT32> pixels;
     int pw = 0, ph = 0;
+    bool full = false;   // the weather: with the hours and the week (a click opens them)
 };
 [[clang::no_destroy]] SiriWidget g_wg;
 // The conversation with the AI (with the widgets, further down: ChatState)
@@ -10137,8 +10194,8 @@ int SiriPanelSettingW(int tab) {
     int w = tab == 1 ? g_settings.filesPanelW : tab == 2 ? g_settings.clipPanelW : tab == 3 ? g_settings.actionsPanelW : g_settings.siriPanelW;
     return w > 0 ? w : g_settings.siriPillW;   // 0 = as wide as the bar
 }
-int g_clipRowsFit = 99;   // Clipboard: the rows that fit on this screen with the bar in its place (SiriAreaFor)
-int SiriRowsFor(int tab) { if (tab == 5) return std::max(g_settings.siriRows, g_settings.filesRows); return tab == 1 ? g_settings.filesRows : tab == 2 ? std::min(g_settings.clipRows, g_clipRowsFit) : tab == 3 ? g_settings.actionsRows : g_settings.siriRows; }
+int g_rowsFit = 99;   // the rows of a box that fit on this screen with the bar in its place (SiriAreaFor)
+int SiriRowsFor(int tab) { if (tab == 5) return std::min(std::max(g_settings.siriRows, g_settings.filesRows), g_rowsFit); return tab == 1 ? std::min(g_settings.filesRows, g_rowsFit) : tab == 2 ? std::min(g_settings.clipRows, g_rowsFit) : tab == 3 ? g_settings.actionsRows : std::min(g_settings.siriRows, g_rowsFit); }
 int SiriMaxPanelW() { int w = 0; for (int t = 0; t < 4; t++) w = std::max(w, SiriPanelSettingW(t)); return w; }
 int SiriMaxRows() { int r = 0; for (int t = 0; t < 4; t++) r = std::max(r, SiriRowsFor(t)); return r; }
 float g_siriPanelWShown = 0;   // the box width on screen: glides to the new category's width
@@ -10163,7 +10220,7 @@ int SiriWindowHeight(float s) {
 [[clang::no_destroy]] ComPtr<IDWriteTextFormat> g_qsFormat;
 float g_qsFormatSize;
 IDWriteTextFormat* QuickStatusFormat(float h) {
-    float size = std::round(h * 0.33f);
+    float size = std::round(h * 0.31f);
     if (!g_qsFormat || g_qsFormatSize != size) {
         g_qsFormat.Reset();
         g_qsFormatSize = size;
@@ -10187,7 +10244,7 @@ D2D1_RECT_F LerpRect(const D2D1_RECT_F& a, const D2D1_RECT_F& b, float t);
 D2D1_RECT_F QuickStatusRect(const D2D1_RECT_F& bar, float pillH, float pillW, float cx, float cy) {
     float t = std::clamp((float)(Now() - g_qs.morphAt) / 0.42f, 0.0f, 1.0f);
     if (g_qs.phase == 3) return LerpRect(g_qs.from, bar, EaseInOut(t));   // back into the bar
-    float h = std::round(pillH * 0.74f);
+    float h = std::round(pillH * 0.60f);
     const std::wstring& text = g_qs.phase == 0 ? g_qs.working : g_qs.done;
     float w = std::clamp(QuickStatusTextWidth(text, h) + h * 1.45f, h * 2.2f, pillW);
     float d = h * PillIntroScale(), cw = std::max(d, d + (w - h) * PillIntroWidth());   // (closes like the bar)
@@ -10282,9 +10339,13 @@ float WidgetSentenceHeight(const std::wstring& text, float width, float s) {
     layout->GetMetrics(&m);
     return std::ceil(m.height);
 }
-constexpr float kWgHead = 46, kWgCard = 150, kWgDay = 27;   // (kWgDay: a row of the week)
+constexpr float kWgHead = 46, kWgCard = 150, kWgCardShort = 84, kWgDay = 27;   // (kWgDay: a row of the week)
+// Just the weather now: the small card of macOS (the sentence and today)
+bool WeatherShort() { return !g_wg.full && g_wg.weather.ok && g_wg.weather.asked <= 0; }
+float WeatherHead() { return WeatherShort() ? 20.0f : kWgHead; }
 float WidgetWeatherHeight(float w, float s) {
-    float h = kWgHead * s + WidgetSentenceHeight(WeatherSentence(g_wg.weather), w - 36 * s, s);
+    float h = WeatherHead() * s + WidgetSentenceHeight(WeatherSentence(g_wg.weather), w - 36 * s, s);
+    if (WeatherShort()) return h + (8 + kWgCardShort + 12) * s;
     float week = g_wg.weather.dayMax.empty() ? 0 : 8 * s + g_wg.weather.dayMax.size() * kWgDay * s + 12 * s;
     return h + (g_wg.weather.ok ? 12 * s + kWgCard * s + week + 14 * s : 20 * s);
 }
@@ -10300,7 +10361,7 @@ D2D1_RECT_F WidgetRect(const D2D1_RECT_F& bar, float pillH, float pillW, float c
     float t = std::clamp((float)(Now() - g_wg.morphAt) / 0.45f, 0.0f, 1.0f);
     if (g_wg.phase == 2) return LerpRect(g_wg.from, bar, EaseInOut(t));
     if (g_wg.phase == 0) {
-        float h = std::round(pillH * 0.74f), w = std::clamp(QuickStatusTextWidth(g_wg.loading, h) + h * 1.45f, h * 2.2f, pillW);
+        float h = std::round(pillH * 0.60f), w = std::clamp(QuickStatusTextWidth(g_wg.loading, h) + h * 1.45f, h * 2.2f, pillW);
         return LerpRect(g_wg.from, D2D1::RectF(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), BackOutK(t, 0.9f));
     }
     return LerpRect(g_wg.from, WidgetPanelRect(bar, pillH, pillW, cx), BackOutK(t, 0.6f));
@@ -10367,7 +10428,7 @@ void ComputeSiriLayout() {
     L.cellHeight = SiriCellHeight(s);
 
     float available = std::max(L.icon * 2, panelW - 2 * pad);
-    float minCell = L.icon + 34 * s;
+    float minCell = L.icon + (g_settings.siriOriginal && panelW >= 800 * s ? 60 : 34) * s;   // (a wide box: seven to a row, as macOS)
     L.columns = g_settings.columns > 0 ? g_settings.columns : std::clamp((int)(available / minCell), 3, 10);
     g_recommendedCount = L.columns;
     L.cellWidth = std::floor(available / L.columns);
@@ -11537,8 +11598,8 @@ void DrawPageDots(const Layout& L, float scroll, float a) {
 }
 
 D2D1_RECT_F VoiceButtonRect(const Layout& L);
-// Original Siri before anything is picked or typed: no magnifier, the text starts at the bar's end (as macOS 27)
-bool BareBar() { return g_settings.siriOriginal && !g_siriChosen && g_query.empty() && !Picking(); }
+// Original Siri with no category picked: no magnifier, the text starts at the bar's end (as macOS 27)
+bool BareBar() { return g_settings.siriOriginal && (!g_siriChosen || g_siriTab == kTabAll) && !g_backHover && !Picking(); }
 D2D1_RECT_F QueryTextRect(const Layout& L) {
     float s = L.scale; bool siri = g_settings.siri;
     bool box = g_settings.searchBox && !siri;
@@ -11707,6 +11768,140 @@ bool g_voiceHover;
 bool g_voiceSpaceEaten;   // the voice shortcut started the microphone: its space is not typed
 struct VoiceResult { std::wstring text; HRESULT hr = S_OK; std::wstring error; };   // hr E_ABORT: canceled; error: for the user
 void AiListen(VoiceResult* res);   // the AI speech engine: records, sends to the user's service, the text back
+
+// ---------- Siri's sounds ----------
+// Four short sounds made here, note by note (no recording): listening, thinking (soft pulses until it ends), done, and
+// an answer coming in. One thread writes them to the speakers in small pieces, so one can fade into the next
+namespace sirisound {
+enum Kind { kNone, kListen, kThink, kDone, kAnswer };
+SRWLOCK g_lock = SRWLOCK_INIT;
+int g_kind = kNone, g_oldKind = kNone;   // under the lock: what plays, and what fades out under it
+double g_at = 0, g_oldAt = 0, g_oldGain = 0;
+std::atomic<bool> g_quit{false};
+std::atomic<int> g_volume{60};
+std::atomic<DWORD> g_listenUntil{0};     // the listening sound is still in the room until then (see aivoice::Record)
+HANDLE g_thread, g_wake;
+constexpr int kHz = 44100, kPiece = 882, kPieces = 4;   // (20 ms each)
+double Note(double t, double hz, double attack, double tau) {
+    if (t < 0) return 0;
+    double e = t < attack ? 0.5 - 0.5 * std::cos(3.14159265 * t / attack) : std::exp(-(t - attack) / tau);
+    return e * std::sin(6.283185307 * hz * t);
+}
+double LengthOf(int kind) { return kind == kListen ? 1.1 : kind == kThink ? 30.0 : kind == kDone ? 2.2 : kind == kAnswer ? 2.8 : 0; }
+double At(int kind, double t) {
+    switch (kind) {
+        case kListen:   // F and C, opening upward
+            return 0.17 * Note(t, 174.6, 0.09, 0.13) + 0.12 * Note(t - 0.03, 261.6, 0.09, 0.14) + 0.08 * Note(t - 0.05, 349.2, 0.10, 0.18) + 0.22 * Note(t - 0.06, 523.3, 0.08, 0.15);
+        case kThink: {  // a low A, then small taps an octave up that go on quietly
+            double v = 0.30 * Note(t, 220, 0.006, 0.38);
+            for (int k = std::max(0, (int)((t - 0.19) / 0.39) - 3), end = k + 4; k < end; k++) {
+                double at = 0.19 + k * 0.39, a = std::max(0.035, 0.22 * std::exp(-k * 0.55));
+                v += a * Note(t - at, 440, 0.005, 0.16) + a * 0.16 * Note(t - at, 1760, 0.004, 0.09);
+            }
+            return v * (t > 28 ? std::max(0.0, (30 - t) / 2) : 1.0);
+        }
+        case kDone:     // the same A, fuller, and one clear tap
+            return 0.36 * Note(t, 220, 0.006, 0.42) + 0.24 * Note(t - 0.19, 440, 0.005, 0.24) + 0.04 * Note(t - 0.19, 880, 0.005, 0.14) + 0.07 * Note(t - 0.58, 440, 0.005, 0.22);
+        case kAnswer:   // an F chord that swells and lets go
+            return 0.10 * Note(t, 130.8, 0.38, 0.40) + 0.13 * Note(t, 174.6, 0.38, 0.40) + 0.05 * Note(t, 220, 0.34, 0.30) + 0.13 * Note(t - 0.03, 261.6, 0.36, 0.50) +
+                   0.14 * Note(t - 0.05, 349.2, 0.38, 0.42) + 0.15 * Note(t - 0.08, 523.3, 0.42, 0.60);
+    }
+    return 0;
+}
+// The next piece of what plays (false: silence, nothing left)
+bool Fill(short* out) {
+    AcquireSRWLockExclusive(&g_lock);
+    int kind = g_kind, old = g_oldKind;
+    double at = g_at, oldAt = g_oldAt, oldGain = g_oldGain;
+    if (kind != kNone && (g_at += (double)kPiece / kHz) >= LengthOf(kind)) g_kind = kNone;
+    if (old != kNone) {
+        g_oldAt += (double)kPiece / kHz; g_oldGain -= 0.25;   // (gone in 80 ms)
+        if (g_oldGain <= 0) g_oldKind = kNone;
+    }
+    ReleaseSRWLockExclusive(&g_lock);
+    double vol = g_volume / 100.0;
+    for (int i = 0; i < kPiece; i++) {
+        double dt = (double)i / kHz, v = 0;
+        if (kind != kNone) v += At(kind, at + dt) * std::min(1.0, (LengthOf(kind) - at - dt) / 0.05);
+        if (old != kNone) v += At(old, oldAt + dt) * std::max(0.0, oldGain - 0.25 * i / kPiece);
+        out[i] = (short)std::lround(std::clamp(v * vol, -0.95, 0.95) * 32767);
+    }
+    return kind != kNone || old != kNone;
+}
+DWORD WINAPI Thread(void*) {
+    while (!g_quit) {
+        WaitForSingleObject(g_wake, INFINITE);
+        if (g_quit) break;
+        WAVEFORMATEX f{};
+        f.wFormatTag = WAVE_FORMAT_PCM; f.nChannels = 1; f.nSamplesPerSec = kHz; f.wBitsPerSample = 16;
+        f.nBlockAlign = 2; f.nAvgBytesPerSec = kHz * 2;
+        HANDLE ev = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+        HWAVEOUT out = nullptr;
+        if (!ev || waveOutOpen(&out, WAVE_MAPPER, &f, (DWORD_PTR)ev, 0, CALLBACK_EVENT) != MMSYSERR_NOERROR) {   // (no speakers: quiet)
+            if (ev) CloseHandle(ev);
+            AcquireSRWLockExclusive(&g_lock);
+            g_kind = g_oldKind = kNone;
+            ReleaseSRWLockExclusive(&g_lock);
+            continue;
+        }
+        std::vector<short> data((size_t)kPiece * kPieces);
+        WAVEHDR hdr[kPieces] = {};
+        for (int i = 0; i < kPieces; i++) {
+            hdr[i].lpData = (LPSTR)(data.data() + i * kPiece); hdr[i].dwBufferLength = kPiece * 2;
+            waveOutPrepareHeader(out, &hdr[i], sizeof(WAVEHDR));
+            hdr[i].dwFlags |= WHDR_DONE;
+        }
+        for (int quiet = 0; !g_quit && quiet < 50;) {   // (kept open 1 s after the last sound, for the next one)
+            bool wrote = false;
+            for (int i = 0; i < kPieces && !g_quit; i++) {
+                if (!(hdr[i].dwFlags & WHDR_DONE)) continue;
+                quiet = Fill((short*)hdr[i].lpData) ? 0 : quiet + 1;
+                hdr[i].dwFlags &= ~WHDR_DONE;
+                if (waveOutWrite(out, &hdr[i], sizeof(WAVEHDR)) != MMSYSERR_NOERROR) { hdr[i].dwFlags |= WHDR_DONE; quiet = 1000; break; }   // (unplugged)
+                wrote = true;
+            }
+            if (!wrote) WaitForSingleObject(ev, 40);
+        }
+        waveOutReset(out);
+        for (auto& h : hdr) waveOutUnprepareHeader(out, &h, sizeof(WAVEHDR));
+        waveOutClose(out);
+        CloseHandle(ev);
+        AcquireSRWLockShared(&g_lock);
+        bool more = g_kind != kNone;   // (asked while it was closing)
+        ReleaseSRWLockShared(&g_lock);
+        if (more) SetEvent(g_wake);
+    }
+    return 0;
+}
+int Playing() { AcquireSRWLockShared(&g_lock); int k = g_kind; ReleaseSRWLockShared(&g_lock); return k; }
+void Play(int kind) {
+    if (kind != kNone && (!g_settings.sounds || g_settings.soundsVolume <= 0)) kind = kNone;
+    if (kind == kNone && !g_thread) return;
+    g_volume = g_settings.soundsVolume;
+    if (!g_wake) g_wake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    if (!g_wake) return;
+    AcquireSRWLockExclusive(&g_lock);
+    if (g_kind != kNone) { g_oldKind = g_kind; g_oldAt = g_at; g_oldGain = 1; }
+    g_kind = kind; g_at = 0;
+    ReleaseSRWLockExclusive(&g_lock);
+    if (kind == kListen) g_listenUntil = GetTickCount() + 750;
+    if (kind == kNone) return;
+    if (!g_thread) g_thread = CreateThread(nullptr, 0, Thread, nullptr, 0, nullptr);
+    SetEvent(g_wake);
+}
+void Stop() { Play(kNone); }
+void Wait() {   // the mod is going away
+    g_quit = true;
+    if (g_wake) SetEvent(g_wake);
+    if (g_thread) { WaitForSingleObject(g_thread, INFINITE); CloseHandle(g_thread); g_thread = nullptr; }
+    if (g_wake) { CloseHandle(g_wake); g_wake = nullptr; }
+    g_kind = g_oldKind = kNone;
+    g_quit = false;
+}
+// What was asked by voice sounds; what was typed stays quiet
+bool Asked() { return Now() - tts::g_askedAt < 45; }
+void Reply(int kind) { if (Asked()) Play(kind); }
+}  // namespace sirisound
 
 namespace voice {
 // Waits for a WinRT async operation (the weather's location); stops it when the listening is canceled.
@@ -11993,6 +12188,7 @@ void StartVoiceTyping() {
     g_voiceTyping = true;
     g_voiceListening = true;
     g_voiceStart = Now();
+    sirisound::Play(sirisound::kListen);
     // Win+H opens voice typing for the focused field: only when the launcher really has the focus (else it would open
     // in the program the user was in). Voice typing's own panel is left as Windows shows it
     if (GetForegroundWindow() != wnd) SetForegroundWindow(wnd);
@@ -12752,12 +12948,13 @@ void StartVoice() {
     g_voiceFinish = false;
     g_voiceListening = true;
     g_voiceStart = Now();
-    if (!VoiceAsk(2)) g_voiceListening = false;
+    sirisound::Play(sirisound::kListen);
+    if (!VoiceAsk(2)) { g_voiceListening = false; sirisound::Stop(); }
     StartFrames(); Render();
 }
 void StopVoice() {
     if (g_voiceTyping) EndVoiceTyping();
-    else if (g_voiceListening) { g_voiceCancel = true; Wh_Log(L"Voice: listening stopped (Esc, or the launcher closed)"); }
+    else if (g_voiceListening) { g_voiceCancel = true; sirisound::Stop(); Wh_Log(L"Voice: listening stopped (Esc, or the launcher closed)"); }
 }
 std::atomic<bool> g_voiceFinish{false};   // AI speech: the microphone clicked again: what was said is sent now
 void ToggleVoice() {
@@ -12828,10 +13025,20 @@ bool VoiceFileFound() {
     if (!StartQuickStatus(target)) { tts::Reply(std::wstring(CfgT(L"Opening ", L"Abrindo ")) + one->name); RunQuickStatusTarget(target, false); }
     return true;
 }
+bool StillThinking();   // an answer (the conversation's, the weather) is on its way
 void OnVoiceResult(VoiceResult* res) {
     std::unique_ptr<VoiceResult> r(res);
     g_voiceListening = false;
     if (!g_voiceTyping) quickaudio::CloseMeters();
+    // However it ends: the thinking sound stops, with "done" when something was heard (an answer still coming keeps it)
+    struct SoundEnd {
+        bool heard = false;
+        ~SoundEnd() {
+            if (sirisound::Playing() != sirisound::kThink) return;
+            if (heard && g_shown && !g_closing && StillThinking()) return;
+            sirisound::Play(heard ? sirisound::kDone : sirisound::kNone);
+        }
+    } sound;
     if (!g_shown || g_closing) return;
     Render();
     if (r->hr == E_ABORT) return;   // canceled
@@ -12845,6 +13052,7 @@ void OnVoiceResult(VoiceResult* res) {
     while (!said.empty() && (said.back() == L'.' || said.back() == L' ' || said.back() == L'?' || said.back() == L'!')) said.pop_back();
     said = SpokenSymbols(said);   // ("relatório ponto pdf" -> "relatório.pdf")
     if (said.empty()) return;   // nothing was heard
+    sound.heard = true;
     tts::g_askedAt = Now();       // (asked by voice: answered aloud, when spoken replies are on)
     g_voiceSpin = true;         // (the sphere shows its dots on the way back)
     {   // "timer de 10 minutos", "me lembre às 15h de…", "cancelar o timer"
@@ -14484,6 +14692,96 @@ void DrawThemedShapeBody(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdr
     g_target->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(r.left + half, r.top + half, r.right - half, r.bottom - half), rr, rr), rim.Get(), bw);
 }
 
+// Light split into its colors, as in Siri's sphere on macOS 27: red, green and blue are three soft shapes that move a
+// little apart as the voice gets louder; where they overlap the light is white, and at the edges it breaks into yellow,
+// cyan, violet... Painted pixel by pixel in a small picture (it is all soft, so it can be drawn larger)
+struct LightPicture { ComPtr<ID2D1Bitmap> bitmap; std::vector<UINT32> px; UINT w = 0, h = 0, gen = 0; };
+[[clang::no_destroy]] LightPicture g_lensLight, g_hillLight;
+void DrawLight(LightPicture& p, UINT w, UINT h, const D2D1_RECT_F& to, float alpha, const auto& shade) {
+    if (alpha <= 0.002f) return;
+    p.px.resize((size_t)w * h);
+    for (UINT y = 0; y < h; y++)
+        for (UINT x = 0; x < w; x++) {
+            float c[3] = {0, 0, 0};
+            shade((x + 0.5f) / w, (y + 0.5f) / h, c);
+            // A little of the light in every color: glowing tints, not the bare red, green and blue
+            float all = std::max({c[0], c[1], c[2]}) * 0.22f;
+            for (float& k : c) k = all + k * 0.80f;
+            UINT v[3], a = 0;
+            for (int k = 0; k < 3; k++) { v[k] = (UINT)(std::clamp(c[k], 0.0f, 1.0f) * 255); a = std::max(a, v[k]); }
+            p.px[(size_t)y * w + x] = a << 24 | v[0] << 16 | v[1] << 8 | v[2];   // (premultiplied: the light's own color)
+        }
+    if (p.gen != g_targetGeneration || p.w != w || p.h != h) { p.bitmap.Reset(); p.gen = g_targetGeneration; p.w = w; p.h = h; }
+    if (!p.bitmap) {
+        if (FAILED(g_target->CreateBitmap(D2D1::SizeU(w, h), p.px.data(), w * 4,
+                                          D2D1::BitmapProperties(D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED)), &p.bitmap))) return;
+    } else p.bitmap->CopyFromMemory(nullptr, p.px.data(), w * 4);
+    g_target->DrawBitmap(p.bitmap.Get(), to, alpha, D2D1_BITMAP_INTERPOLATION_MODE_LINEAR);
+}
+// The lens of light across the sphere: a thin bright line when quiet, a wide eye of light while someone talks
+void DrawLightLens(D2D1_POINT_2F c, float R, float level, float T, float alpha) {
+    level = std::clamp(level, 0.0f, 1.0f);
+    static float mid[3][176], half[3][176], env[176];
+    constexpr UINT n = 176;
+    for (UINT i = 0; i < n; i++) {
+        float x = (i + 0.5f) / n * 2 - 1;
+        env[i] = std::pow(std::max(0.0f, 1 - x * x), 1.6f);
+        for (int k = 0; k < 3; k++) {
+            float ph = (k - 1) * (0.35f + 0.75f * level);   // (the colors apart)
+            mid[k][i] = 0.05f + env[i] * ((0.03f + 0.17f * level) * std::sin(2.3f * x - T * 5.2f + ph) + (k - 1) * (0.018f + 0.03f * level * std::sin(T * 2.1f)));
+            half[k][i] = env[i] * (0.022f + 0.34f * level * (0.72f + 0.28f * std::sin(T * 6.7f + ph * 1.7f + x * 1.4f)));
+        }
+    }
+    float soft = 0.030f + 0.02f * level, halo = 0.10f + 0.10f * level;
+    DrawLight(g_lensLight, n, n, D2D1::RectF(c.x - R, c.y - R, c.x + R, c.y + R), alpha, [&](float u, float v, float* out) {
+        float x = u * 2 - 1, y = v * 2 - 1, edge = 1 - (x * x + y * y);
+        if (edge <= 0) return;
+        UINT i = std::min(n - 1, (UINT)(u * n));
+        float in = std::min(1.0f, edge * 6);
+        for (int k = 0; k < 3; k++) {
+            float d = std::fabs(y - mid[k][i]) - half[k][i];
+            float body = std::clamp(0.5f - d / (2 * soft), 0.0f, 1.0f), far_ = std::max(0.0f, d) / halo;
+            out[k] = in * std::min(1.0f, env[i] * 1.7f) * (body * body * (3 - 2 * body) + 0.30f / (1 + 6 * far_ * far_) * std::max(0.0f, 1 - far_ * 0.35f));
+        }
+    });
+}
+// The same light rising from the bottom of a card (the conversation, while it listens)
+void DrawLightHill(const D2D1_RECT_F& r, float level, float T, float alpha) {
+    level = std::clamp(level, 0.0f, 1.0f);
+    constexpr UINT w = 160, h = 48;
+    static float top[3][w];
+    for (UINT i = 0; i < w; i++) {
+        float x = (i + 0.5f) / w;
+        for (int k = 0; k < 3; k++) {
+            float ph = k * (0.30f + 0.65f * level);
+            float wave = 0.5f + 0.5f * std::sin(x * 4.2f - T * 2.6f + ph), wave2 = 0.5f + 0.5f * std::sin(x * 2.1f + T * 1.7f + ph * 1.6f);
+            top[k][i] = 1 - (0.05f + (0.08f + 0.60f * level) * (0.35f + 0.65f * wave * wave2) * (0.35f + 0.65f * std::sin(3.14159f * x)));
+        }
+    }
+    DrawLight(g_hillLight, w, h, r, alpha, [&](float u, float v, float* out) {
+        UINT i = std::min(w - 1, (UINT)(u * w));
+        for (int k = 0; k < 3; k++) {
+            float d = v - top[k][i], in = std::clamp(d / 0.20f + 0.5f, 0.0f, 1.0f);
+            out[k] = 0.92f * in * in * (3 - 2 * in) + 0.16f * std::max(0.0f, 1 + std::min(0.0f, d) / 0.30f) * (1 - in);
+        }
+    });
+}
+// Thinking: a ring of six dots of light that turns, gathers in the middle and opens again
+void DrawThinkingDots(D2D1_POINT_2F c, float R, float alpha, bool white) {
+    if (alpha <= 0.002f) return;
+    float T = (float)std::fmod(Now(), 1000.0), cyc = std::fmod(T / 1.9f, 1.0f);
+    float near_ = std::pow(0.5f - 0.5f * std::cos(6.2832f * cyc), 3.0f);   // (mostly open, a moment gathered)
+    float ring = R * (0.70f - 0.40f * near_), dot = R * (0.215f + 0.05f * near_), spin = T * 2.2f + 1.6f * near_;
+    D2D1_COLOR_F ink = white ? D2D1::ColorF(1, 1, 1) : Fg(1.0f);
+    D2D1_GRADIENT_STOP st[2] = {{0.0f, Alpha(ink, 0.30f * alpha)}, {1.0f, Alpha(ink, 0.0f)}};
+    if (auto b = MakeRadial(st, 2, c, R * 1.5f)) g_target->FillEllipse(D2D1::Ellipse(c, R * 1.5f, R * 1.5f), b.Get());
+    for (int i = 0; i < 6; i++) {
+        float ang = spin + i * 1.0472f, own = ring * (1 + 0.35f * near_ * std::sin(i * 2.4f + T * 3));
+        g_brush->SetColor(Alpha(ink, (0.84f + 0.16f * std::sin(T * 5 + i)) * alpha));
+        g_target->FillEllipse(D2D1::Ellipse(D2D1::Point2F(c.x + std::cos(ang) * own, c.y + std::sin(ang) * own), std::max(1.0f, dot), std::max(1.0f, dot)), g_brush.Get());
+    }
+}
+
 // A line of light that waves (the Siri wave of macOS 27): a white core with a blue edge above it and an orange one
 // below, fading out toward both ends. y(x) = midY + amp * sin(2 pi x / wavelength + phase)
 void DrawLightWave(float x0, float x1, float midY, float amp, float wavelength, float phase, float alpha, float scale) {
@@ -14553,6 +14851,10 @@ void DrawVoiceSphere(const Layout& L) {
     // 2. The sphere's glass and light
     float glass = (g_voiceOut > 0.0f ? 1.0f - smooth((out - 0.74f) / 0.12f) : smooth((coming - 0.50f) / 0.35f));
     float light = g_voiceOut > 0.0f ? 1.0f - smooth(out / 0.30f) : smooth((coming - 0.55f) / 0.30f);
+    // Heard, and being understood: the light gives way to the dots
+    float think = smooth((float)(Now() - g_voiceSendAt) / 0.22f);
+    if (!g_voiceWasSending) think = g_voiceSpin && g_voiceOut > 0.0f ? 1.0f : 0.0f;
+    light *= 1.0f - think;
     if (glass <= 0.001f) return;
     ComPtr<ID2D1EllipseGeometry> clip;
     if (FAILED(g_d2d->CreateEllipseGeometry(D2D1::Ellipse(c, w / 2, h / 2), &clip))) return;
@@ -14573,28 +14875,20 @@ void DrawVoiceSphere(const Layout& L) {
     if (auto b = MakeGradient(dark, 3, D2D1::Point2F(0, r.top), D2D1::Point2F(0, r.bottom))) g_target->FillRectangle(r, b.Get());
     glow(D2D1::Point2F(c.x, c.y + 0.62f * R), 0.95f * R, 0.55f, D2D1::ColorF(0.92f, 0.94f, 1.0f), 0.30f);
     // Working on it (on the way out, when something was heard): dark, with a ring of dots turning, the first bigger
-    float dots = g_voiceSpin && g_voiceOut > 0.0f ? smooth((out - 0.24f) / 0.08f) * (1.0f - smooth((out - 0.70f) / 0.06f)) : 0.0f;
+    float dots = glass * think * (1.0f - smooth((out - 0.70f) / 0.06f));
     if (dots > 0.001f) {
         g_brush->SetColor(D2D1::ColorF(0, 0, 0, 0.55f * dots));
         g_target->FillRectangle(r, g_brush.Get());
     }
     // The band of light across it, waving with the voice, with its soft glow
     if (light > 0.001f) {
-        float bandY = c.y + 0.14f * R;
-        glow(D2D1::Point2F(c.x, bandY + 0.10f * R), 0.95f * R, 0.30f, D2D1::ColorF(0.55f, 0.75f, 1.0f), 0.34f * level * light);
-        glow(D2D1::Point2F(c.x, bandY), 0.82f * R, 0.16f, D2D1::ColorF(1, 1, 1), 0.90f * level * light, 0.35f);
-        DrawLightWave(c.x - 0.86f * R, c.x + 0.86f * R, bandY, 0.20f * R * level, 1.9f * R, -T * (4.0f + 5.0f * g_voiceLevel), light, s * 1.25f);
+        float loud = std::clamp((g_voiceLevel - 0.10f) / 0.75f, 0.0f, 1.0f);
+        glow(D2D1::Point2F(c.x, c.y + 0.10f * R), 0.95f * R, 0.34f, D2D1::ColorF(0.75f, 0.85f, 1.0f), (0.16f + 0.24f * loud) * light);
+        DrawLightLens(c, R, loud, T, light);
     }
     g_target->PopLayer();
     if (dots > 0.001f) {
-        float spin = T * 6.98f;   // (about a turn every 0.9 s)
-        for (int i = 0; i < 8; i++) {
-            float ang = spin - i * 0.62f, k = 1.0f - i / 8.0f;
-            D2D1_POINT_2F p = D2D1::Point2F(c.x + std::cos(ang) * 0.26f * 2 * R, c.y + std::sin(ang) * 0.26f * 2 * R);
-            g_brush->SetColor(D2D1::ColorF(1, 1, 1, dots * (0.30f + 0.70f * k)));
-            float dr = std::max(1.0f, 2 * R * (0.035f + 0.04f * k));
-            g_target->FillEllipse(D2D1::Ellipse(p, dr, dr), g_brush.Get());
-        }
+        DrawThinkingDots(c, 0.44f * R, dots, true);
     }
     // The lit lower edge, with a touch of color where the light comes through
     D2D1_GRADIENT_STOP rim[4] = {{0.0f, D2D1::ColorF(1, 1, 1, 0.08f * glass)}, {0.55f, D2D1::ColorF(1, 1, 1, 0.16f * glass)},
@@ -14822,7 +15116,7 @@ bool Record(std::vector<short>& pcm, VoiceResult* res) {
     waveInStart(in);
     // When speech starts and ends: each 100 ms block's loudness against the room's (its first blocks)
     double noise = 1e9, threshold = 0;
-    int blocks = 0, quiet = 0, speechFrom = -1, next = 0;
+    int blocks = 0, quiet = 0, speechFrom = -1, next = 0, chimed = 0;   // (chimed: the last block with the listening sound)
     bool done = false, spoke = false;
     DWORD t0 = GetTickCount();
     while (!done) {
@@ -14838,9 +15132,12 @@ bool Record(std::vector<short>& pcm, VoiceResult* res) {
             double rms = n ? sqrt(sum / n) : 0;
             pcm.insert(pcm.end(), p, p + n);
             blocks++;
-            if (blocks <= 3) { noise = std::min(noise, rms); threshold = std::max(noise * 2.6, 260.0); }
+            // (the listening sound, heard by the microphone from the speakers, is not someone talking)
+            bool chime = (LONG)(sirisound::g_listenUntil - GetTickCount()) > 0;
+            if (chime) chimed = blocks;
+            if (blocks <= 3 || (chime && speechFrom < 0)) { noise = std::min(noise, rms); threshold = std::max(noise * 2.6, 260.0); }
             else if (speechFrom < 0) {
-                if (rms > threshold) { speechFrom = std::max(0, blocks - 4); spoke = true; }   // (from a little before)
+                if (rms > threshold) { speechFrom = chimed && blocks - chimed <= 3 ? 0 : std::max(0, blocks - 4); spoke = true; }   // (from a little before)
                 else if (blocks > 3 && rms < noise * 1.5) noise = noise * 0.9 + rms * 0.1, threshold = std::max(noise * 2.6, 260.0);
             } else {
                 quiet = rms < threshold * 0.75 ? quiet + 1 : 0;
@@ -15617,7 +15914,7 @@ int WidgetHit(float x, float y) {
     if (g_wg.kind == 4) return ChatHit(x, y);
     const D2D1_RECT_F& r = g_layout.search;
     float s = g_layout.scale;
-    if (InRect(WidgetButton(r, false, s), x, y)) return 1;
+    if (!(g_wg.kind == 1 && WeatherShort()) && InRect(WidgetButton(r, false, s), x, y)) return 1;
     if (g_wg.kind >= 2 && InRect(WidgetButton(r, true, s), x, y)) return 2;
     if (g_wg.kind >= 2 && !(g_wg.kind == 3 && g_vid.doc) && InRect(OpenPillRect(WidgetPicture(r, s), s), x, y)) return 6;   // "Open"
     if (g_wg.kind == 3 && InRect(VideoMuteRect(WidgetPicture(r, s), s), x, y)) return 5;   // the sound
@@ -15625,6 +15922,7 @@ int WidgetHit(float x, float y) {
     return InRect(r, x, y) ? 4 : 0;
 }
 void CloseWidget() {
+    if (sirisound::Playing() == sirisound::kThink) sirisound::Stop();
     if (g_wg.kind == 4) tts::StopLong();   // (the conversation's answer stops with its card)
     if (!g_wg.active || g_wg.phase == 2) return;
     ++g_wgGen;   // (an answer still on its way is not wanted any more)
@@ -15661,6 +15959,7 @@ void OnWeatherResult(WeatherResult* res) {
     if (!g_wg.active || g_wg.kind != 1 || g_wg.phase != 0 || r->gen != g_wgGen || !g_shown || g_closing) return;
     g_wg.weather = r->info;
     g_wg.from = g_layout.search; g_wg.phase = 1; g_wg.morphAt = Now();
+    if (sirisound::Playing() == sirisound::kThink || sirisound::Asked()) sirisound::Play(sirisound::kAnswer);
     tts::Reply(r->info.error.empty() ? WeatherSentence(r->info) : r->info.error);
     StartFrames();
 }
@@ -15686,6 +15985,7 @@ struct ChatState {
     float scroll = 0, maxScroll = 0;   // from the bottom
     bool sidebar = false;
     float listScroll = 0;
+    bool typed = true;                 // the last question was typed (its field stays in sight)
 };
 [[clang::no_destroy]] ChatState g_chat;
 struct ChatReplyMsg { UINT gen = 0; std::wstring text, error; };
@@ -15694,6 +15994,7 @@ struct ChatReplyMsg { UINT gen = 0; std::wstring text, error; };
 float g_chatFmtScale;
 
 bool ChatIsOpen() { return g_wg.active && g_wg.kind == 4; }
+bool StillThinking() { return (g_chat.busy && ChatIsOpen()) || (g_wg.active && g_wg.phase == 0); }
 bool ChatAvailable() { return g_settings.siri && g_settings.chatOn && !g_settings.voiceAiKey.empty(); }
 
 // ---- kept on this PC: <mod storage>\Chats.txt (UTF-8: "C id time title", then "U text" / "A text") ----
@@ -15835,8 +16136,8 @@ std::string ChatSystemPrompt() {
     GetLocalTime(&st);
     wchar_t when[64];
     swprintf(when, 64, L"%02d/%02d/%04d %02d:%02d", st.wDay, st.wMonth, st.wYear, st.wHour, st.wMinute);
-    std::wstring p = pt ? L"Você é a Siri do Siri Plus Launchpad, um assistente no Windows. Responda em português do Brasil, curto e direto (até 4 frases, a menos que peçam mais), sem títulos nem tabelas. Agora: "
-                        : L"You are Siri in Siri Plus Launchpad, an assistant on Windows. Answer briefly and directly (up to 4 sentences unless asked for more), no headings or tables. Now: ";
+    std::wstring p = pt ? L"Você é a Siri do Siri Plus Launchpad, um assistente no Windows. Responda em português do Brasil, curto e direto (até 4 frases, a menos que peçam mais), sem tabelas; em respostas longas pode usar **negrito**, títulos com # e listas com -. Agora: "
+                        : L"You are Siri in Siri Plus Launchpad, an assistant on Windows. Answer briefly and directly (up to 4 sentences unless asked for more), no tables; long answers may use **bold**, titles with # and lists with -. Now: ";
     p += when;
     p += pt ? L".\nQuando o pedido for algo que o launcher faz, comece a resposta com UMA linha de comando e depois uma frase curta: "
               L"[[abrir: nome do aplicativo]], [[fechar: nome do aplicativo]], [[buscar: termos]] (arquivos, atalhos, configurações), [[tempo: cidade]] (ou [[tempo:]] para a cidade do usuário), "
@@ -15932,6 +16233,7 @@ void AddLastChat(std::vector<MenuItem>& items) {
     const ChatConv& c = g_chat.convs[0];
     std::wstring sub;
     for (const auto& m : c.msgs) if (!m.user) { sub = m.text.substr(0, 160); break; }
+    for (size_t a; (a = sub.find_first_of(L"*#")) != std::wstring::npos;) sub.erase(a, 1);
     for (wchar_t& ch : sub) if (ch == L'\n' || ch == L'\t') ch = L' ';
     MenuItem it{c.title.empty() ? std::wstring(CfgT(L"Conversation", L"Conversa")) : c.title, kMenuChatLast};
     it.sub = sub.empty() ? std::wstring(CfgT(L"Conversation", L"Conversa")) : sub;
@@ -15962,6 +16264,7 @@ void ChatAsk(const std::wstring& asked) {
     g_chat.cur.msgs.push_back({true, text});
     g_chat.input.clear();
     g_chat.busy = true;
+    g_chat.typed = !sirisound::Asked();
     g_chat.busyAt = Now();
     g_chat.lastAt = Now();
     g_chat.scroll = 0;
@@ -15984,7 +16287,6 @@ void OnChatReply(ChatReplyMsg* msg) {
         size_t b = text.find(L"</think>", a);
         text.erase(a, b == std::wstring::npos ? std::wstring::npos : b + 8 - a);
     }
-    for (size_t a; (a = text.find(L"**")) != std::wstring::npos;) text.erase(a, 2);
     std::wstring cmd, arg;
     size_t a = text.find(L"[["), b = a == std::wstring::npos ? a : text.find(L"]]", a);
     if (r->error.empty() && a != std::wstring::npos && b != std::wstring::npos && a < 8) {
@@ -16002,8 +16304,11 @@ void OnChatReply(ChatReplyMsg* msg) {
     g_chat.cur.msgs.push_back({false, text});
     g_chat.scroll = 0;
     ChatKeep();
+    if (!cmd.empty()) { if (sirisound::Playing() == sirisound::kThink) sirisound::Stop(); }   // (what it does has its own sound)
+    else if (sirisound::Playing() == sirisound::kThink || (sirisound::Asked() && g_shown)) sirisound::Play(sirisound::kAnswer);
     if (g_settings.voiceReply == 2 && tts::Asked()) tts::Say(text, true);   // (asked by voice: the answer read aloud)
     if (!g_shown || g_closing) return;
+    StartFrames();   // (the answer fades in)
     Render();
     if (cmd.empty()) return;
     Wh_Log(L"Chat: command %ls \"%ls\"", cmd.c_str(), arg.c_str());
@@ -16095,10 +16400,13 @@ void ChatFormats(float s) {
     make(DWRITE_FONT_WEIGHT_NORMAL, 14, g_chatInput, DWRITE_TEXT_ALIGNMENT_LEADING, false);
 }
 float ChatCardWidth(float pillW, float s) {
-    float base = std::clamp(pillW, 380 * s, 540 * s);
+    float base = std::clamp(std::round(pillW * 0.82f), 380 * s, 540 * s);
     return g_chat.sidebar ? std::min((float)g_layout.width - 40 * s, base + 230 * s) : base;
 }
-float ChatCardHeight(float top, float s) { return std::max(320 * s, std::min((float)g_layout.height - top - 24 * s, 600 * s)); }
+float ChatCardHeight(float top, float s) { return std::max(320 * s, std::min((float)g_layout.height - top - 24 * s, 640 * s)); }
+D2D1_RECT_F g_chatCopy{};        // the last answer's copy button (empty: none)
+double g_chatCopiedAt = -1e9;
+void ChatPlain(const std::wstring& text, std::wstring& out, std::vector<DWRITE_TEXT_RANGE>& bold, std::vector<DWRITE_TEXT_RANGE>& titles);
 struct ChatGeo {
     D2D1_RECT_F close, expand, anon, side, body, input, plus, mic;
 };
@@ -16128,6 +16436,7 @@ int ChatHit(float x, float y) {
     if (InRect(g.anon, x, y)) return 7;
     if (InRect(g.plus, x, y)) return 8;
     if (InRect(g.mic, x, y)) return 9;
+    if (g_chatCopy.right > g_chatCopy.left && InRect(g_chatCopy, x, y)) return 10;
     if (g_chat.sidebar && InRect(g.side, x, y)) {
         float top = g.side.top + 8 * s - g_chat.listScroll;
         int i = (int)std::floor((y - top) / (kChatRow * s));
@@ -16171,6 +16480,16 @@ void ChatClick(int hit) {
         return;
     }
     if (hit == 9) { ToggleVoice(); return; }
+    if (hit == 10) {   // the last answer, copied
+        if (g_chat.cur.msgs.empty() || g_chat.cur.msgs.back().user) return;
+        std::wstring plain;
+        std::vector<DWRITE_TEXT_RANGE> bold, titles;
+        ChatPlain(g_chat.cur.msgs.back().text, plain, bold, titles);
+        CopyText(plain);
+        g_chatCopiedAt = Now();
+        Render();
+        return;
+    }
     if (hit >= 300) { ChatForget((size_t)(hit - 300)); Render(); return; }
     if (hit >= 100) {
         size_t i = (size_t)(hit - 100);
@@ -16209,6 +16528,48 @@ void ChatChar(WCHAR ch) {
     } else if (ch >= L' ') g_chat.input += ch;
     if (g_chat.input.size() > 4000) g_chat.input.resize(4000);
     Render();
+}
+// An answer's text with its simple marks turned into looks: **bold**, "# titles" and "- lists"
+void ChatPlain(const std::wstring& text, std::wstring& out, std::vector<DWRITE_TEXT_RANGE>& bold, std::vector<DWRITE_TEXT_RANGE>& titles) {
+    for (size_t pos = 0; pos <= text.size();) {
+        size_t end = std::min(text.find(L'\n', pos), text.size()), i = pos;
+        while (i < end && text[i] == L' ') i++;
+        size_t hashes = i;
+        while (hashes < end && text[hashes] == L'#') hashes++;
+        bool title = hashes > i && hashes - i <= 6 && hashes < end && text[hashes] == L' ';
+        bool item = !title && i + 1 < end && (text[i] == L'-' || text[i] == L'*') && text[i + 1] == L' ';
+        UINT32 from = (UINT32)out.size();
+        if (title) i = hashes + 1;
+        else if (item) { out += L"  \u2022  "; i += 2; }
+        else i = pos;
+        while (i < end) {
+            size_t a = text.find(L"**", i), b = a < end ? text.find(L"**", a + 2) : std::wstring::npos;
+            if (a >= end || b >= end || b == a + 2) { out.append(text, i, end - i); break; }
+            out.append(text, i, a - i);
+            bold.push_back({(UINT32)out.size(), (UINT32)(b - a - 2)});
+            out.append(text, a + 2, b - a - 2);
+            i = b + 2;
+        }
+        if (title) titles.push_back({from, (UINT32)out.size() - from});
+        if (end >= text.size()) break;
+        out += L'\n';
+        pos = end + 1;
+    }
+}
+bool ChatAnswerLayout(const std::wstring& text, float width, ComPtr<IDWriteTextLayout>& l) {
+    std::wstring plain;
+    std::vector<DWRITE_TEXT_RANGE> bold, titles;
+    ChatPlain(text, plain, bold, titles);
+    if (!g_chatText || FAILED(g_dwrite->CreateTextLayout(plain.c_str(), (UINT32)plain.size(), g_chatText.Get(), std::max(20.0f, width), 10000, &l))) return false;
+    for (const auto& b : bold) l->SetFontWeight(DWRITE_FONT_WEIGHT_BOLD, b);
+    for (const auto& t : titles) { l->SetFontWeight(DWRITE_FONT_WEIGHT_SEMI_BOLD, t); l->SetFontSize(g_chatText->GetFontSize() * 1.18f, t); }
+    return true;
+}
+float ChatAnswerHeight(const std::wstring& text, float width) {
+    ComPtr<IDWriteTextLayout> l;
+    DWRITE_TEXT_METRICS m{};
+    if (!ChatAnswerLayout(text, width, l) || FAILED(l->GetMetrics(&m))) return 20;
+    return std::ceil(m.height);
 }
 float ChatMsgHeight(const std::wstring& text, float width) {
     ComPtr<IDWriteTextLayout> l;
@@ -16271,16 +16632,18 @@ void DrawChat(const D2D1_RECT_F& r, float s, int hover) {
         g_target->DrawLine(D2D1::Point2F(c.x - k, c.y + k), D2D1::Point2F(c.x - 1 * s, c.y + k), g_brush.Get(), 1.4f * s);
         g_target->DrawLine(D2D1::Point2F(c.x - k, c.y + k), D2D1::Point2F(c.x - k, c.y + 1 * s), g_brush.Get(), 1.4f * s);
     }
+    if (hover || g_chat.anon) {
     c = circle(g.anon, hover == 7, g_chat.anon);   // anonymous: a hat and glasses
     g_brush->SetColor(g_chat.anon ? D2D1::ColorF(1, 1, 1, 0.95f) : Fg(0.88f));
     g_target->DrawLine(D2D1::Point2F(c.x - 6 * s, c.y - 1 * s), D2D1::Point2F(c.x + 6 * s, c.y - 1 * s), g_brush.Get(), 1.4f * s);
     g_target->FillRectangle(D2D1::RectF(c.x - 3.5f * s, c.y - 5.5f * s, c.x + 3.5f * s, c.y - 1 * s), g_brush.Get());
     g_target->DrawEllipse(D2D1::Ellipse(D2D1::Point2F(c.x - 3 * s, c.y + 3 * s), 2.2f * s, 2.2f * s), g_brush.Get(), 1.3f * s);
     g_target->DrawEllipse(D2D1::Ellipse(D2D1::Point2F(c.x + 3 * s, c.y + 3 * s), 2.2f * s, 2.2f * s), g_brush.Get(), 1.3f * s);
+    }
     std::wstring title = g_chat.cur.title.empty() ? std::wstring(CfgT(L"New conversation", L"Nova conversa")) : g_chat.cur.title;
     if (g_chat.anon) title = std::wstring(CfgT(L"Anonymous · ", L"Anônima · ")) + title;
     g_brush->SetColor(Fg(0.78f));
-    if (g_chatTitle) g_target->DrawText(title.c_str(), (UINT32)title.size(), g_chatTitle.Get(), D2D1::RectF(g.close.right + 10 * s, r.top, g.anon.left - 10 * s, r.top + kWgHead * s), g_brush.Get());
+    if (g_chatTitle && (g_chat.sidebar || g_chat.anon)) g_target->DrawText(title.c_str(), (UINT32)title.size(), g_chatTitle.Get(), D2D1::RectF(g.close.right + 10 * s, r.top, g.anon.left - 10 * s, r.top + kWgHead * s), g_brush.Get());
     // The side list: the kept conversations
     if (g_chat.sidebar) {
         g_brush->SetColor(Fg(0.05f));
@@ -16329,10 +16692,12 @@ void DrawChat(const D2D1_RECT_F& r, float s, int hover) {
         const ChatMsg& m = g_chat.cur.msgs[i];
         float maxW = m.user ? bodyW * 0.78f - 24 * s : bodyW;
         ws[i] = m.user ? std::min(maxW, ChatMsgWidth(m.text, maxW)) : bodyW;
-        hs[i] = ChatMsgHeight(m.text, ws[i]) + (m.user ? 18 * s : 4 * s);
+        hs[i] = m.user ? ChatMsgHeight(m.text, ws[i]) + 18 * s : ChatAnswerHeight(m.text, ws[i]) + 4 * s;
         total += hs[i] + 12 * s;
     }
-    if (g_chat.busy) total += 30 * s;
+    const bool copyRow = !g_chat.busy && !g_chat.cur.msgs.empty() && !g_chat.cur.msgs.back().user;
+    if (g_chat.busy) total += 34 * s;
+    if (copyRow) total += 26 * s;
     float viewH = g.body.bottom - g.body.top;
     g_chat.maxScroll = std::max(0.0f, total - viewH);
     g_chat.scroll = std::min(g_chat.scroll, g_chat.maxScroll);
@@ -16354,29 +16719,66 @@ void DrawChat(const D2D1_RECT_F& r, float s, int hover) {
                 if (g_chatText) g_target->DrawText(m.text.c_str(), (UINT32)m.text.size(), g_chatText.Get(), D2D1::RectF(b.left + 12 * s, b.top + 9 * s, b.right - 12 * s + 2 * s, b.bottom), g_brush.Get());
             } else {
                 g_brush->SetColor(Fg(0.92f));
-                if (g_chatText) g_target->DrawText(m.text.c_str(), (UINT32)m.text.size(), g_chatText.Get(), D2D1::RectF(g.body.left + pad, y, g.body.left + pad + ws[i], y + hs[i]), g_brush.Get());
+                float in = i + 1 == g_chat.cur.msgs.size() ? std::clamp((float)(Now() - g_chat.lastAt) / 0.5f, 0.0f, 1.0f) : 1.0f;   // (the new one fades in)
+                g_brush->SetColor(Fg(0.94f * in));
+                ComPtr<IDWriteTextLayout> l;
+                if (ChatAnswerLayout(m.text, ws[i], l)) g_target->DrawTextLayout(D2D1::Point2F(g.body.left + pad, y + (1 - in) * 6 * s), l.Get(), g_brush.Get());
             }
         }
         y += hs[i] + 12 * s;
     }
-    if (g_chat.busy) {   // thinking: three dots breathing
-        for (int i = 0; i < 3; i++) {
-            float t = (float)std::fmod(Now() * 2.2 - i * 0.22, 1.4), a = 0.30f + 0.65f * std::max(0.0f, std::sin(std::min(t, 1.0f) * 3.14159f));
-            g_brush->SetColor(Fg(a));
-            g_target->FillEllipse(D2D1::Ellipse(D2D1::Point2F(g.body.left + pad + 5 * s + i * 13 * s, y + 10 * s), 4 * s, 4 * s), g_brush.Get());
+    if (g_chat.busy) {   // thinking: the dots, and after a moment what it's doing
+        DrawThinkingDots(D2D1::Point2F(g.body.left + pad + 9 * s, y + 13 * s), 10 * s, 1.0f, false);
+        float in = std::clamp((float)(Now() - g_chat.busyAt - 1.2) / 0.4f, 0.0f, 1.0f);
+        if (in > 0 && g_chatInput) {
+            PCWSTR text = CfgT(L"Looking into it", L"Verificando");
+            g_brush->SetColor(Fg((0.62f + 0.22f * std::sin((float)std::fmod(Now(), 1000.0) * 4)) * in));
+            g_target->DrawText(text, (UINT32)wcslen(text), g_chatInput.Get(), D2D1::RectF(g.body.left + pad + 28 * s, y, g.body.right - pad, y + 26 * s), g_brush.Get());
+        }
+    }
+    g_chatCopy = {};
+    if (copyRow && y < g.body.bottom && y + 22 * s > g.body.top) {   // under the answer: copy it
+        g_chatCopy = D2D1::RectF(g.body.left + pad - 5 * s, y - 6 * s, g.body.left + pad + 19 * s, y + 18 * s);
+        D2D1_POINT_2F q = D2D1::Point2F((g_chatCopy.left + g_chatCopy.right) / 2, (g_chatCopy.top + g_chatCopy.bottom) / 2);
+        if (hover == 10) Fill(g_chatCopy, Fg(0.12f), 8 * s);
+        g_brush->SetColor(Fg(hover == 10 ? 0.95f : 0.55f));
+        if (Now() - g_chatCopiedAt < 1.5) {   // copied: a check
+            g_target->DrawLine(D2D1::Point2F(q.x - 5 * s, q.y), D2D1::Point2F(q.x - 1.5f * s, q.y + 4 * s), g_brush.Get(), 1.5f * s);
+            g_target->DrawLine(D2D1::Point2F(q.x - 1.5f * s, q.y + 4 * s), D2D1::Point2F(q.x + 5 * s, q.y - 4 * s), g_brush.Get(), 1.5f * s);
+        } else {
+            g_target->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(q.x - 5 * s, q.y - 3 * s, q.x + 2 * s, q.y + 6 * s), 1.6f * s, 1.6f * s), g_brush.Get(), 1.2f * s);
+            g_target->DrawLine(D2D1::Point2F(q.x - 2 * s, q.y - 6 * s), D2D1::Point2F(q.x + 5 * s, q.y - 6 * s), g_brush.Get(), 1.2f * s);
+            g_target->DrawLine(D2D1::Point2F(q.x + 5 * s, q.y - 6 * s), D2D1::Point2F(q.x + 5 * s, q.y + 3 * s), g_brush.Get(), 1.2f * s);
         }
     }
     g_target->PopAxisAlignedClip();
     // The field: + (a new conversation), the question, the microphone. Readable over any wallpaper: the lower part of
     // the card darkens behind it (lightens, with dark text), and the field is a firmer glass with a light upper edge
+    const bool listening = g_voiceListening;
+    // Answering what was said: only the + and the microphone, until the mouse comes or something is typed
+    const bool fieldShown = !listening && (hover || g_chat.typed || !g_chat.input.empty() || g_chat.cur.msgs.empty());
     float ih = g.input.bottom - g.input.top;
     const D2D1_COLOR_F veil = g_settings.darkText ? D2D1::ColorF(0.98f, 0.98f, 1.0f) : D2D1::ColorF(0.02f, 0.02f, 0.03f);
     {
         float top = g.input.top - 52 * s;
-        D2D1_GRADIENT_STOP st[4] = {{0.0f, Alpha(veil, 0.0f)}, {0.40f, Alpha(veil, 0.26f)}, {0.70f, Alpha(veil, 0.42f)}, {1.0f, Alpha(veil, 0.52f)}};
+        D2D1_GRADIENT_STOP st[4] = {{0.0f, Alpha(veil, 0.0f)}, {0.40f, Alpha(veil, 0.22f)}, {0.70f, Alpha(veil, 0.32f)}, {1.0f, Alpha(veil, 0.34f)}};
         if (auto b = MakeGradient(st, 4, D2D1::Point2F(0, top), D2D1::Point2F(0, r.bottom)))
             g_target->FillRectangle(D2D1::RectF(g.body.left, top, r.right, r.bottom), b.Get());
     }
+    {   // the light along the bottom: a soft glow, and Siri's colors while it listens
+        float T = (float)std::fmod(Now(), 1000.0), mid = (g.body.left + r.right) / 2, half = (r.right - g.body.left) / 2;
+        D2D1_GRADIENT_STOP st[3] = {{0.0f, D2D1::ColorF(0.86f, 0.84f, 1.0f, 0.34f)}, {0.5f, D2D1::ColorF(0.80f, 0.80f, 1.0f, 0.12f)}, {1.0f, D2D1::ColorF(0.8f, 0.8f, 1.0f, 0.0f)}};
+        D2D1_POINT_2F p = D2D1::Point2F(mid, r.bottom + 6 * s);
+        if (auto b = MakeRadial(st, 3, p, half)) {
+            D2D1::Matrix3x2F base;
+            g_target->GetTransform(&base);
+            g_target->SetTransform(D2D1::Matrix3x2F::Scale(1.0f, 42 * s / half, p) * base);
+            g_target->FillEllipse(D2D1::Ellipse(p, half, half), b.Get());
+            g_target->SetTransform(base);
+        }
+        if (listening) DrawLightHill(D2D1::RectF(g.body.left, r.bottom - 96 * s, r.right, r.bottom), std::clamp((g_voiceLevel - 0.08f) / 0.8f, 0.0f, 1.0f), T, 1.0f);
+    }
+    if (fieldShown) {
     D2D1_ROUNDED_RECT field = D2D1::RoundedRect(g.input, ih / 2, ih / 2);
     g_brush->SetColor(Alpha(veil, 0.50f));
     g_target->FillRoundedRectangle(field, g_brush.Get());
@@ -16389,23 +16791,18 @@ void DrawChat(const D2D1_RECT_F& r, float s, int hover) {
         g_target->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(g.input.left + h, g.input.top + h, g.input.right - h, g.input.bottom - h), ih / 2 - h, ih / 2 - h),
                                        b ? (ID2D1Brush*)b.Get() : (ID2D1Brush*)g_brush.Get(), bw);
     }
+    }
     c = circle(g.plus, hover == 8, false);
     g_brush->SetColor(Fg(0.85f));
     g_target->DrawLine(D2D1::Point2F(c.x - 5 * s, c.y), D2D1::Point2F(c.x + 5 * s, c.y), g_brush.Get(), 1.5f * s);
     g_target->DrawLine(D2D1::Point2F(c.x, c.y - 5 * s), D2D1::Point2F(c.x, c.y + 5 * s), g_brush.Get(), 1.5f * s);
-    bool listening = g_voiceListening;
-    c = circle(g.mic, hover == 9, listening);
-    DrawChatIconMic(c, s, listening ? D2D1::ColorF(1, 1, 1, 0.95f) : Fg(0.85f));
-    if (listening) {   // the voice's level around the microphone
-        float lvl = std::min(1.0f, quickaudio::MicPeak() * 2.2f);
-        g_brush->SetColor(D2D1::ColorF(0.55f, 0.45f, 1.0f, 0.35f + 0.4f * lvl));
-        float rr = (g.mic.right - g.mic.left) / 2 + 2 * s + 5 * s * lvl;
-        g_target->DrawEllipse(D2D1::Ellipse(c, rr, rr), g_brush.Get(), 1.5f * s);
-    }
+    c = circle(g.mic, hover == 9, false);
+    DrawChatIconMic(c, s, Fg(0.85f));
+    if (!fieldShown && !(listening && g_voiceSending)) return;
     D2D1_RECT_F tr = D2D1::RectF(g.plus.right + 10 * s, g.input.top, g.mic.left - 8 * s, g.input.bottom);
     std::wstring shown = g_chat.input;
     bool empty = shown.empty();
-    if (empty) shown = listening ? (g_voiceSending ? CfgT(L"Understanding…", L"Entendendo…") : CfgT(L"Listening…", L"Ouvindo…")) : CfgT(L"Ask Siri", L"Perguntar à Siri");
+    if (empty) shown = listening ? CfgT(L"Understanding…", L"Entendendo…") : CfgT(L"Ask Siri", L"Perguntar à Siri");
     g_brush->SetColor(Fg(empty ? 0.62f : 0.97f));   // (the hint readable too)
     if (g_chatInput) {
         ComPtr<IDWriteTextLayout> l;
@@ -16439,13 +16836,7 @@ void DrawSiriWidget(const Layout& L) {
         float a = std::clamp((since - 0.12f) / 0.22f, 0.0f, 1.0f) * closing;
         if (a <= 0.001f) return;
         g_target->PushLayer(D2D1::LayerParameters(D2D1::InfiniteRect(), clip.Get(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), a), nullptr);
-        float cy = (r.top + r.bottom) / 2, ix = r.left + h * 0.52f, spin = (float)Now() * 6.98f;
-        for (int i = 0; i < 8; i++) {
-            float ang = spin - i * 0.62f, k = 1.0f - i / 8.0f;
-            g_brush->SetColor(Fg(0.30f + 0.70f * k));
-            float dr = std::max(1.0f, h * (0.030f + 0.034f * k));
-            g_target->FillEllipse(D2D1::Ellipse(D2D1::Point2F(ix + std::cos(ang) * h * 0.20f, cy + std::sin(ang) * h * 0.20f), dr, dr), g_brush.Get());
-        }
+        DrawThinkingDots(D2D1::Point2F(r.left + h * 0.52f, (r.top + r.bottom) / 2), h * 0.24f, 1.0f, false);
         if (IDWriteTextFormat* f = QuickStatusFormat(h)) {
             D2D1_RECT_F tr = D2D1::RectF(r.left + h * 0.95f, r.top, r.right - h * 0.40f, r.bottom);
             float x = tr.left + (float)std::fmod(Now() * 0.9, 1.6) / 1.2f * (tr.right - tr.left + 60 * s) - 30 * s;
@@ -16466,7 +16857,7 @@ void DrawSiriWidget(const Layout& L) {
     g_target->PushLayer(D2D1::LayerParameters(D2D1::InfiniteRect(), clip.Get(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), a), nullptr);
     if (g_wg.kind == 4) { DrawChat(r, s, hover); g_target->PopLayer(); return; }   // a conversation
     // The X (and, for a picture, open in its app)
-    for (int i = 0; i < (g_wg.kind >= 2 ? 2 : 1); i++) {
+    for (int i = 0; i < (g_wg.kind >= 2 ? 2 : WeatherShort() ? 0 : 1); i++) {
         D2D1_RECT_F b = WidgetButton(r, i == 1, s);
         D2D1_POINT_2F c = D2D1::Point2F((b.left + b.right) / 2, (b.top + b.bottom) / 2);
         bool hot = hover == i + 1;
@@ -16519,9 +16910,9 @@ void DrawSiriWidget(const Layout& L) {
     std::wstring sentence = WeatherSentence(wi);
     float sh = WidgetSentenceHeight(sentence, w - 36 * s, s);
     g_brush->SetColor(Fg(0.92f));
-    if (g_wgSentence) g_target->DrawText(sentence.c_str(), (UINT32)sentence.size(), g_wgSentence.Get(), D2D1::RectF(r.left + 18 * s, r.top + kWgHead * s - 4 * s, r.right - 18 * s, r.top + kWgHead * s + sh), g_brush.Get());
+    if (g_wgSentence) g_target->DrawText(sentence.c_str(), (UINT32)sentence.size(), g_wgSentence.Get(), D2D1::RectF(r.left + 18 * s, r.top + WeatherHead() * s - 4 * s, r.right - 18 * s, r.top + WeatherHead() * s + sh), g_brush.Get());
     if (wi.ok) {
-        D2D1_RECT_F card = D2D1::RectF(r.left + 12 * s, r.top + kWgHead * s + sh + 8 * s, r.right - 12 * s, r.top + kWgHead * s + sh + 8 * s + kWgCard * s);
+        D2D1_RECT_F card = D2D1::RectF(r.left + 12 * s, r.top + WeatherHead() * s + sh + 8 * s, r.right - 12 * s, r.top + WeatherHead() * s + sh + 8 * s + (WeatherShort() ? kWgCardShort : kWgCard) * s);
         int kind = WeatherKind(wi.code);
         UINT32 c0 = 0x2C6FE8, c1 = 0x5AA6FF;   // clear day: blue
         if (!wi.day) { c0 = 0x111A3A; c1 = 0x2E3E72; }
@@ -16550,6 +16941,7 @@ void DrawSiriWidget(const Layout& L) {
             g_target->DrawText(label.c_str(), (UINT32)label.size(), g_wgSmall.Get(), D2D1::RectF(card.left + 120 * s, card.top + 40 * s, card.right - pad, card.top + 56 * s), white(0.92f));
             g_target->DrawText(hl, (UINT32)wcslen(hl), g_wgSmall.Get(), D2D1::RectF(card.left + 120 * s, card.top + 56 * s, card.right - pad, card.top + 72 * s), white(0.92f));
         }
+        if (WeatherShort()) { g_target->PopLayer(); return; }
         // The next hours
         g_brush->SetColor(D2D1::ColorF(1, 1, 1, 0.18f));
         g_target->DrawLine(D2D1::Point2F(card.left + pad, card.top + 82 * s), D2D1::Point2F(card.right - pad, card.top + 82 * s), g_brush.Get(), 1.0f * s);
@@ -16625,13 +17017,7 @@ void DrawQuickStatus(const Layout& L) {
     float cy = (r.top + r.bottom) / 2, ix = r.left + h * 0.52f;
     bool working = g_qs.phase == 0;
     if (working) {
-        float spin = (float)Now() * 6.98f;
-        for (int i = 0; i < 8; i++) {
-            float ang = spin - i * 0.62f, k = 1.0f - i / 8.0f;
-            g_brush->SetColor(Fg(0.30f + 0.70f * k));
-            float dr = std::max(1.0f, h * (0.030f + 0.034f * k));
-            g_target->FillEllipse(D2D1::Ellipse(D2D1::Point2F(ix + std::cos(ang) * h * 0.20f, cy + std::sin(ang) * h * 0.20f), dr, dr), g_brush.Get());
-        }
+        DrawThinkingDots(D2D1::Point2F(ix, cy), h * 0.24f, 1.0f, false);
     } else {   // a check that draws itself
         float t = std::clamp(since / 0.30f, 0.0f, 1.0f), k = h * 0.17f;
         D2D1_POINT_2F p0 = D2D1::Point2F(ix - k, cy), p1 = D2D1::Point2F(ix - k * 0.25f, cy + k * 0.75f), p2 = D2D1::Point2F(ix + k * 1.05f, cy - k * 0.8f);
@@ -16788,7 +17174,7 @@ void DrawFilters(const Layout& L) {
         if (x + w < r.left || x > r.right) continue;
         bool renaming = chip >= kChipCustom && chip - kChipCustom == g_chipRename;
         bool on = chip == g_appFilter || chip == kChipDone || renaming;
-        if (on) {
+        if (on && !(chip == kChipAll && g_settings.siriOriginal)) {   // (every app: just the brighter word, as macOS)
             float vin = std::max(inset, h * 0.16f);
             DrawSoftPill(D2D1::RectF(x + inset, r.top + vin, x + w - inset, r.bottom - vin), rad, 1.0f, 0.13f);
         }
@@ -16822,7 +17208,9 @@ std::wstring FileChipLabel(int i) {
     }
 }
 bool FileChipsShown() { return g_settings.siri && g_siriTab == 1 && g_settings.filesEnabled && g_openFolderIndex < 0; }
-float FileChipWidth(int i) { return std::round(ChipTextWidth(FileChipLabel(i)) + 26 * g_layout.scale); }
+// Original Siri with a wide box: words spread over it, with nothing around them (as macOS); else, chips
+bool FileChipsPlain() { return g_settings.siriOriginal && SiriPanelSettingW(1) >= 780; }
+float FileChipWidth(int i) { return std::round(ChipTextWidth(FileChipLabel(i)) + (FileChipsPlain() ? 84 : 26) * g_layout.scale); }
 D2D1_RECT_F FileChipRect(const Layout& L, int i) {
     float s = L.scale, gap = std::round(8 * s), x = L.fileChips.left;
     for (int k = 0; k < i; k++) x += FileChipWidth(k) + gap;
@@ -16844,10 +17232,12 @@ void DrawFileChips(const Layout& L) {
         D2D1_RECT_F r = FileChipRect(L, i);
         float rad = (r.bottom - r.top) / 2;
         bool on = g_fileFilter == kFileChipKinds[i], hot = i == g_fileChipHover;
-        if (on) Fill(r, Alpha(g_settings.menuSelectionColor, 1.0f), rad);
+        const bool plain = FileChipsPlain();
+        if (plain) { if (on) DrawSoftPill(r, rad, 1.0f, 0.13f); }
+        else if (on) Fill(r, Alpha(g_settings.menuSelectionColor, 1.0f), rad);
         else DrawGlassButton(r, rad, 1.0f, hot ? 1.6f : 1.0f, false);
         std::wstring label = FileChipLabel(i);
-        g_brush->SetColor(on ? D2D1::ColorF(1, 1, 1, 0.98f) : Fg(hot ? 0.95f : 0.82f));
+        g_brush->SetColor(plain ? Fg(on ? 0.96f : hot ? 0.85f : 0.60f) : on ? D2D1::ColorF(1, 1, 1, 0.98f) : Fg(hot ? 0.95f : 0.82f));
         g_target->DrawText(label.c_str(), (UINT32)label.size(), g_tabFormat.Get(), r, g_brush.Get());
     }
 }
@@ -17920,7 +18310,12 @@ void OnFrame() {
             }
             if (g_voiceOrb > 0.0f) animating = true;   // (the sphere is alive)
             // The voice's loudness: up quickly, down more slowly (what the light follows)
-            float peak = g_voiceListening ? quickaudio::MicPeak() : 0.0f;
+            if (bool sending = g_voiceSending; sending != g_voiceWasSending) {   // heard: now it thinks
+                g_voiceWasSending = sending;
+                g_voiceSendAt = Now();
+                if (sending && g_voiceListening) sirisound::Play(sirisound::kThink);
+            }
+            float peak = g_voiceListening && !g_voiceSending ? quickaudio::MicPeak() : 0.0f;
             float lvl = std::clamp(std::sqrt(peak) * 1.35f, 0.0f, 1.0f);
             g_voiceLevel += (lvl - g_voiceLevel) * (1.0f - std::exp(-dt * (lvl > g_voiceLevel ? 22.0f : 6.0f)));
             if ((g_voiceOrb > 0.0f || g_qs.active) && g_menu.open && g_menu.category) CloseVoiceMenus();   // (nothing stays under it)
@@ -17932,7 +18327,7 @@ void OnFrame() {
                 if (g_wg.kind == 3) VideoClose();
                 g_wg = SiriWidget{}; g_wgBitmap.Reset();
             }
-            else if (g_wg.phase != 1 || t < 0.7f || (g_wg.kind == 4 && (g_chat.busy || g_voiceListening))) animating = true;   // (the dots and the morph; an open card just waits)
+            else if (g_wg.phase != 1 || t < 0.7f || (g_wg.kind == 4 && (g_chat.busy || g_voiceListening || Now() - g_chat.lastAt < 0.7))) animating = true;   // (the dots and the morph; an open card just waits)
             relayout = true;
             if (g_menu.open && g_menu.category) CloseVoiceMenus();
         }
@@ -18073,9 +18468,9 @@ RECT SiriAreaFor(HMONITOR monitor, float sc) {
     if (g_settings.siriPowerButton && !g_settings.siriPower) boxW += 2 * (12 + 230) * sc;   // the power menu opens beside the box
     int wantW = (int)std::lround(std::max(barW, boxW) + 2 * SiriShadowMargin(sc));
     int winWidth = std::min(workWidth, wantW);
-    // The tall Clipboard box gives up rows on a small screen, instead of pushing the bar up
-    g_clipRowsFit = std::max(1, g_settings.clipRows);
-    while (g_clipRowsFit > 3 && SiriWindowHeight(sc) > workHeight * 80 / 100 + SiriTopPad(sc)) g_clipRowsFit--;
+    // The tall boxes give up rows on a small screen, instead of pushing the bar up
+    g_rowsFit = 8;
+    while (g_rowsFit > 3 && SiriWindowHeight(sc) > workHeight * 80 / 100 + SiriTopPad(sc)) g_rowsFit--;
     int winHeight = std::min(workHeight, SiriWindowHeight(sc));
     RECT area;
     area.left = mi.rcWork.left + (workWidth - winWidth) / 2;
@@ -18236,6 +18631,7 @@ void Open() {
 }
 
 void Close() {
+    if (sirisound::Playing() == sirisound::kThink) sirisound::Stop();
     if (!g_shown || g_closing) return;
     StopVoice();   // (what it hears after this is dropped)
     if (g_cfg.active) CfgAbort();
@@ -18524,6 +18920,7 @@ bool StartQuickStatus(const std::wstring& target) {
     }
     CloseVoiceMenus();
     g_voiceOrb = g_voiceOut = 0.0f;   // (the sphere becomes the pill)
+    sirisound::Reply(sirisound::kDone);
     tts::Reply(q.done.empty() ? q.working : q.done);   // "Abrindo Spotify", "Bluetooth ligado", "Spotify fechado"
     g_qs = q;
     if (!q.runAtEnd) RunQuickStatusTarget(target, false);
@@ -23757,7 +24154,9 @@ std::wstring CfgLockReason(const CfgItem& it) {
         return note(L"Turn on the Phone category first", L"Ative a categoria Celular primeiro");
     if (k == L"weatherCity" && !CfgNowOn(L"weather"))
         return note(L"Turn on Weather in the bar first", L"Ative a previsão do tempo na barra primeiro");
-    if ((k == L"voiceAnimation" || k == L"voiceEngine" || k == L"voiceShortcut" || k == L"heySiri" || k == L"heySiriSensitivity" || k == L"timerShow" || k.rfind(L"voiceAi", 0) == 0 || k.rfind(L"voiceReply", 0) == 0) &&
+    if (k == L"soundsVolume" && CfgNowOn(L"voiceSearch") && !CfgNowOn(L"sounds"))
+        return note(L"Turn on Siri sounds first", L"Ative os Sons da Siri primeiro");
+    if ((k == L"voiceAnimation" || k == L"sounds" || k == L"soundsVolume" || k == L"voiceEngine" || k == L"voiceShortcut" || k == L"heySiri" || k == L"heySiriSensitivity" || k == L"timerShow" || k.rfind(L"voiceAi", 0) == 0 || k.rfind(L"voiceReply", 0) == 0) &&
         !CfgNowOn(L"voiceSearch"))
         return note(L"Turn on Voice search first", L"Ative a pesquisa por voz primeiro");
     if ((k == L"grid.tileColor" || k == L"grid.tileCustom" || k == L"grid.tileOwnIcons") && !CfgNowOn(L"grid.tiles"))
@@ -27428,6 +27827,10 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
                 g_ignoreUp = true;
                 if (g_wg.kind == 4) { if (g_wg.phase == 1) ChatClick(hit); return 0; }   // a conversation
                 if (hit == 1 || hit == 0) CloseWidget();
+                else if (hit == 4 && g_wg.kind == 1 && WeatherShort()) {   // the small weather card: the hours and the week
+                    g_wg.from = g_layout.search; g_wg.full = true; g_wg.morphAt = Now();
+                    StartFrames();
+                }
                 else if (hit == 4) {}   // (the card itself)
                 else if (hit == 5) VideoToggleMute();
                 else if (hit == 3 && g_wg.kind == 3 && !g_vid.doc) VideoTogglePause();
@@ -28048,6 +28451,7 @@ DWORD WINAPI StartThread(void*) {
     heysiri::Join();   // (it runs code from this module)
     tts::Free();       // (the voice: stopped and let go, on this thread, before COM goes)
     aitts::Wait();     // (the AI voice's requests: cancelled above, their threads end)
+    sirisound::Wait();
     vtest::g_cancel = true;   // (Help's voice test: its recording stops, its key check was cancelled above)
     if (g_voiceTestThread) { WaitForSingleObject(g_voiceTestThread, INFINITE); CloseHandle(g_voiceTestThread); g_voiceTestThread = nullptr; }
     {

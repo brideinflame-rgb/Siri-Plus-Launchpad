@@ -39,7 +39,7 @@ Say **"Hey Siri"** (or press your voice shortcut) and ask: *what's the weather i
 - **Phone**: your phone linked in Phone Link, with its battery and its notifications as they arrive (optional, off by default)
 - **Move the bar**: hold the Siri bar and drag it anywhere, on any monitor
 - **Backup**: save settings, folders, tabs and custom icons to one file and restore them, even after reinstalling
-- **Voice**: click the microphone, press a **voice shortcut** you choose (from anywhere) or say **"Hey Siri"** (off by default). An AI with your own free key (Groq, Gemini, OpenAI, Mistral or another compatible service) writes what you said, or Windows' voice typing (Win+H) does. Say *open Spotify*, *close Spotify*, *switch to Chrome*, *open the Downloads folder*, *find the file contract*, *set a timer for 10 minutes*, *remind me at 3 pm to call Ana*, *pause* / *next song*, *turn on dark mode*, *weather in Recife*, or ask a question
+- **Voice**: click the microphone, press a **voice shortcut** you choose (from anywhere) or say **"Hey Siri"** (off by default). An AI with your own free key (Groq, Gemini, OpenAI, Mistral or another compatible service) writes what you said, or Windows' voice typing (Win+H) does. Say *open Spotify*, *close Spotify*, *switch to Chrome*, *open the Downloads folder*, *find the file contract*, *set a timer for 10 minutes*, *remind me at 3 pm to call Ana*, *pause* / *next song*, *turn on dark mode*, *weather in Recife*, or ask a question Short sounds, made by the mod itself, tell when it is listening, thinking, done and answering (*Siri sounds*, with their own volume).
 - **Timers and reminders**: by voice; while a timer runs a Windows notification (or a pill in the theme's colors) counts down, and when it ends a notification stays on screen with a sound (and Siri says it, with spoken replies)
 - **Conversation**: a question (said or typed, then Enter on "— Ask Siri") opens a Siri card that answers with the same AI and can do what you ask (open an app, search, show the weather, run an action). Conversations are kept in a side list, or none at all with the **anonymous** button
 - **Weather**: *weather* or *weather in London* shows a card with the temperature, the day's high and low, the next hours and the next 7 days; *tomorrow*, a weekday (*on Friday*, *na sexta*) or *this week* answers for that day
@@ -317,7 +317,7 @@ All options are in the **⋯** settings panel (in seven languages) and in the mo
 | ⑥ Opening | Open with the Windows key and/or the Start button |
 | ⑦ Apps and icons | Icon size, text size of the results (80 to 160 %), columns, scrolling direction, jiggle, drag to the taskbar to pin, icon gallery folder |
 | Search | Ignore accents (on by default), calculator, weather in the bar and your city |
-| Voice | Voice search, while listening (Siri sphere or inside the bar), speech recognition (AI with your key or Windows voice typing), voice shortcut (none by default), Hey Siri, spoken replies and their voice, AI service, key, model and address |
+| Voice | Voice search, while listening (Siri sphere or inside the bar), Siri sounds and their volume, speech recognition (AI with your key or Windows voice typing), voice shortcut (none by default), Hey Siri, spoken replies and their voice, AI service, key, model and address |
 | Conversation | Conversations with the AI, keep them on this PC, anonymous by default, conversation model |
 | ⑧ Files | On/off, search history, list or icons, indexer, maximum results |
 | ⑨ Clipboard | On/off, number of items kept, how long a copy stays |
