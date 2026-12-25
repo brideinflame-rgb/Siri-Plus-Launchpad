@@ -421,6 +421,11 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
   $name:pt-BR: "Conversas: guardar neste PC"
   $description: "The side list of the conversation card (its expand button). Only on this PC; anonymous conversations are never kept"
   $description:pt-BR: "A lista lateral do cartão de conversa (botão de expandir). Só neste PC; conversas anônimas nunca são guardadas"
+- chatLastInMenu: false
+  $name: "Conversations: show the last one in the menu"
+  $name:pt-BR: "Conversas: mostrar a última conversa no menu"
+  $description: "Your newest kept conversation (its question and how the answer starts) as the first row of the menu, as on macOS 27. Anyone who sees your screen can read it. Original Siri"
+  $description:pt-BR: "A conversa guardada mais recente (a pergunta e o começo da resposta) na primeira linha do menu, como no macOS 27. Quem vê a sua tela consegue ler. Siri original"
 - chatAnonymous: false
   $name: "Conversations: anonymous by default"
   $name:pt-BR: "Conversas: anônimas por padrão"
@@ -1894,6 +1899,9 @@ const ZhTranslation kZhTranslations[] = {
     {L"15 minutes", L"15 分钟"},
     {L"30 minutes", L"30 分钟"},
     {L"Search or Ask", L"搜索或提问"},
+    {L"Conversations: show the last one in the menu", L"对话：在菜单中显示最近一次对话"},
+    {L"Your newest kept conversation (its question and how the answer starts) as the first row of the menu, as on macOS 27. Anyone who sees your screen can read it. Original Siri", L"最近保存的对话（问题和回答的开头）显示在菜单第一行，与 macOS 27 相同。能看到你屏幕的人都可以读到。原版 Siri"},
+    {L"Turn on Conversations: keep them on this PC first", L"请先开启“对话：保存在此电脑上”"},
     {L"Siri sounds", L"Siri 声音"},
     {L"Siri sounds: volume", L"Siri 声音：音量"},
     {L"How loud the sounds are", L"声音的音量大小"},
@@ -2213,7 +2221,7 @@ struct Settings {
     std::wstring voiceAiProvider = L"groq", voiceAiKey, voiceAiModel, voiceAiUrl;
     bool actionStatus = true;
     bool weather = true;
-    bool chatOn = true, chatHistory = true, chatAnon = false;   // conversations with the AI
+    bool chatOn = true, chatHistory = true, chatLastInMenu = false, chatAnon = false;   // conversations with the AI
     std::wstring chatModel;
     std::wstring weatherCity;     // "weather" with no city: this one (empty: Windows' location)          // "previsão do tempo" in the bar (the only thing that goes online)
     bool previewFiles = true;     // a click on a file in the searches previews it (Enter opens it)
@@ -3714,6 +3722,21 @@ const CfgTranslation kCfgTranslations[] = {
      L"Je vérifie",
      L"Ich sehe nach",
      L"Verifico"},
+    {L"Conversations: show the last one in the menu",
+     L"Conversaciones: mostrar la última en el menú",
+     L"Conversations : afficher la dernière dans le menu",
+     L"Unterhaltungen: die letzte im Menü zeigen",
+     L"Conversazioni: mostra l’ultima nel menu"},
+    {L"Your newest kept conversation (its question and how the answer starts) as the first row of the menu, as on macOS 27. Anyone who sees your screen can read it. Original Siri",
+     L"Tu conversación guardada más reciente (la pregunta y el comienzo de la respuesta) en la primera fila del menú, como en macOS 27. Quien vea tu pantalla puede leerla. Siri original",
+     L"Votre conversation conservée la plus récente (la question et le début de la réponse) en première ligne du menu, comme sous macOS 27. Toute personne qui voit votre écran peut la lire. Siri original",
+     L"Ihre neueste gespeicherte Unterhaltung (die Frage und der Anfang der Antwort) in der ersten Zeile des Menüs, wie in macOS 27. Wer Ihren Bildschirm sieht, kann sie lesen. Original Siri",
+     L"La conversazione salvata più recente (la domanda e l’inizio della risposta) nella prima riga del menu, come su macOS 27. Chi vede il tuo schermo può leggerla. Siri originale"},
+    {L"Turn on Conversations: keep them on this PC first",
+     L"Activa primero Conversaciones: guardarlas en este PC",
+     L"Activez d’abord Conversations : les conserver sur ce PC",
+     L"Zuerst Unterhaltungen: auf diesem PC behalten einschalten",
+     L"Attiva prima Conversazioni: conservale su questo PC"},
     {L"Search or Ask",
      L"Buscar o preguntar",
      L"Rechercher ou demander",
@@ -4595,6 +4618,9 @@ const CfgItem kCfgItems[] = {
     {2, kCfgToggle, L"chatHistory", L"Conversations: keep them on this PC", L"Conversas: guardar neste PC",
      L"The side list of the conversation card. Only on this PC; anonymous conversations are never kept",
      L"A lista lateral do cartão de conversa. Só neste PC; conversas anônimas nunca são guardadas", 0, 0, 0, nullptr, nullptr, 0},
+    {2, kCfgToggle, L"chatLastInMenu", L"Conversations: show the last one in the menu", L"Conversas: mostrar a última conversa no menu",
+     L"Your newest kept conversation (its question and how the answer starts) as the first row of the menu, as on macOS 27. Anyone who sees your screen can read it. Original Siri",
+     L"A conversa guardada mais recente (a pergunta e o começo da resposta) na primeira linha do menu, como no macOS 27. Quem vê a sua tela consegue ler. Siri original", 0, 0, 0, nullptr, nullptr, 0},
     {2, kCfgToggle, L"chatAnonymous", L"Conversations: anonymous by default", L"Conversas: anônimas por padrão",
      L"New conversations start anonymous: not kept, and nothing about this PC is sent. The glasses button switches it per conversation",
      L"Conversas novas começam anônimas: não são guardadas, e nada sobre este PC é enviado. O botão de óculos troca isso por conversa", 0, 0, 0, nullptr, nullptr, 0},
@@ -5191,6 +5217,7 @@ const CfgDefault kCfgDefaults[] = {
     {L"weather", L"1"},
     {L"chat", L"1"},
     {L"chatHistory", L"1"},
+    {L"chatLastInMenu", L"0"},
     {L"chatAnonymous", L"0"},
     {L"chatModel", L""},
     {L"files.preview", L"1"},
@@ -5822,6 +5849,7 @@ void LoadSettings() {
     s.weather = I(L"weather") != 0;
     s.chatOn = I(L"chat") != 0;
     s.chatHistory = I(L"chatHistory") != 0;
+    s.chatLastInMenu = I(L"chatLastInMenu") != 0;
     s.chatAnon = I(L"chatAnonymous") != 0;
     s.chatModel = S(L"chatModel");
     while (!s.chatModel.empty() && iswspace(s.chatModel.back())) s.chatModel.pop_back();
@@ -16227,7 +16255,7 @@ void ChatOpen(bool fresh) {
 }
 // The newest kept conversation: the first row of the categories menu
 void AddLastChat(std::vector<MenuItem>& items) {
-    if (!ChatAvailable() || !g_settings.chatHistory) return;
+    if (!g_settings.chatLastInMenu || !ChatAvailable() || !g_settings.chatHistory) return;   // (off by default: a question can be private)
     ChatLoad();
     if (g_chat.convs.empty()) return;
     const ChatConv& c = g_chat.convs[0];
@@ -24154,6 +24182,10 @@ std::wstring CfgLockReason(const CfgItem& it) {
         return note(L"Turn on the Phone category first", L"Ative a categoria Celular primeiro");
     if (k == L"weatherCity" && !CfgNowOn(L"weather"))
         return note(L"Turn on Weather in the bar first", L"Ative a previsão do tempo na barra primeiro");
+    if (k == L"chatLastInMenu" && CfgNow(L"displayMode") != L"siriOriginal")
+        return note(L"Only in Original Siri (Mode)", L"S\u00F3 na Siri original (Modo)");
+    if (k == L"chatLastInMenu" && !CfgNowOn(L"chatHistory"))
+        return note(L"Turn on Conversations: keep them on this PC first", L"Ative Conversas: guardar neste PC primeiro");
     if (k == L"soundsVolume" && CfgNowOn(L"voiceSearch") && !CfgNowOn(L"sounds"))
         return note(L"Turn on Siri sounds first", L"Ative os Sons da Siri primeiro");
     if ((k == L"voiceAnimation" || k == L"sounds" || k == L"soundsVolume" || k == L"voiceEngine" || k == L"voiceShortcut" || k == L"heySiri" || k == L"heySiriSensitivity" || k == L"timerShow" || k.rfind(L"voiceAi", 0) == 0 || k.rfind(L"voiceReply", 0) == 0) &&
