@@ -2,7 +2,7 @@
 // @id              siri-plus-launchpad
 // @name            Siri Plus Launchpad
 // @description     Replaces the Start menu with a macOS 27 Siri-style launcher: search bar with categories, app tabs, files, clipboard, actions and live glass
-// @version         2.1.0
+// @version         2.2.0
 // @author          Thiago Silva
 // @github          https://github.com/brideinflame-rgb
 // @homepage        https://github.com/brideinflame-rgb/Siri-Plus-Launchpad
@@ -4841,9 +4841,9 @@ const CfgItem kCfgItems[] = {
      L"Click a subject in the Index below to go straight to it, or type what you want to learn in Search the Help, at the top of this Help (it looks only here; the search field at the top left looks in every setting too): “key”, “Hey Siri”, “theme”, “timer”, “backup”…\nEach step says where the setting is: “Search → AI speech: service” means the Search section, in the list on the left, and the setting AI speech: service in it. The links (›) take you there.\nNew here? Start with “Start in 5 minutes”. Know your way around? See “For advanced users” at the end.",
      L"Clique num assunto do Índice abaixo para ir direto até ele, ou digite o que quer aprender em Pesquisar na Ajuda, no topo desta Ajuda (ela procura só aqui; a pesquisa no alto à esquerda procura também em todos os ajustes): “chave”, “Hey Siri”, “tema”, “timer”, “backup”…\nCada passo diz onde fica o ajuste: “Pesquisa → Voz por IA: serviço” quer dizer a seção Pesquisa, na lista da esquerda, e o ajuste Voz por IA: serviço dentro dela. Os links (›) levam até lá.\nNovo por aqui? Comece por “Comece em 5 minutos”. Já conhece bem? Veja “Para usuários avançados”, no fim.", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgGroup, L"#h.gi", L"Index", L"Índice", nullptr, nullptr, 0, 0, 0, nullptr, nullptr, 0},
-    {8, kCfgLink, L"#go:#h.new", L"What's new in 2.0", L"Novidades da 2.0",
-     L"Voice, Hey Siri, timers, conversation, weather, previews, Drop, Smoke glass",
-     L"Voz, Hey Siri, timers, conversa, tempo, prévias, Drop, Vidro fumê", 0, 0, 0, nullptr, nullptr, 0},
+    {8, kCfgLink, L"#go:#h.new", L"What's new", L"Novidades",
+     L"Siri theme, gliding menus, clipboard previews, Drop, weather, Hey Siri",
+     L"Tema Siri, menus que deslizam, prévias das cópias, Drop, tempo, Hey Siri", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgLink, L"#go:#h.quick", L"Start in 5 minutes (beginners)", L"Comece em 5 minutos (iniciantes)",
      L"Mode, theme, voice and the free key, step by step",
      L"Modo, tema, voz e a chave gratuita, passo a passo", 0, 0, 0, nullptr, nullptr, 0},
@@ -4884,9 +4884,9 @@ const CfgItem kCfgItems[] = {
      L"Other AI services and models · Logs · Files kept · Windhawk settings",
      L"Outros serviços e modelos de IA · Logs · Arquivos guardados · Ajustes do Windhawk", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgGroup, L"#h.gnew", L"What's new and first steps", L"Novidades e primeiros passos", nullptr, nullptr, 0, 0, 0, nullptr, nullptr, 0},
-    {8, kCfgInfo, L"#h.new", L"What's new in 2.0", L"Novidades da 2.0",
-     L"• Voice: the microphone in the bar, a shortcut you choose (from any program), or “Hey Siri” / “Oi Siri”. An AI with your free key writes what you say.\n• Commands: open, close and switch to apps (“switch to Chrome”); open folders and find files (“open the Downloads folder”); music (“pause”, “next song”); shut down and restart with 5 seconds to cancel.\n• Timers and reminders: “set a timer for 10 minutes”, “remind me at 3 pm to call Ana”: a notification counts down and another one tells you when it's time.\n• Conversation: ask Siri anything; it answers in a card and can do what you ask. Spoken replies (optional): Siri answers aloud.\n• Weather with the next 7 days, previews of pictures, videos and documents, and the Drop shelf at the top of the screen.\n• Smoke glass theme, as in the macOS 27 Siri cards.\n• This Help, with the voice and microphone test.",
-     L"• Voz: o microfone na barra, um atalho que você escolhe (em qualquer programa), ou “Hey Siri” / “Oi Siri”. Uma IA com a sua chave gratuita escreve o que você diz.\n• Comandos: abrir, fechar e mudar para apps (“mudar para o Chrome”); abrir pastas e encontrar arquivos (“abrir a pasta Downloads”); música (“pausar”, “próxima música”); desligar e reiniciar com 5 segundos para cancelar.\n• Timers e lembretes: “timer de 10 minutos”, “me lembre às 15h de ligar para a Ana”: uma notificação conta o tempo e outra avisa na hora.\n• Conversa: pergunte qualquer coisa à Siri; ela responde num cartão e pode fazer o que você pede. Respostas faladas (opcional): a Siri responde em voz alta.\n• Tempo com os próximos 7 dias, prévias de imagens, vídeos e documentos, e a prateleira Drop no topo da tela.\n• Tema Vidro fumê, como nos cartões da Siri do macOS 27.\n• Esta Ajuda, com o teste de voz e microfone.", 0, 0, 0, nullptr, nullptr, 0},
+    {8, kCfgInfo, L"#h.new", L"What's new", L"Novidades",
+     L"New in 2.2\n• New Siri theme, sphere and sounds, after macOS 27\n• Menus whose highlight glides with the mouse\n• Clipboard with the app, the time and a copy button\n• Right-click a copy: Preview shows it whole\n• Drop: copy any item, files included\n• Weather in the right city, for the days you ask\n• “Hey Siri” answers from the first call\n\nSince 2.0\n• Voice: the microphone in the bar, a shortcut you choose (from any program), or “Hey Siri” / “Oi Siri”. An AI with your free key writes what you say.\n• Commands: open, close and switch to apps (“switch to Chrome”); open folders and find files (“open the Downloads folder”); music (“pause”, “next song”); shut down and restart with 5 seconds to cancel.\n• Timers and reminders: “set a timer for 10 minutes”, “remind me at 3 pm to call Ana”: a notification counts down and another one tells you when it's time.\n• Conversation: ask Siri anything; it answers in a card and can do what you ask. Spoken replies (optional): Siri answers aloud.\n• Weather with the next 7 days, previews of pictures, videos and documents, and the Drop shelf at the top of the screen.\n• Smoke glass theme, as in the macOS 27 Siri cards.\n• This Help, with the voice and microphone test.",
+     L"Novo na 2.2\n• Novo tema, esfera e sons da Siri, como no macOS 27\n• Menus com destaque que desliza junto com o mouse\n• Área de transferência com o app, a hora e um botão de copiar\n• Clique direito numa cópia: Pré-visualizar mostra ela inteira\n• Drop: copie qualquer item, arquivos também\n• Tempo na cidade certa, para os dias que você pedir\n• “Hey Siri” atende desde o primeiro chamado\n\nDesde a 2.0\n• Voz: o microfone na barra, um atalho que você escolhe (em qualquer programa), ou “Hey Siri” / “Oi Siri”. Uma IA com a sua chave gratuita escreve o que você diz.\n• Comandos: abrir, fechar e mudar para apps (“mudar para o Chrome”); abrir pastas e encontrar arquivos (“abrir a pasta Downloads”); música (“pausar”, “próxima música”); desligar e reiniciar com 5 segundos para cancelar.\n• Timers e lembretes: “timer de 10 minutos”, “me lembre às 15h de ligar para a Ana”: uma notificação conta o tempo e outra avisa na hora.\n• Conversa: pergunte qualquer coisa à Siri; ela responde num cartão e pode fazer o que você pede. Respostas faladas (opcional): a Siri responde em voz alta.\n• Tempo com os próximos 7 dias, prévias de imagens, vídeos e documentos, e a prateleira Drop no topo da tela.\n• Tema Vidro fumê, como nos cartões da Siri do macOS 27.\n• Esta Ajuda, com o teste de voz e microfone.", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgLink, L"#url:https://discord.gg/RVXwxDtMPS", L"Join the Discord server (news, help and setups)", L"Entrar no servidor do Discord (novidades, ajuda e desktops)",
      nullptr,
      nullptr, 0, 0, 0, nullptr, nullptr, 0},
@@ -27103,14 +27103,14 @@ void CfgJumpTo(PCWSTR key) {
     ComputeLayout(); Render(); StartFrames();
 }
 // ---------- What's new: once after installing or updating, the launcher opens with a card of the news ----------
-constexpr PCWSTR kWhatsNewRelease = L"2.0";   // the release the What's new card tells about (2.0.x share it)
+constexpr PCWSTR kWhatsNewRelease = L"2.2";   // the release the What's new card tells about (2.2.x share it)
 constexpr UINT_PTR kTimerWhatsNew = 48;
 void Open();
 void Close();
 void MaybeShowWhatsNew() {
     WCHAR seen[32] = {};
     Wh_GetStringValue(L"whatsNewSeen", seen, ARRAYSIZE(seen));
-    // The card tells about a feature release (2.0): a fix release after it (2.0.1) doesn't show it again
+    // The card tells about a feature release (2.2): a fix release after it (2.2.1) doesn't show it again
     std::wstring_view was = seen, release = kWhatsNewRelease;
     if (!g_wnd || was == release || (was.starts_with(release) && was.size() > release.size() && was[release.size()] == L'.')) return;
     QUERY_USER_NOTIFICATION_STATE busy = QUNS_ACCEPTS_NOTIFICATIONS;
@@ -27128,26 +27128,24 @@ void MaybeShowWhatsNew() {
     Open();
     if (!g_shown || g_closing) return;
     if (g_wnd) SetForegroundWindow(g_wnd);
-    std::wstring text = std::wstring(CfgT(L"What's new in Siri Plus 2.0", L"Novidades da Siri Plus 2.0")) + L"\n\n" +
-        CfgT(L"\u2022 Talk to Siri: the microphone, a shortcut you choose or \u201CHey Siri\u201D\n"
-             L"\u2022 Open, close and switch apps, folders and files by voice\n"
-             L"\u2022 Timers and reminders, with notifications\n"
-             L"\u2022 Quick actions, as in Windows' new search: Wi-Fi, Bluetooth, dark mode, volume, brightness\n"
-             L"\u2022 Music: pause, next, previous\n"
-             L"\u2022 Conversation with Siri, and spoken replies\n"
-             L"\u2022 Weather for 7 days, file previews and the Drop shelf\n"
-             L"\u2022 New Smoke glass theme\n\n"
-             L"With the voice on, the microphone takes the \u22EF button's place: right-click it to reach the settings.\n"
+    std::wstring text = std::wstring(CfgT(L"What's new in Siri Plus 2.2", L"Novidades da Siri Plus 2.2")) + L"\n\n" +
+        CfgT(L"\u2022 New Siri theme, sphere and sounds, after macOS 27\n"
+             L"\u2022 Menus whose highlight glides with the mouse\n"
+             L"\u2022 Clipboard with the app, the time and a copy button\n"
+             L"\u2022 Right-click a copy: Preview shows it whole\n"
+             L"\u2022 Drop: copy any item, files included\n"
+             L"\u2022 Weather in the right city, for the days you ask\n"
+             L"\u2022 “Hey Siri” answers from the first call\n"
+             L"\nWith the voice on, the microphone takes the \u22EF button's place: right-click it to reach the settings.\n"
              L"The Help shows everything step by step, even how to create the free Groq key for the voice.",
-             L"\u2022 Fale com a Siri: o microfone, um atalho que voc\u00EA escolhe ou \u201CHey Siri\u201D\n"
-             L"\u2022 Abra, feche e alterne apps, pastas e arquivos por voz\n"
-             L"\u2022 Timers e lembretes, com notifica\u00E7\u00F5es\n"
-             L"\u2022 A\u00E7\u00F5es r\u00E1pidas, como na nova pesquisa do Windows: Wi-Fi, Bluetooth, modo escuro, volume, brilho\n"
-             L"\u2022 M\u00FAsica: pausar, pr\u00F3xima, anterior\n"
-             L"\u2022 Conversa com a Siri e respostas faladas\n"
-             L"\u2022 Tempo para 7 dias, pr\u00E9vias de arquivos e a prateleira Drop\n"
-             L"\u2022 Novo tema Vidro fum\u00EA\n\n"
-             L"Com a voz ligada, o microfone fica no lugar do bot\u00E3o \u22EF: clique com o bot\u00E3o direito nele para chegar \u00E0s configura\u00E7\u00F5es.\n"
+             L"\u2022 Novo tema, esfera e sons da Siri, como no macOS 27\n"
+             L"\u2022 Menus com destaque que desliza junto com o mouse\n"
+             L"\u2022 Área de transferência com o app, a hora e um botão de copiar\n"
+             L"\u2022 Clique direito numa cópia: Pré-visualizar mostra ela inteira\n"
+             L"\u2022 Drop: copie qualquer item, arquivos também\n"
+             L"\u2022 Tempo na cidade certa, para os dias que você pedir\n"
+             L"\u2022 “Hey Siri” atende desde o primeiro chamado\n"
+             L"\nCom a voz ligada, o microfone fica no lugar do bot\u00E3o \u22EF: clique com o bot\u00E3o direito nele para chegar \u00E0s configura\u00E7\u00F5es.\n"
              L"A Ajuda mostra tudo passo a passo, at\u00E9 como criar a chave gratuita da Groq para a voz.");
     g_alertNextWide = true;
     g_alertNextButtons = {{CfgT(L"Later", L"Depois"), IDNO, false, {}}, {CfgT(L"Open the Help", L"Abrir a Ajuda"), IDYES, true, {}}};

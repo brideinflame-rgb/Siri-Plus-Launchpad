@@ -49,6 +49,21 @@ Diga **"Hey Siri"** (ou aperte o seu atalho de voz) e peça: *qual a previsão d
 
 ---
 
+## Novidades da 2.2
+
+- **Novo tema Siri**, agora o padrão: dois vidros medidos na Siri do macOS 27, com cores vivas, um fio de luz e sombra suave. Por padrão, os botões de vidro vêm desligados e a seleção dos menus é azul. O que você já configurou continua como está.
+- **Esfera, sons e cartões da Siri:** uma lente de luz que acompanha a sua voz, um anel de pontos enquanto ela pensa, sons ao ouvir, pensar e responder (com volume próprio), um cartão de tempo compacto, e conversa, Apps e Arquivos redesenhados.
+- **Menus que deslizam:** um só destaque passa suave de linha em linha com o mouse, nos menus, nos resultados e nas opções de energia.
+- **Área de transferência como no macOS 27:** cada cópia mostra o app, o tipo e a hora, com um botão de copiar; *Limpar* fica no **⋯**. As cópias ficam 8 horas por padrão.
+- **Pré-visualize o que você copiou:** clique direito → *Pré-visualizar* mostra o texto inteiro ou a imagem maior. Também pode abrir com um clique (*Pré-visualizar com*), e cada tipo pode ser desligado.
+- **Drop:** botão de copiar em cada item, arquivos também, para colar numa pasta ou num chat. Com o Mac OS 27 Finder Bar, a prateleira abre a partir da cápsula das áreas de trabalho.
+- **Tempo:** a cidade certa (São Paulo é São Paulo) e quantos dias você pedir: *previsão do tempo em São Paulo para os próximos 5 dias*.
+- **Hey Siri:** atende desde o primeiro chamado, sem precisar clicar antes no microfone, e com as configurações abertas.
+- **Última conversa no menu de categorias:** opcional, desligada por padrão.
+- **Voz por IA:** respostas longas não são mais cortadas.
+- **Privacidade e segurança:** cada chave de IA só é usada com o serviço para o qual foi dada; imagens do Drop e arquivos do celular ficam na sua própria pasta de usuário; backup, lembretes e chaves resistem a uma gravação que falha.
+- **Outras correções:** lembretes para outros dias mostram a data e mantêm a hora no horário de verão; `-2^2` dá `-4`.
+
 ## Novidades da 2.1
 
 - **Rolagem:** a barra de rolagem das configurações e os pontos de página ao lado dos apps podem ser arrastados; o touchpad rola suave na grade de apps, e drivers de touchpad que rolam com mensagens de barra de rolagem também funcionam.
