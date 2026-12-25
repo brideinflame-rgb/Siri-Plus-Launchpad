@@ -15,7 +15,7 @@ Aperte a **tecla Windows** (ou clique em **Iniciar**) e digite, ou escolha o que
 - **Menus que deslizam**: o destaque acompanha o mouse de linha em linha
 - **Área de transferência** com o app, a hora e um botão de copiar; clique direito → *Pré-visualizar* mostra a cópia inteira
 - **Drop**: copie qualquer item, arquivos também, e veja a prévia
-- **Tempo** na cidade certa, para quantos dias você pedir
+- **Tempo** na cidade certa, para até 7 dias
 - **"Hey Siri"** atende desde o primeiro chamado
 
 ### É só falar
@@ -65,11 +65,12 @@ Diga **"Hey Siri"** (ou aperte o seu atalho de voz) e peça: *qual a previsão d
 - **Área de transferência como no macOS 27:** cada cópia mostra o app, o tipo e a hora, com um botão de copiar; *Limpar* fica no **⋯**. As cópias ficam 8 horas por padrão.
 - **Pré-visualize o que você copiou:** clique direito → *Pré-visualizar* mostra o texto inteiro ou a imagem maior. Também pode abrir com um clique (*Pré-visualizar com*), e cada tipo pode ser desligado.
 - **Drop:** botão de copiar em cada item, arquivos também, para colar numa pasta ou num chat. Com o Mac OS 27 Finder Bar, a prateleira abre a partir da cápsula das áreas de trabalho.
-- **Tempo:** a cidade certa (São Paulo é São Paulo) e quantos dias você pedir: *previsão do tempo em São Paulo para os próximos 5 dias*.
+- **Tempo:** a cidade certa (São Paulo é São Paulo) e quantos dias você pedir, até 7: *previsão do tempo em São Paulo para os próximos 5 dias*.
 - **Hey Siri:** atende desde o primeiro chamado, sem precisar clicar antes no microfone, e com as configurações abertas.
 - **Última conversa no menu de categorias:** opcional, desligada por padrão.
+- **Respostas faladas** agora vêm ligadas: o que você pede por voz é respondido em voz alta, com uma voz do Windows. *Respostas faladas → Desligado* desliga.
 - **Voz por IA:** respostas longas não são mais cortadas.
-- **Privacidade e segurança:** cada chave de IA só é usada com o serviço para o qual foi dada; imagens do Drop e arquivos do celular ficam na sua própria pasta de usuário; backup, lembretes e chaves resistem a uma gravação que falha.
+- **Privacidade e segurança:** cada chave de IA só é usada com o serviço para o qual foi dada; a lista e as imagens do Drop e os arquivos do celular ficam na sua própria pasta de usuário; backup, lembretes e chaves resistem a uma gravação que falha.
 - **Outras correções:** lembretes para outros dias mostram a data e mantêm a hora no horário de verão; `-2^2` dá `-4`.
 
 ## Novidades da 2.1
@@ -302,7 +303,7 @@ A grade clássica do Launchpad com páginas ou rolagem vertical, pastas e um bot
   Timers, lembretes, música, *mudar para*, pastas e arquivos funcionam por voz (digitados, só pesquisam). Qualquer outra coisa é escrita na barra, como se você tivesse digitado.
 - **Timer em andamento** (*Mostrar o timer*): **Notificação** (padrão: uma notificação do Windows que fica na tela com barra e tempo restante), **Pílula** (nas cores do tema, sempre visível; arraste para onde quiser, botão direito cancela), **Ambas** ou **Nenhum**.
 - **Conversa** (*Conversas com a IA*, precisa da chave): um cartão no lugar da barra, com a lista lateral das conversas guardadas; o botão **anônimo** não guarda nada e não envia nada sobre este PC.
-- **Respostas faladas** (desligadas por padrão): uma voz do Windows (offline) ou uma voz natural de IA (Gemini ou OpenAI).
+- **Respostas faladas** (ligadas por padrão): uma voz do Windows (offline) ou uma voz natural de IA (Gemini ou OpenAI).
 - **Hey Siri: sensibilidade**: Normal atende à frase bem ouvida; Alta também à meio ouvida (mais ativações falsas com conversa ou TV); Baixa só à frase claramente ouvida. Precisa do reconhecedor em inglês do Windows (Inglês (Estados Unidos) com fala).
 - **Testar voz e microfone** (no topo da *Ajuda*): confere o microfone, o Hey Siri e a chave e diz o que corrigir.
 
@@ -366,7 +367,7 @@ Todas as opções estão no painel **⋯** (em sete idiomas) e na aba **Configur
 
 ## Privacidade e arquivos
 - O mod só acessa a internet para o que você pede, e só os serviços citados aqui:
-  - **Tempo**, quando você pede: a cidade que você diz vai para a geocodificação do Open-Meteo (ou, se ela não responder, para o Photon, photon.komoot.io), ou, sem cidade, a localização do Windows dá as coordenadas e o BigDataCloud o nome do lugar; o Open-Meteo dá a previsão. Serviços gratuitos, sem conta.
+  - **Tempo**, quando você pede: a cidade que você diz vai para a geocodificação do Open-Meteo (ou, se ela não responder ou não conhecer a cidade, para o Photon, photon.komoot.io), ou, sem cidade, a localização do Windows dá as coordenadas e o BigDataCloud o nome do lugar; o Open-Meteo dá a previsão. Serviços gratuitos, sem conta.
   - **Voz por IA**, quando você usa o microfone com *IA com sua chave*: a gravação vai para o serviço que você escolheu, com a sua chave. Quando a escuta começa, um pedido com a chave (a lista de modelos) abre a conexão antes, mesmo que nada seja dito.
   - **Voz da IA** (*Respostas faladas: quem fala → Voz por IA*): o texto que a Siri fala vai para o Gemini, a OpenAI ou o seu próprio endereço (*Outro*), o que for o seu serviço, que devolve o áudio (com Groq ou Mistral, a voz do Windows fala).
   - **Conversa**, quando você pergunta algo à Siri: as mensagens da conversa (as últimas 16), a data e a hora, a lista de ações rápidas e, a não ser que a conversa seja anônima, os nomes dos seus apps instalados vão para o mesmo serviço. Nada sobre os seus arquivos é enviado. A resposta pode abrir ou fechar um app, pesquisar, mostrar o tempo ou fazer uma das ações rápidas.
@@ -375,7 +376,7 @@ Todas as opções estão no painel **⋯** (em sete idiomas) e na aba **Configur
   - Desligue *Tempo na barra* e *Conversas com a IA*, use a digitação por voz do Windows (ou nenhuma voz) e a voz do Windows nas respostas faladas, e o mod nunca acessa a internet.
 - O **Hey Siri** ouve com o reconhecedor offline do Windows neste PC; nada é enviado até a frase ser ouvida. Ouvida a frase, o que você diz no mesmo fôlego (*Hey Siri, abrir o Spotify*) vai na hora para o seu serviço de IA, sem clique; com *Hey Siri: sensibilidade → Alta*, também depois de uma frase que o reconhecedor só meio ouviu.
 - **Testar voz e microfone** grava 4 segundos neste PC só para medir o nível (nunca salvo nem enviado).
-- Seus próprios arquivos (as conversas, os timers, a chave de IA, imagens arrastadas para fora ou guardadas no Drop, a cópia temporária do celular) ficam numa pasta só do seu usuário do Windows, dentro da pasta de armazenamento do mod (`Users\<o SID do seu usuário>`): as outras contas do PC não conseguem abri-la. As conversas ficam em `Chats.txt` e os timers e lembretes em `Reminders.txt`; a chave fica criptografada para o seu usuário (`AiKeys.bin`), nunca num log ou num backup. Cada serviço, e cada endereço de *Outro*, tem a própria chave, enviada só para ele.
+- Seus próprios arquivos (as conversas, os timers, a chave de IA, imagens arrastadas para fora, a lista e as imagens do Drop, a cópia temporária do celular) ficam numa pasta só do seu usuário do Windows, dentro da pasta de armazenamento do mod (`Users\<o SID do seu usuário>`): as outras contas do PC não conseguem abri-la. As conversas ficam em `Chats.txt` e os timers e lembretes em `Reminders.txt`; a chave fica criptografada para o seu usuário (`AiKeys.bin`), nunca num log ou num backup. Cada serviço, e cada endereço de *Outro*, tem a própria chave, enviada só para ele.
 - Para mostrar as notificações com o próprio nome, o mod informa ao Windows o nome "Siri Plus Launchpad" (`HKEY_CURRENT_USER\Software\Classes\AppUserModelId\Windhawk.SiriPlusLaunchpad`), como qualquer app que mostra notificações; é uma chave volátil, que o próprio Windows apaga ao sair da conta, e também é apagada quando o mod é desligado e quando o menu inicia.
 - O histórico da área de transferência fica só na memória (imagens comprimidas) e nunca vai para o disco. Uma imagem que você arrasta para fora é salva como PNG na pasta do seu usuário (`Pictures`), um arquivo por imagem, para poder ser solta como arquivo; essa pasta é esvaziada quando o menu inicia e quando o mod é desligado.
 - **As ações rápidas mudam ajustes do Windows** quando você as escolhe ou diz, e eles ficam mudados: modo escuro (`AppsUseLightTheme`, `SystemUsesLightTheme`) e transparência (`EnableTransparency`) em `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize`, Modo de Jogo (`AutoGameModeEnabled` em `HKEY_CURRENT_USER\Software\Microsoft\GameBar`), Bluetooth e Wi-Fi, brilho (o DDC/CI muda o ajuste do próprio monitor), volume e mudo.

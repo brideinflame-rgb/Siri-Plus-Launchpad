@@ -15,7 +15,7 @@ Press the **Windows key** (or click **Start**) and type, or pick what you want t
 - **Menus that glide**: the highlight follows the mouse from row to row
 - **Clipboard** with the app, the time and a copy button; right-click → *Preview* shows a copy whole
 - **Drop**: copy any item, files included, and preview it
-- **Weather** in the right city, for as many days as you ask
+- **Weather** in the right city, for up to 7 days
 - **"Hey Siri"** answers from the first call
 
 ### Just say it
@@ -65,11 +65,12 @@ Say **"Hey Siri"** (or press your voice shortcut) and ask: *what's the weather i
 - **Clipboard as on macOS 27:** each copy shows its app, type and time, with a copy button; *Clear History* in **⋯**. Copies stay 8 hours by default.
 - **Preview what you copied:** right-click → *Preview* shows the whole text or the larger picture. It can open with a click instead (*Preview with*), and each kind can be turned off.
 - **Drop:** a copy button on every item, files included, to paste them in a folder or a chat. With the Mac OS 27 Finder Bar, the shelf opens from its desktops pill.
-- **Weather:** the right city (São Paulo is São Paulo), and as many days as you ask for: *weather in São Paulo for the next 5 days*.
+- **Weather:** the right city (São Paulo is São Paulo), and as many days as you ask for, up to 7: *weather in São Paulo for the next 5 days*.
 - **Hey Siri:** answers from the first call, without clicking the microphone first, and with the settings open.
 - **Last conversation in the categories menu:** optional, off by default.
+- **Spoken replies** are now on by default: what you ask by voice is answered aloud, with a Windows voice. *Spoken replies → Off* turns them off.
 - **AI voice:** long answers are no longer cut short.
-- **Privacy and safety:** each AI key is only used with the service it was given for; Drop pictures and phone files are kept in your own user folder; backup, reminders and keys survive a failed write.
+- **Privacy and safety:** each AI key is only used with the service it was given for; the Drop's list and pictures and the phone's files are kept in your own user folder; backup, reminders and keys survive a failed write.
 - **Other fixes:** reminders for other days show their date and keep the hour across daylight saving; `-2^2` is `-4`.
 
 ## What's new in 2.1
@@ -306,7 +307,7 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 - **Running timer** (*Show the running timer*): **Notification** (default: a Windows notification that stays on screen with a bar and the time left), **Pill** (a small pill in the theme's colors, always on top; drag it anywhere, right click to cancel), **Both** or **None**.
 - **Conversation** (*Conversations with the AI*, needs the AI key): a question opens a card in the bar's place, with your messages on the right and the answers below. The microphone in the card goes on with the same conversation; the text field takes typing (Ctrl+V pastes); the wheel scrolls. The answer can carry out what you asked (open or close an app, search, show the weather, run an action). The expand button shows the side list of kept conversations (click one to go on with it, its × deletes it); **+** starts a new one.
 - **Privacy controls**: the **anonymous** button (glasses) makes the conversation one that is kept nowhere and sends nothing about this PC (no app names); *Conversations: keep them on this PC* off keeps nothing at all; *Conversations: anonymous by default* makes it the default.
-- **Spoken replies** (*Spoken replies*, off by default): Siri answers aloud what you asked by voice, with a Windows voice on this PC (offline): "Opening Spotify", "Bluetooth on", the weather, what a search found and, with *Everything*, the conversation's answers. *Spoken replies: voice* lists the voices Windows offers to programs here (Narrator's natural voices are kept for Narrator by Windows). *Spoken replies: who speaks → AI voice* uses a natural voice from Gemini or OpenAI with the AI speech key instead (the text goes to that service; if it fails, the Windows voice speaks). Siri stops talking when you start speaking, ask something new or close the card.
+- **Spoken replies** (*Spoken replies*, *Everything* by default): Siri answers aloud what you asked by voice, with a Windows voice on this PC (offline): "Opening Spotify", "Bluetooth on", the weather, what a search found and, with *Everything*, the conversation's answers. *Spoken replies: voice* lists the voices Windows offers to programs here (Narrator's natural voices are kept for Narrator by Windows). *Spoken replies: who speaks → AI voice* uses a natural voice from Gemini or OpenAI with the AI speech key instead (the text goes to that service; if it fails, the Windows voice speaks). Siri stops talking when you start speaking, ask something new or close the card.
 - **Hey Siri**: Windows' own offline speech recognizer (SAPI) listens on this PC for the phrase only; nothing is sent until it is heard. It needs an English speech recognizer (add English (United States) with speech in Windows if it says none is there), and the microphone shows as in use while it is on. *Hey Siri: sensitivity*: **Normal** answers to the phrase heard well, **High** also to the phrase half-heard (more false starts with talk or TV around), **Low** only to the phrase clearly heard.
 - **Test voice and microphone** (top of *Help*): listens for 4 seconds while showing the level live, then checks the microphone (which one, its level, noise, clipping), Hey Siri's English recognizer and the AI key, and says what to fix.
 
@@ -372,7 +373,7 @@ All options are in the **⋯** settings panel (in seven languages) and in the mo
 
 ## Privacy and files
 - The mod goes online only for what you ask, and only to the services named here:
-  - **Weather**, when you ask for it: the city you name goes to Open-Meteo's geocoding (or, when it doesn't answer, to Photon, photon.komoot.io), or (nothing named) Windows' location gives the coordinates and BigDataCloud their place name, then Open-Meteo gives the weather. Free services, no account.
+  - **Weather**, when you ask for it: the city you name goes to Open-Meteo's geocoding (or, when it doesn't answer or doesn't know the city, to Photon, photon.komoot.io), or (nothing named) Windows' location gives the coordinates and BigDataCloud their place name, then Open-Meteo gives the weather. Free services, no account.
   - **AI speech**, when you use the microphone with *AI with your key*: the recording goes to the service you picked, with your key. When listening starts, a request with the key (its list of models) opens the connection early, even if nothing ends up said.
   - **AI voice** (*Spoken replies: who speaks → AI voice*): the text Siri says goes to Gemini, OpenAI or your own address (*Another*), whichever is your AI service, which sends back the audio (with Groq or Mistral, the Windows voice speaks instead).
   - **Conversation**, when you ask Siri something: the conversation's messages (its last 16), today's date and time, the list of quick actions and, unless the conversation is anonymous, the names of your installed apps go to the same service. Nothing about your files is sent. Its answer can open or close an app, search, show the weather or run one of the quick actions.
@@ -381,7 +382,7 @@ All options are in the **⋯** settings panel (in seven languages) and in the mo
   - Turn off *Weather in the bar* and *Conversations with the AI*, use Windows voice typing (or no voice) and the Windows voice for spoken replies, and the mod never goes online.
 - **Hey Siri** listens with Windows' offline recognizer on this PC; nothing is sent until the phrase is heard. Once it is, what is said in the same breath (*Hey Siri, open Spotify*) goes to your AI service right away, with no click; with *Hey Siri: sensitivity → High*, also after a phrase the recognizer only half heard.
 - **Test voice and microphone** records 4 seconds on this PC only to measure the level (never saved or sent).
-- Files of your own (the conversations, the timers, the AI key, pictures dragged out or kept in the Drop, the phone's temporary copy) are kept in a folder for your Windows user only, inside the mod's storage folder (`Users\<your user's SID>`): other accounts of the PC can't open it.
+- Files of your own (the conversations, the timers, the AI key, pictures dragged out, the Drop's list and pictures, the phone's temporary copy) are kept in a folder for your Windows user only, inside the mod's storage folder (`Users\<your user's SID>`): other accounts of the PC can't open it.
 - Timers and reminders are kept in `Reminders.txt` there. To show its notifications under its own name, the mod gives Windows the name "Siri Plus Launchpad" (`HKEY_CURRENT_USER\Software\Classes\AppUserModelId\Windhawk.SiriPlusLaunchpad`, as any desktop app that shows notifications; a volatile key, so Windows itself drops it at sign-out; also removed when the mod is turned off and when the launcher starts); the timer pill's place is kept in the mod's settings.
 - Conversations are kept in `Chats.txt` there (never when anonymous or with *Conversations: keep them on this PC* off); the × in the side list deletes one. Your AI key is kept encrypted for your Windows user (`AiKeys.bin`): never in a log or a backup. Each service, and each address of *Another*, has its own key, sent only to it. Paste it in the mod's panel; one typed in Windhawk's settings is moved there, and Windhawk's field can then be cleared.
 - Its own files (icons restored from a backup, the colors found for the gallery's images) are kept in the mod's storage folder, which Windhawk removes together with the mod. The gallery's images are only read from the folder you choose; backups are written only where you choose. **Create desktop shortcut** adds a shortcut to your desktop only when you pick it, and never replaces a file already there.
