@@ -162,8 +162,8 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 - The maximum number of results is configurable.
 
 ## Clipboard
-- Keeps the texts and the **pictures** (screenshots, images copied or cut) you copy while the mod runs (in memory only, never saved; the last 10 pictures). The number of items and how long a copy stays (15 minutes to 7 days, or until Windows restarts) are configurable.
-- The category only shows up when there is something in it. Each item has an **×** to remove it, and right-clicking gives **Clear clipboard**, which empties the history and the Windows clipboard.
+- Keeps the texts and the **pictures** (screenshots, images copied or cut) you copy while the mod runs (in memory only, never saved; the last 10 pictures). The number of items and how long a copy stays (8 hours by default, as in Spotlight; 15 minutes to 7 days, or until Windows restarts) are configurable.
+- The category only shows up when there is something in it. Each item has a **copy** button, as in Spotlight (**Ctrl+C** copies the one chosen with the arrows; **Delete**, or right-click, removes it), and right-clicking gives **Clear clipboard**, which empties the history and the Windows clipboard.
 - **Passwords stay out**: items that password managers and browsers mark as secret are skipped, just like Windows' own clipboard history (Win+V).
 - Shown as a **list**: the first line of each text, with a preview of the rest (or its size) underneath.
 - Pictures show their thumbnail and size in the list.
@@ -1134,7 +1134,7 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
     $name:pt-BR: "Itens guardados"
     $description: "How many copies the history keeps"
     $description:pt-BR: "Quantas cópias o histórico guarda"
-  - keep: always
+  - keep: 8h
     $name: How long a copy stays
     $name:pt-BR: "Por quanto tempo uma cópia fica"
     $description: "Older copies leave the history by themselves"
@@ -1142,6 +1142,7 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
     $options:
     - always: Until Windows restarts
     - 15m: 15 minutes
+    - 30m: 30 minutes
     - 1h: 1 hour
     - 8h: 8 hours
     - 24h: 1 day
@@ -1149,6 +1150,7 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
     $options:pt-BR:
     - always: Até o Windows reiniciar
     - 15m: 15 minutos
+    - 30m: 30 minutos
     - 1h: 1 hora
     - 8h: 8 horas
     - 24h: 1 dia
@@ -1882,6 +1884,8 @@ const ZhTranslation kZhTranslations[] = {
     {L"Custom", L"自定义"},
     {L"Until Windows restarts", L"直到 Windows 重启"},
     {L"15 minutes", L"15 分钟"},
+    {L"30 minutes", L"30 分钟"},
+    {L"Search or Ask", L"搜索或提问"},
     {L"1 hour", L"1 小时"},
     {L"8 hours", L"8 小时"},
     {L"1 day", L"1 天"},
@@ -3611,6 +3615,16 @@ const CfgTranslation kCfgTranslations[] = {
      L"15 minutes",
      L"15 Minuten",
      L"15 minuti"},
+    {L"30 minutes",
+     L"30 minutos",
+     L"30 minutes",
+     L"30 Minuten",
+     L"30 minuti"},
+    {L"Search or Ask",
+     L"Buscar o preguntar",
+     L"Rechercher ou demander",
+     L"Suchen oder fragen",
+     L"Cerca o chiedi"},
     {L"1 hour",
      L"1 hora",
      L"1 heure",
@@ -4213,7 +4227,7 @@ const CfgOpt kOptDropTrigger[] = {{L"top", L"Drag it to the top of the screen", 
                                   {L"both", L"Either one", L"Qualquer um dos dois"}};
 const CfgOpt kOptDropStyle[] = {{L"pill", L"Pill (floating under the top edge)", L"Pílula (flutuando abaixo do topo)"},
                                 {L"notch", L"Notch (hanging from the top edge)", L"Notch (pendurado no topo)"}};
-const CfgOpt kOptClipKeep[] = {{L"always", L"Until Windows restarts", L"Até o Windows reiniciar"}, {L"15m", L"15 minutes", L"15 minutos"},
+const CfgOpt kOptClipKeep[] = {{L"always", L"Until Windows restarts", L"Até o Windows reiniciar"}, {L"15m", L"15 minutes", L"15 minutos"}, {L"30m", L"30 minutes", L"30 minutos"},
                                {L"1h", L"1 hour", L"1 hora"}, {L"8h", L"8 hours", L"8 horas"}, {L"24h", L"1 day", L"1 dia"}, {L"7d", L"7 days", L"7 dias"}};
 const CfgOpt kOptSearch[] = {{L"bar", L"Top bar", L"Barra superior"}, {L"box", L"Centered box", L"Caixa centralizada"}};
 const CfgOpt kOptFloatingOpen[] = {{L"click", L"On click", L"Ao clicar"}, {L"hover", L"On mouse over", L"Ao passar o mouse"}};
@@ -4743,8 +4757,8 @@ const CfgItem kCfgItems[] = {
      L"Clique com o botão direito num arquivo ou pasta encontrado → Abrir local do arquivo: o Explorador abre com ele já selecionado.", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgGroup, L"#h.g4", L"Clipboard and Drop", L"Área de transferência e Drop", nullptr, nullptr, 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgInfo, L"#h.13", L"13. Clipboard history", L"13. Histórico da área de transferência",
-     L"The Clipboard category keeps the texts and pictures you copy while the mod runs, in memory only (never saved to disk). Items that password managers mark as secret are skipped.\nClick an item to copy it again, or drag it out into any program. Its × removes it; right-click → Clear clipboard empties everything.\nSearch → Clipboard: Items kept and How long a copy stays.",
-     L"A categoria Área de transferência guarda os textos e imagens que você copia enquanto o mod roda, só na memória (nunca gravados no disco). Itens que gerenciadores de senha marcam como secretos ficam de fora.\nClique num item para copiá-lo de novo, ou arraste-o para qualquer programa. O × remove; clique direito → Limpar área de transferência esvazia tudo.\nPesquisa → Área de transferência: Itens guardados e Por quanto tempo uma cópia fica.", 0, 0, 0, nullptr, nullptr, 0},
+     L"The Clipboard category keeps the texts and pictures you copy while the mod runs, in memory only (never saved to disk). Items that password managers mark as secret are skipped.\nClick an item to copy it again, or drag it out into any program. Delete, or right-click, removes it; right-click → Clear clipboard empties everything.\nSearch → Clipboard: Items kept and How long a copy stays.",
+     L"A categoria Área de transferência guarda os textos e imagens que você copia enquanto o mod roda, só na memória (nunca gravados no disco). Itens que gerenciadores de senha marcam como secretos ficam de fora.\nClique num item para copiá-lo de novo, ou arraste-o para qualquer programa. Delete, ou o clique direito, remove; clique direito → Limpar área de transferência esvazia tudo.\nPesquisa → Área de transferência: Itens guardados e Por quanto tempo uma cópia fica.", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgInfo, L"#h.14", L"14. Drop shelf", L"14. Prateleira Drop",
      L"Drag files, folders, text or a picture to the top center of the screen (or shake it while dragging, if chosen) and a shelf comes out: drop on the left part to keep it, on the right part to delete it (files go to the Recycle Bin).\nWhat you keep shows under Drop in the Clipboard category: drag it out again, click to open or copy, × removes.\nSearch → Drop shelf, How the Drop shelf opens, Drop shelf look (pill or notch), Drop shelf theme and its two colors.",
      L"Arraste arquivos, pastas, texto ou uma imagem até o centro do topo da tela (ou sacuda enquanto arrasta, se escolhido) e uma prateleira aparece: solte na parte esquerda para guardar, na direita para apagar (arquivos vão para a Lixeira).\nO que você guarda aparece em Drop, na categoria Área de transferência: arraste de novo, clique para abrir ou copiar, × remove.\nPesquisa → Prateleira Drop, Como a prateleira Drop abre, Formato da prateleira Drop (pílula ou notch), Tema da prateleira Drop e suas duas cores.", 0, 0, 0, nullptr, nullptr, 0},
@@ -5129,7 +5143,7 @@ const CfgDefault kCfgDefaults[] = {
     {L"phone.enabled", L"0"},
     {L"phone.notifications", L"10"},
     {L"clipboard.size", L"30"},
-    {L"clipboard.keep", L"always"},
+    {L"clipboard.keep", L"8h"},   // (as Spotlight)
     {L"clipboard.drop", L"0"},
     {L"clipboard.dropStyle", L"pill"},
     {L"clipboard.dropTrigger", L"top"},
@@ -5762,7 +5776,7 @@ void LoadSettings() {
     s.clipMax = std::clamp(I(L"clipboard.size"), 5, 200);
     {
         std::wstring keep = S(L"clipboard.keep");
-        s.clipKeepSec = keep == L"15m" ? 15 * 60 : keep == L"1h" ? 3600 : keep == L"8h" ? 8 * 3600 : keep == L"24h" ? 24 * 3600
+        s.clipKeepSec = keep == L"15m" ? 15 * 60 : keep == L"30m" ? 30 * 60 : keep == L"1h" ? 3600 : keep == L"8h" ? 8 * 3600 : keep == L"24h" ? 24 * 3600
                       : keep == L"7d" ? 7 * 24 * 3600 : 0;
     }
 
@@ -12940,7 +12954,8 @@ void DrawSearchBar(const Layout& L, float a) {
         g_target->DrawText(ph, (UINT32)wcslen(ph), fmt, text, g_brush.Get());
     } else if (g_query.empty() && original) {
         if (!flying) {
-            PCWSTR ph = Picking() ? (g_selection.empty() ? Tr(L"Hold an app to select it") : Tr(L"Click apps to select or deselect them")) : g_siriChosen ? TabLabel(g_siriTab) : Tr(L"Search");
+            PCWSTR ph = Picking() ? (g_selection.empty() ? Tr(L"Hold an app to select it") : Tr(L"Click apps to select or deselect them")) : g_siriChosen ? TabLabel(g_siriTab)
+                      : ChatAvailable() ? CfgT(L"Search or Ask", L"Buscar ou Perguntar") : Tr(L"Search");   // (as macOS 27, when it can be asked)
             g_brush->SetColor(Fg((g_siriChosen ? 0.62f : 0.4f) * a));
             g_target->DrawText(ph, (UINT32)wcslen(ph), fmt, text, g_brush.Get());
         }
@@ -13197,6 +13212,8 @@ D2D1_RECT_F ClipDeleteRect(const D2D1_RECT_F& row) {
 }
 bool ClipRows() { return (g_siriTab == 2 || g_siriTab == 6) && g_openFolderIndex < 0 && g_layout.list; }
 // Rows with an X: a copy in the clipboard, or a phone notification
+// A copy of the history has a button that copies it again, as in Spotlight (right-click or Delete removes it); the rest, an X
+bool RowCopies(const App* a) { return a && a->kind == 2 && !IsDropItem(a->target); }
 bool RowHasX(const App* a) { return a && (a->kind == 2 || (a->kind == 8 && !a->key.empty())); }
 
 IDWriteTextLayout* LabelLayout(App& app, const D2D1_RECT_F& r) {
@@ -13391,8 +13408,17 @@ void DrawMainGrid(const Layout& L, const std::vector<int>& items, float scroll, 
                         D2D1_POINT_2F xc = D2D1::Point2F((x.left + x.right) / 2, (x.top + x.bottom) / 2);
                         float arm = 4 * s;
                         g_brush->SetColor(Fg((i == g_clipXHover ? 0.95f : i == g_hover ? 0.60f : 0.28f) * opacity));
+                        if (RowCopies(&app)) {   // two sheets, the front one whole and the corner of the one behind
+                            float w = 3.5f * s, off = 1.5f * s, t = 1.2f * s;
+                            g_target->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(xc.x - w - off, xc.y - w + off, xc.x + w - off, xc.y + w + off), 1.5f * s, 1.5f * s),
+                                                           g_brush.Get(), t);
+                            float l = xc.x - w + off, top = xc.y - w - off, right = xc.x + w + off, bottom = xc.y + w - off;
+                            g_target->DrawLine(D2D1::Point2F(l, top), D2D1::Point2F(right, top), g_brush.Get(), t);
+                            g_target->DrawLine(D2D1::Point2F(right, top), D2D1::Point2F(right, bottom), g_brush.Get(), t);
+                        } else {
                         g_target->DrawLine(D2D1::Point2F(xc.x - arm, xc.y - arm), D2D1::Point2F(xc.x + arm, xc.y + arm), g_brush.Get(), 1.4f * s);
                         g_target->DrawLine(D2D1::Point2F(xc.x - arm, xc.y + arm), D2D1::Point2F(xc.x + arm, xc.y - arm), g_brush.Get(), 1.4f * s);
+                        }
                     }
                     if (twoLines) nameRect.bottom = c.label.top + (c.label.bottom - c.label.top) * 0.58f;
                     std::wstring name = app.name, folder;
@@ -21478,6 +21504,12 @@ void OnKeyDown(WPARAM key) {
         g_queryAnchor = 0; g_queryCaret = g_query.size();
         Render(); return;
     }
+    // Clipboard: Ctrl+C copies the row chosen with the arrows, Delete removes it (the text typed comes first when it is being edited)
+    if (g_siriTab == 2 && g_openFolderIndex < 0 && !QueryHasSelection() && g_selected >= 0 && g_selected < (int)g_layoutItems.size())
+        if (const App* a = ResolveApp(g_layoutItems[g_selected]); a && a->kind == 2) {
+            if (ctrlDown && (key == 'C' || key == 'c') && RowCopies(a)) { LaunchApp(g_layoutItems[g_selected]); return; }
+            if (key == VK_DELETE && g_query.empty()) { std::wstring gone = a->target; RemoveClipItem(gone); return; }
+        }
     if (ctrlDown && (key == 'C' || key == 'c')) { CopyQueryToClipboard(); return; }
     if (ctrlDown && (key == 'X' || key == 'x')) {
         if (QueryHasSelection()) { CopyQueryToClipboard(); DeleteQuerySelection(); QueryChanged(); }
@@ -27318,9 +27350,10 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
                 if (idx >= 0 && RowHasX(ResolveApp(g_layoutItems[idx])) && InRect(ClipDeleteRect(CellAtIn(g_layout, g_scroll, idx).highlight), (float)x, (float)y)) {
                     App* a = ResolveApp(g_layoutItems[idx]);
                     g_clipXHover = -1;
-                    if (a->kind == 2) RemoveClipItem(a->target);
-                    else ClearPhoneNotifs(a->key);
                     g_ignoreUp = true;
+                    if (RowCopies(a)) LaunchApp(g_layoutItems[idx]);   // (copied, and the launcher closes: ready to paste)
+                    else if (a->kind == 2) RemoveClipItem(a->target);
+                    else ClearPhoneNotifs(a->key);
                     return 0;
                 }
             }

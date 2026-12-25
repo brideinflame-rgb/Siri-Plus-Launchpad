@@ -229,8 +229,8 @@ A grade clássica do Launchpad com páginas ou rolagem vertical, pastas e um bot
 - O número máximo de resultados é configurável.
 
 ## Área de transferência
-- Guarda os textos que você copia enquanto o mod roda (só na memória, nunca salvos). O número de itens e por quanto tempo uma cópia fica (de 15 minutos a 7 dias, ou até o Windows reiniciar) são configuráveis.
-- A categoria só aparece quando há algo nela. Cada item tem um **×** para remover, e o clique direito oferece **Limpar área de transferência**, que apaga o histórico e a área de transferência do Windows.
+- Guarda os textos que você copia enquanto o mod roda (só na memória, nunca salvos). O número de itens e por quanto tempo uma cópia fica (8 horas por padrão, como no Spotlight; de 15 minutos a 7 dias, ou até o Windows reiniciar) são configuráveis.
+- A categoria só aparece quando há algo nela. Cada item tem um botão de **copiar**, como no Spotlight (**Ctrl+C** copia o escolhido com as setas; **Delete**, ou o clique direito, remove), e o clique direito oferece **Limpar área de transferência**, que apaga o histórico e a área de transferência do Windows.
 - **Senhas ficam de fora**: itens que gerenciadores de senhas e navegadores marcam como secretos são ignorados, como no histórico do próprio Windows (Win+V).
 - Mostrada em **lista**: a primeira linha de cada texto, com uma prévia do resto (ou o tamanho) embaixo.
 - Clique num item para copiá-lo de novo. Desligar a categoria também para o monitoramento e apaga o histórico.
