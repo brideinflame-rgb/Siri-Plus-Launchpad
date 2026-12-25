@@ -6553,7 +6553,7 @@ struct WeatherInfo {
     std::vector<double> hourTemp;
     std::vector<int> dayWeek, dayCode;   // the next 7 days (today first): the weekday (0 Sunday), the sky
     std::vector<double> dayMax, dayMin;
-    int asked = -1;                      // the day asked: 0 today, 1 tomorrow … 6, 7 the week; -1 just the weather
+    int asked = -1;                      // the day asked: 0 today, 1 tomorrow … 6, 7 the week, 12 … 16 the next 2 … 6 days, 20 the weekend; -1 just the weather
 };
 struct SiriWidget {
     bool active = false;
@@ -8520,6 +8520,7 @@ std::wstring SpokenQuickTarget(const std::wstring& said) {
     return {};
 }
 
+constexpr int kWeatherWeekend = 20;   // (the day asked: Saturday and Sunday)
 bool WeatherIntent(const std::wstring& typed, std::wstring& city, int* day = nullptr);
 int WeekdayToday();
 std::wstring WeekdayName(int d, bool shortName);
@@ -8548,6 +8549,8 @@ bool QuickActionItems(const std::wstring& typed, AppList& out, bool all) {
             app->name = city.empty() ? CfgT(L"Weather here", L"Previsão do tempo aqui") : std::wstring(CfgT(L"Weather in ", L"Previsão do tempo em ")) + city;
             if (day == 1) app->name += CfgT(L", tomorrow", L", amanhã");
             else if (day == 7) app->name += CfgT(L", this week", L", da semana");
+            else if (day == kWeatherWeekend) app->name += CfgT(L", this weekend", L", no fim de semana");
+            else if (day > 10) app->name += std::wstring(CfgT(L", next ", L", próximos ")) + std::to_wstring(day - 10) + CfgT(L" days", L" dias");
             else if (day >= 2) app->name += std::wstring(L", ") + WeekdayName((WeekdayToday() + day) % 7, false);
             out.push_back(std::move(app));
             return true;
@@ -10336,22 +10339,34 @@ std::wstring ForecastDayName(const WeatherInfo& w, size_t i, bool shortName) {
     if (!n.empty()) n[0] = (wchar_t)towupper(n[0]);
     return n;
 }
+// The weekend's days in the forecast (from … to; on a Sunday, just today)
+bool WeatherWeekend(const WeatherInfo& w, size_t& from, size_t& to) {
+    if (w.dayWeek.empty()) return false;
+    size_t days = std::min(w.dayWeek.size(), w.dayMax.size());
+    from = w.dayWeek[0] == 0 ? 0 : 6 - w.dayWeek[0];
+    to = std::min(days, w.dayWeek[0] == 0 ? 1 : from + 2);
+    return from < to;
+}
 std::wstring WeatherSentence(const WeatherInfo& w) {
     if (!w.ok) return w.error;
     wchar_t text[400];
     auto lower = [](std::wstring t) { for (auto& c : t) c = (wchar_t)towlower(c); return t; };
     std::wstring place = w.place.substr(0, w.place.find(L','));
     size_t days = w.dayMax.size();
-    if (w.asked == 7 && days >= 2) {   // the week: the range, and the rainy days
-        double lo = *std::min_element(w.dayMin.begin(), w.dayMin.end()), hi = *std::max_element(w.dayMax.begin(), w.dayMax.end());
+    size_t from = 0, to = days;
+    bool weekend = w.asked == kWeatherWeekend && days >= 2 && WeatherWeekend(w, from, to);
+    if (((w.asked == 7 || (w.asked > 10 && w.asked < kWeatherWeekend)) && days >= 2) || weekend) {   // several days: the range, and the rainy ones
+        double lo = *std::min_element(w.dayMin.begin() + from, w.dayMin.begin() + to), hi = *std::max_element(w.dayMax.begin() + from, w.dayMax.begin() + to);
         std::wstring rainy;
-        for (size_t i = 0; i < days; i++) {
+        for (size_t i = from; i < to; i++) {
             int k = WeatherKind(w.dayCode[i]);
             if (k == 4 || k == 6) rainy += (rainy.empty() ? L"" : L", ") + lower(ForecastDayName(w, i, false));
         }
-        swprintf(text, 400, CfgT(L"The next %d days in %ls: from %d°C to %d°C. %ls", L"Os próximos %d dias em %ls: de %d°C a %d°C. %ls"), (int)days,
-                 place.c_str(), (int)std::lround(lo), (int)std::lround(hi),
-                 (rainy.empty() ? std::wstring(CfgT(L"No rain expected.", L"Sem chuva prevista.")) : std::wstring(CfgT(L"Rain: ", L"Chuva: ")) + rainy + L".").c_str());
+        std::wstring rain = rainy.empty() ? std::wstring(CfgT(L"No rain expected.", L"Sem chuva prevista.")) : std::wstring(CfgT(L"Rain: ", L"Chuva: ")) + rainy + L".";
+        if (weekend) swprintf(text, 400, CfgT(L"The weekend in %ls: from %d°C to %d°C. %ls", L"O fim de semana em %ls: de %d°C a %d°C. %ls"), place.c_str(),
+                              (int)std::lround(lo), (int)std::lround(hi), rain.c_str());
+        else swprintf(text, 400, CfgT(L"The next %d days in %ls: from %d°C to %d°C. %ls", L"Os próximos %d dias em %ls: de %d°C a %d°C. %ls"), (int)days,
+                      place.c_str(), (int)std::lround(lo), (int)std::lround(hi), rain.c_str());
         return text;
     }
     if (w.asked >= 1 && w.asked < (int)days) {   // a day ahead: its sky, its low and high
@@ -15692,6 +15707,39 @@ bool WindowsLocation(double& lat, double& lon) {
     Wh_Log(L"Weather: no location from Windows (%08X)", (unsigned)hr);
     return false;
 }
+// The place asked among Photon's answers (GeoJSON): the one with that very name, a city before a district or a farm; one
+// under another name ("Nova York": New York) only if it is a city, and never one with no name
+bool PhotonPlace(const std::string& j, const std::wstring& asked, std::wstring& place, double& lat, double& lon) {
+    size_t at = j.find("\"features\"");
+    if (at == std::string::npos || (at = j.find('[', at)) == std::string::npos) return false;
+    std::wstring want = SpokenKey(asked.substr(0, asked.find(L',')));
+    int best = 0, depth = 0;
+    bool text = false;
+    size_t start = 0;
+    for (size_t i = at + 1; i < j.size(); i++) {
+        char c = j[i];
+        if (text) { if (c == '\\') i++; else if (c == '"') text = false; continue; }
+        if (c == '"') text = true;
+        else if (c == '{') { if (depth++ == 0) start = i; }
+        else if (c == ']' && depth == 0) break;
+        else if (c == '}' && depth > 0 && --depth == 0) {
+            std::string one = j.substr(start, i - start + 1);
+            std::wstring name, kind, type, country;
+            auto where = JsonNumbers(one, "coordinates", 0);
+            if (where.size() < 2 || !JsonString(one, "name", 0, name) || name.empty()) continue;
+            JsonString(one, "osm_value", 0, kind);
+            JsonString(one, "type", one.find("\"properties\"") == std::string::npos ? 0 : one.find("\"properties\""), type);
+            bool same = SpokenKey(name) == want, city = kind == L"city" || kind == L"town" || kind == L"municipality" || type == L"city";
+            int score = (same ? 4 : 0) + (city ? 2 : 0) + (kind == L"city" ? 1 : 0);
+            if ((!same && !city) || score <= best) continue;   // (as good as one before: that one, the best known)
+            best = score;
+            lon = where[0]; lat = where[1];
+            place = name;
+            if (JsonString(one, "country", 0, country) && !country.empty()) place += L", " + country;
+        }
+    }
+    return best > 0;
+}
 struct WeatherJob { std::wstring city; bool portuguese; UINT gen; int day; };
 struct WeatherResult { WeatherInfo info; UINT gen; };
 DWORD WINAPI WeatherThread(void* param) {
@@ -15713,16 +15761,11 @@ DWORD WINAPI WeatherThread(void* param) {
             found = true;
             JsonString(j, "name", at, w.place);
             if (JsonString(j, "country", at, country) && !country.empty()) w.place += L", " + country;
-        } else if (j.empty() && !netcancel::g_quit) {
-            // Open-Meteo's place search didn't answer (or refused): Photon (komoot, OpenStreetMap's places, free) instead
-            std::string p = HttpGet(L"photon.komoot.io", L"/api/?limit=1&osm_tag=place&q=" + UrlEncode(job->city));
-            size_t f = p.find("\"features\"");
-            std::vector<double> c = f == std::string::npos ? std::vector<double>() : JsonNumbers(p, "coordinates", f);
-            if (c.size() >= 2) {
+        } else if (!netcancel::g_quit) {
+            // Open-Meteo's place search didn't answer, refused or doesn't know it: Photon (komoot, OpenStreetMap's places, free)
+            std::string p = HttpGet(L"photon.komoot.io", L"/api/?limit=10&osm_tag=place&q=" + UrlEncode(job->city));
+            if (PhotonPlace(p, job->city, w.place, lat, lon)) {
                 found = true;
-                lon = c[0]; lat = c[1];
-                JsonString(p, "name", f, w.place);
-                if (JsonString(p, "country", f, country) && !country.empty()) w.place += L", " + country;
                 Wh_Log(L"Weather: place from Photon (%ls)", w.place.c_str());
             } else if (!p.empty()) j = p;   // (it answered, without the place: "couldn't find")
         }
@@ -15759,7 +15802,7 @@ DWORD WINAPI WeatherThread(void* param) {
                 auto dates = JsonStrings(j, "time", daily);   // "2026-11-27"
                 if (!mx.empty()) w.tmax = mx[0];
                 if (!mn.empty()) w.tmin = mn[0];
-                size_t n = std::min({mx.size(), mn.size(), codes.size(), dates.size(), (size_t)7});
+                size_t n = std::min({mx.size(), mn.size(), codes.size(), dates.size(), (size_t)(w.asked > 10 && w.asked < kWeatherWeekend ? w.asked - 10 : 7)});   // ("5 days": 5 rows)
                 for (size_t i = 0; i < n; i++) {
                     int y = atoi(dates[i].c_str()), m = dates[i].size() >= 7 ? atoi(dates[i].c_str() + 5) : 1, dd = dates[i].size() >= 10 ? atoi(dates[i].c_str() + 8) : 1;
                     static const int t[] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};   // (the weekday of a date: Sakamoto)
@@ -15787,76 +15830,128 @@ DWORD WINAPI WeatherThread(void* param) {
     return 0;
 }
 
-// The day a weather question is about ("amanhã", "sexta", "no domingo", "esta semana", "tomorrow"…), taken out of the
-// text (with the word before it: "para amanhã", "na sexta"): 0 today, 1 tomorrow … 6 days ahead, 7 the week; -1 none
-int WeatherDayOf(std::wstring& text) {
-    enum { kToday = 100, kTomorrow, kAfter, kWeek = 107 };
-    static const struct { PCWSTR word; int day; } kDays[] = {
-        {L"depois de amanhã", kAfter}, {L"depois de amanha", kAfter}, {L"day after tomorrow", kAfter},
-        {L"próximos dias", kWeek}, {L"proximos dias", kWeek}, {L"próximos 7 dias", kWeek}, {L"proximos 7 dias", kWeek}, {L"semana", kWeek},
-        {L"next days", kWeek}, {L"this week", kWeek}, {L"week", kWeek},
-        {L"amanhã", kTomorrow}, {L"amanha", kTomorrow}, {L"tomorrow", kTomorrow}, {L"hoje", kToday}, {L"today", kToday},
-        {L"domingo", 0}, {L"segunda-feira", 1}, {L"segunda", 1}, {L"terça-feira", 2}, {L"terca-feira", 2}, {L"terça", 2}, {L"terca", 2},
-        {L"quarta-feira", 3}, {L"quarta", 3}, {L"quinta-feira", 4}, {L"quinta", 4}, {L"sexta-feira", 5}, {L"sexta", 5},
-        {L"sábado", 6}, {L"sabado", 6}, {L"sunday", 0}, {L"monday", 1}, {L"tuesday", 2}, {L"wednesday", 3}, {L"thursday", 4},
-        {L"friday", 5}, {L"saturday", 6}};
-    static const PCWSTR kBefore[] = {L"para o ", L"para a ", L"para ", L"pra ", L"na próxima ", L"na proxima ", L"no próximo ", L"no proximo ",
-                                     L"nesta ", L"neste ", L"nos ", L"na ", L"no ", L"da ", L"do ", L"de ", L"esta ", L"este ", L"essa ", L"o ", L"a ",
-                                     L"for ", L"on ", L"this ", L"next ", L"the "};
-    std::wstring low = text;
-    for (auto& c : low) c = (wchar_t)towlower(c);
-    for (const auto& d : kDays) {
-        size_t n = wcslen(d.word), at = 0;
-        for (; (at = low.find(d.word, at)) != std::wstring::npos; at += n) {
-            bool startOk = at == 0 || !iswalnum(low[at - 1]), endOk = at + n >= low.size() || !iswalnum(low[at + n]);
-            if (startOk && endOk) break;
-        }
-        if (at == std::wstring::npos) continue;
-        size_t from = at;
-        for (PCWSTR b : kBefore) {   // (the word that leads to it goes too)
-            size_t k = wcslen(b);
-            if (from >= k && low.compare(from - k, k, b) == 0 && (from == k || !iswalnum(low[from - k - 1]))) { from -= k; break; }
-        }
-        text.erase(from, at + n - from);
-        while (!text.empty() && (iswspace(text.back()) || text.back() == L',')) text.pop_back();
-        if (d.day == kWeek) return 7;
-        if (d.day >= kToday) return d.day - kToday;
-        SYSTEMTIME now;
-        GetLocalTime(&now);
-        return (d.day - now.wDayOfWeek + 7) % 7;   // (today's weekday: today)
+// A text's words, without accents and in lowercase, and where each one is in it
+struct SpokenWord { size_t at, end; std::wstring key; };
+std::vector<SpokenWord> SpokenWords(const std::wstring& text) {
+    static const std::wstring from = L"áàâãäéèêëíìîïóòôõöúùûüç", to = L"aaaaaeeeeiiiiooooouuuuc";
+    std::vector<SpokenWord> out;
+    for (size_t i = 0; i < text.size(); i++) {
+        wchar_t c = (wchar_t)towlower(text[i]);
+        if (size_t k = from.find(c); k != std::wstring::npos) c = to[k];
+        if (!iswalnum(c)) continue;
+        if (out.empty() || out.back().end != i) out.push_back({i, i, L""});
+        out.back().key += c;
+        out.back().end = i + 1;
     }
-    return -1;
+    return out;
 }
-// What was typed or said asks for the weather; city: the place named after it (empty: here); day: the day asked
+bool WordIn(const std::wstring& word, std::initializer_list<PCWSTR> list) {
+    for (PCWSTR w : list) if (word == w) return true;
+    return false;
+}
+// The day a weather question is about ("amanhã", "sexta", "no domingo", "tomorrow"…) or the days ("esta semana", "nos
+// próximos 5 dias", "fim de semana"), taken out of the text with the words around it ("para a", "que vem"): 0 today,
+// 1 tomorrow … 6 days ahead, 7 the week, 12 … 16 the next 2 … 6 days, kWeatherWeekend; -1 none
+int WeatherDayOf(std::wstring& text) {
+    auto words = SpokenWords(text);
+    int n = (int)words.size(), first = -1, last = -1, day = -1;
+    auto is = [&](int i, std::initializer_list<PCWSTR> list) { return i >= 0 && i < n && WordIn(words[i].key, list); };
+    auto number = [&](int i) {
+        static const PCWSTR names[][4] = {{L"um", L"one", L"1", L""}, {L"dois", L"two", L"2", L""}, {L"tres", L"three", L"3", L""}, {L"quatro", L"four", L"4", L""},
+                                          {L"cinco", L"five", L"5", L""}, {L"seis", L"six", L"6", L""}, {L"sete", L"seven", L"7", L""}, {L"dez", L"ten", L"10", L""},
+                                          {L"quinze", L"fifteen", L"15", L""}};
+        static const int values[] = {1, 2, 3, 4, 5, 6, 7, 10, 15};
+        if (i < 0 || i >= n) return 0;
+        for (int k = 0; k < 9; k++) for (PCWSTR w : names[k]) if (*w && words[i].key == w) return values[k];
+        int v = _wtoi(words[i].key.c_str());
+        return v > 0 && v < 100 ? v : 0;
+    };
+    SYSTEMTIME now;
+    GetLocalTime(&now);
+    for (int i = 0; i < n && first < 0; i++) {
+        auto found = [&](int from, int to, int d) { first = from; last = to; day = d; };
+        if (is(i, {L"dias", L"days", L"day"})) {
+            int k = i - 1;
+            bool next = false;
+            if (is(k, {L"proximos", L"next"})) { next = true; k--; }   // ("5 próximos dias")
+            int count = number(k);
+            if (!count) { if (next) found(i - 1, i, 7); continue; }
+            if (is(k - 1, {L"proximos", L"next"})) next = true;
+            bool ahead = !next && (is(k - 1, {L"daqui", L"em", L"in"}) || (is(k - 1, {L"a", L"ha"}) && is(k - 2, {L"daqui"})));   // "daqui a 3 dias": that day
+            if (ahead) found(is(k - 1, {L"a", L"ha"}) ? k - 2 : k - 1, i, count < 7 ? count : 7);
+            else found(k, i, count == 1 ? 1 : count < 7 ? 10 + count : 7);
+        } else if (is(i, {L"depois"}) && is(i + 1, {L"de"}) && is(i + 2, {L"amanha"})) found(i, i + 2, 2);
+        else if (is(i, {L"fim", L"final"}) && is(i + 1, {L"de"}) && is(i + 2, {L"semana"})) found(i, i + 2, kWeatherWeekend);
+        else if (is(i, {L"weekend"})) found(i, i, kWeatherWeekend);
+        else if (is(i, {L"semana", L"week"})) found(i, i, 7);
+        else if (is(i, {L"amanha", L"tomorrow"})) {
+            if (is(i - 1, {L"after"}) && is(i - 2, {L"day"})) found(i - 2, i, 2);
+            else found(i, i, 1);
+        } else if (is(i, {L"hoje", L"today"})) found(i, i, 0);
+        else {
+            static const PCWSTR week[][2] = {{L"domingo", L"sunday"}, {L"segunda", L"monday"}, {L"terca", L"tuesday"}, {L"quarta", L"wednesday"},
+                                             {L"quinta", L"thursday"}, {L"sexta", L"friday"}, {L"sabado", L"saturday"}};
+            for (int d = 0; d < 7; d++)
+                if (is(i, {week[d][0], week[d][1]})) { found(i, d >= 1 && d <= 5 && is(i + 1, {L"feira"}) ? i + 1 : i, (d - now.wDayOfWeek + 7) % 7); break; }   // (today's weekday: today)
+        }
+    }
+    if (first < 0) return -1;
+    if (is(last + 1, {L"que"}) && is(last + 2, {L"vem"})) last += 2;
+    // (the words that lead to it go too: "para os próximos", "ao longo da")
+    while (is(first - 1, {L"para", L"pra", L"pro", L"pros", L"nos", L"no", L"na", L"nas", L"dos", L"do", L"da", L"das", L"de", L"esta", L"este", L"nesta", L"neste", L"desta", L"deste",
+                          L"essa", L"esse", L"nessa", L"nesse", L"o", L"a", L"os", L"as", L"proximo", L"proxima", L"proximos", L"proximas", L"durante", L"ao", L"longo", L"toda",
+                          L"for", L"on", L"over", L"this", L"next", L"the", L"coming", L"during"}))
+        first--;
+    size_t from = words[first].at, to = words[last].end;
+    text.replace(from, to - from, L" ");
+    while (!text.empty() && (iswspace(text.back()) || text.back() == L',')) text.pop_back();
+    while (!text.empty() && (iswspace(text.front()) || text.front() == L',')) text.erase(0, 1);
+    return day;
+}
+// What was typed or said asks for the weather; city: the place named in it (empty: here); day: the day asked
 bool WeatherIntent(const std::wstring& asked, std::wstring& city, int* day) {
     std::wstring typed = asked;
     int d = WeatherDayOf(typed);
     if (day) *day = d;
-    std::wstring key = SpokenKey(typed);   // " lowercase without accents "
-    bool asks = false;
-    for (PCWSTR w : {L" previsao ", L" tempo ", L" clima ", L" weather ", L" forecast ", L" temperatura ", L" temperature ", L" chover ", L" chove "})
-        if (key.find(w) != std::wstring::npos) { asks = true; break; }
-    if (!asks) return false;
-    // The place: after the last " em " / " in " / " para " / " de " / " no " / " na " (in what was typed, keeping its accents)
-    std::wstring low = L" " + typed + L" ";
-    for (auto& c : low) c = (wchar_t)towlower(c);
-    size_t best = std::wstring::npos, len = 0;
-    for (PCWSTR p : {L" em ", L" in ", L" para ", L" de ", L" no ", L" na ", L" for ", L" at "}) {
-        size_t at = low.rfind(p);
-        if (at != std::wstring::npos && (best == std::wstring::npos || at > best)) { best = at; len = wcslen(p); }
-    }
     city.clear();
-    if (best != std::wstring::npos) {
-        std::wstring rest = (L" " + typed + L" ").substr(best + len);
-        for (PCWSTR tail : {L" hoje", L" agora", L" amanhã", L" amanha", L" today", L" now", L" tomorrow", L"?", L"!", L"."}) {
-            size_t at = rest.find(tail);
-            if (at != std::wstring::npos) rest.erase(at);
-        }
-        while (!rest.empty() && iswspace(rest.back())) rest.pop_back();
-        while (!rest.empty() && iswspace(rest.front())) rest.erase(0, 1);
-        std::wstring k = SpokenKey(rest);
-        if (k != L" tempo " && k != L" clima " && k != L" weather ") city = rest;
+    auto words = SpokenWords(typed);
+    int n = (int)words.size(), firstAsk = -1, lastAsk = -1;
+    for (int i = 0; i < n; i++) {
+        if (!WordIn(words[i].key, {L"previsao", L"tempo", L"clima", L"weather", L"forecast", L"temperatura", L"temperature", L"chover", L"chove"})) continue;
+        if (words[i].key == L"tempo" && i && WordIn(words[i - 1].key, {L"quanto", L"muito", L"pouco", L"mesmo", L"algum"})) continue;   // ("quanto tempo leva…")
+        if (firstAsk < 0) firstAsk = i;
+        lastAsk = i;
     }
+    if (firstAsk < 0) return false;
+    // The place that starts at word i, up to the end or a word that goes on with the question (stopped)
+    auto placeAt = [&](int i, int end, bool& stopped) {
+        stopped = end < n;
+        while (i < end && WordIn(words[i].key, {L"o", L"a", L"os", L"as", L"the"})) i++;
+        if (i + 1 < end && ((WordIn(words[i].key, {L"cidade", L"municipio"}) && words[i + 1].key == L"de") || (words[i].key == L"city" && words[i + 1].key == L"of"))) i += 2;
+        if (i >= end || WordIn(words[i].key, {L"momento", L"moment", L"geral", L"dia", L"minha", L"meu", L"my", L"casa", L"home", L"cidade", L"regiao", L"verdade", L"tempo", L"clima", L"weather"}))
+            return std::wstring();
+        int last = i - 1;
+        for (int k = i; k < end; k++) {
+            const std::wstring& w = words[k].key;
+            if (WordIn(w, {L"hoje", L"agora", L"now", L"right", L"vai", L"esta", L"ta", L"como", L"qual", L"sera", L"will", L"is", L"please", L"neste", L"nesse", L"what", L"how"}) ||
+                (w == L"por" && k + 1 < n && words[k + 1].key == L"favor")) { stopped = true; break; }
+            last = k;
+            if (typed.find_first_of(L"?!", words[k].end) < (k + 1 < n ? words[k + 1].at : typed.size())) { stopped = true; break; }
+        }
+        while (last >= i && WordIn(words[last].key, {L"e", L"and", L"de", L"do", L"da", L"a", L"o", L"em", L"in", L"no", L"na"})) last--;
+        return last < i ? std::wstring() : typed.substr(words[i].at, words[last].end - words[i].at);
+    };
+    // After the question ("previsão do tempo em …"): the first "em", then "para", then "de", so a name keeps its own
+    // ("Rio de Janeiro"); else before it ("em Recife vai chover?")
+    bool stopped = false;
+    for (int pass = 0; pass < 3; pass++)
+        for (int i = lastAsk + 1; i < n; i++) {
+            const std::wstring& w = words[i].key;
+            bool leads = pass == 0 ? WordIn(w, {L"em", L"in", L"at", L"no", L"na", L"nos", L"nas"}) : pass == 1 ? WordIn(w, {L"para", L"pra", L"pro", L"for"}) : WordIn(w, {L"de", L"do", L"da", L"of"});
+            if (leads && !(city = placeAt(i + 1, n, stopped)).empty()) return true;
+        }
+    for (int i = 0; i < firstAsk; i++)
+        if (WordIn(words[i].key, {L"em", L"in", L"no", L"na", L"nos", L"nas"}) && !(city = placeAt(i + 1, firstAsk, stopped)).empty()) return true;
     return true;
 }
 
@@ -17015,14 +17110,15 @@ void DrawSiriWidget(const Layout& L) {
             }
         }
         // The week: a row a day (name, sky, low, a bar of the day's range within the week's, high); the day asked lit
-        size_t days = wi.dayMax.size();
+        size_t days = wi.dayMax.size(), wkFrom = 0, wkTo = 0;
+        if (wi.asked != kWeatherWeekend || !WeatherWeekend(wi, wkFrom, wkTo)) wkFrom = wkTo = 0;
         if (days && g_wgSmall) {
             float top = card.bottom + 8 * s, rowH = kWgDay * s, x0 = card.left + 4 * s, x1 = card.right - 4 * s;
             double lo = *std::min_element(wi.dayMin.begin(), wi.dayMin.end()), hi = *std::max_element(wi.dayMax.begin(), wi.dayMax.end());
             double span = std::max(1.0, hi - lo);
             for (size_t i = 0; i < days; i++) {
                 float y0 = top + i * rowH, cy = y0 + rowH / 2;
-                if ((int)i == wi.asked || (wi.asked == 0 && i == 0)) {
+                if ((int)i == wi.asked || (i >= wkFrom && i < wkTo)) {
                     g_brush->SetColor(Fg(0.10f));
                     g_target->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x0, y0 + 1 * s, x1, y0 + rowH - 1 * s), 9 * s, 9 * s), g_brush.Get());
                 } else if (i > 0) {
