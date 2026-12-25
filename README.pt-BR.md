@@ -10,10 +10,18 @@ Aperte a **tecla Windows** (ou clique em **Iniciar**) e digite, ou escolha o que
 
 ![Siri Plus Launchpad 2.2: categorias, abas de apps, arquivos, ações, área de transferência, prévias do Drop, celular e voz](screenshots/siri-plus-launchpad-2.2.webp)
 
-### Novo na 2.0: é só falar
+### Novidades da 2.2
+- **Novo tema Siri**, esfera e sons, como no macOS 27
+- **Menus que deslizam**: o destaque acompanha o mouse de linha em linha
+- **Área de transferência** com o app, a hora e um botão de copiar; clique direito → *Pré-visualizar* mostra a cópia inteira
+- **Drop**: copie qualquer item, arquivos também, e veja a prévia
+- **Tempo** na cidade certa, para quantos dias você pedir
+- **"Hey Siri"** atende desde o primeiro chamado
+
+### É só falar
 Diga **"Hey Siri"** (ou aperte o seu atalho de voz) e peça: *qual a previsão do tempo em São Paulo*, *abrir a pasta Documentos*, *procurar por "contrato"*, *abrir o Spotify*, *timer de 10 minutos*, *desativar o Wi-Fi*, ou faça qualquer pergunta.
 
-![Comandos de voz do Siri Plus Launchpad 2.0](screenshots/voice-2.0.webp)
+![Comandos de voz do Siri Plus Launchpad](screenshots/voice-2.0.webp)
 
 ▶ Vídeos completos: [comandos de voz](screenshots/voice-2.0.mp4) · [tour pelo lançador](screenshots/siri-plus-launchpad-2.2.mp4)
 

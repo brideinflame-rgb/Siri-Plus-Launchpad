@@ -10,10 +10,18 @@ Press the **Windows key** (or click **Start**) and type, or pick what you want t
 
 ![Siri Plus Launchpad 2.2: categories, app tabs, files, actions, clipboard, Drop previews, phone and voice](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/siri-plus-launchpad-2.2.webp)
 
-### New in 2.0: just say it
+### New in 2.2
+- **New Siri theme**, sphere and sounds, after macOS 27
+- **Menus that glide**: the highlight follows the mouse from row to row
+- **Clipboard** with the app, the time and a copy button; right-click → *Preview* shows a copy whole
+- **Drop**: copy any item, files included, and preview it
+- **Weather** in the right city, for as many days as you ask
+- **"Hey Siri"** answers from the first call
+
+### Just say it
 Say **"Hey Siri"** (or press your voice shortcut) and ask: *what's the weather in São Paulo*, *open the Documents folder*, *search for "contract"*, *open Spotify*, *set a timer for 10 minutes*, *turn off Wi-Fi*, or any question.
 
-![Voice commands in Siri Plus Launchpad 2.0](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/voice-2.0.webp)
+![Voice commands in Siri Plus Launchpad](https://raw.githubusercontent.com/brideinflame-rgb/Siri-Plus-Launchpad/main/screenshots/voice-2.0.webp)
 
 ▶ Full videos: [voice commands](https://github.com/brideinflame-rgb/Siri-Plus-Launchpad/blob/main/screenshots/voice-2.0.mp4) · [tour of the launcher](https://github.com/brideinflame-rgb/Siri-Plus-Launchpad/blob/main/screenshots/siri-plus-launchpad-2.2.mp4)
 
