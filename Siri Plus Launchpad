@@ -49,7 +49,7 @@ Say **"Hey Siri"** (or press your voice shortcut) and ask: *what's the weather i
 - **Power options**: type *shut down*, *restart*, *sleep*, *lock* or *sign out*, or the floating power button (off by default; turn it on in *Siri bar*)
 - **Keyboard shortcuts**: Ctrl+1 … Ctrl+5 jump to Applications, Files, Actions, Clipboard and Phone, and can also open the launcher from any program (optional)
 - **Custom icons**: give any app your own icon from a folder of your icons (such as a downloaded icon pack), with search and a color filter
-- **Themes**: Glass (clear glass, as in the Mac OS 27 Finder Bar, over a live or still blur), Liquid glass (the background bends at the edges), Custom glass (your color at the top, fading to clear glass at the bottom), Smoke glass (the frosted Glass under a smoky dark tint, as in the macOS 27 Siri cards), Light, Dark and OLED (deep black), with an optional glass effect on Light, Dark and OLED, glass buttons, an animated colored backlight and chrome details. **Every theme can be customized** in *Appearance*, right under the theme, keeps its own settings and has a *Restore theme defaults* button
+- **Themes**: Siri (the glass of the macOS 27 Siri, the default), Glass (clear glass, as in the Mac OS 27 Finder Bar, over a live or still blur), Liquid glass (the background bends at the edges), Custom glass (your color at the top, fading to clear glass at the bottom), Smoke glass (the frosted Glass under a smoky dark tint, as in the macOS 27 Siri cards), Light, Dark and OLED (deep black), with an optional glass effect on Light, Dark and OLED, glass buttons, an animated colored backlight and chrome details. **Every theme can be customized** in *Appearance*, right under the theme, keeps its own settings and has a *Restore theme defaults* button
 - **Settings panel**: the **⋯** button at the end of the bar opens every setting in a macOS-style panel, applied live (with *Voice search* on, the microphone takes its place: **right-click the microphone**, then click the gear). It only shows what applies to the chosen theme and mode
 - **Phone**: your phone linked in Phone Link, with its battery and its notifications as they arrive (optional, off by default)
 - **Move the bar**: hold the Siri bar and drag it anywhere, on any monitor
@@ -241,7 +241,7 @@ All options are in the **⋯** settings panel (in seven languages) and in the mo
 | Block | Options |
 |---|---|
 | ① Mode | Original Siri (default), Floating, Window, Fullscreen; Floating: open the results box on click or on mouse over |
-| ② Theme | Glass, Liquid glass, Custom glass, Smoke glass, Light, Dark, OLED |
+| ② Theme | Siri (macOS 27), Glass, Liquid glass, Custom glass, Smoke glass, Light, Dark, OLED |
 | Language | Automatic (Windows) or English, Português, Español, Français, Deutsch, Italiano, 中文（简体） |
 | Performance | **Light (faster)** works with any theme and is made so slower PCs can enjoy the mod smoothly: it turns off liquid glass, the live blur, the blur behind menus and the shadows, keeps it to 60 frames per second and calms the animations; a frame rate limit (automatic, 120, 60 or 30); and *Draw with*: the graphics card (default) or the processor (experimental, for laptops with two graphics cards) |
 | ③ Appearance (how every theme starts) | Glass transparency (Light and OLED start solid), corner rounding, background blur (0 = no blur), blur behind right-click menus, text color (automatic: on Liquid glass, black over light backgrounds; or white or black), refraction at the edges (0 = no bending; Glass never bends) with an optional live mode, selection in menus (glass, colored, frosted or two colors blended) and its colors, glass effect on Light/Dark/OLED, glass buttons, chrome ring on the settings button, animated chrome border, animated backlight (intensity, 1 to 5 colors), the Custom glass color, strength and reach. In the ⋯ panel, *Customize theme* keeps these, the bar, window and animation settings for each theme |
@@ -359,10 +359,11 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
   $options:pt-BR:
   - click: Ao clicar
   - hover: Ao passar o mouse
-- theme: smoke
+- theme: siriglass
   $name: "② Theme (all modes)"
   $name:pt-BR: "② Tema (todos os modos)"
   $options:
+  - siriglass: Siri (macOS 27)
   - frost: Glass
   - glass: Liquid glass
   - tintedliquid: Custom glass
@@ -371,6 +372,7 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
   - dark: Dark
   - oled: OLED (deep black)
   $options:pt-BR:
+  - siriglass: Siri (macOS 27)
   - frost: Vidro
   - glass: Vidro líquido
   - tintedliquid: Vidro personalizado
@@ -1213,6 +1215,7 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
     $name:pt-BR: "Tema da prateleira Drop"
     $options:
     - follow: Same as the Siri
+    - siriglass: Siri (macOS 27)
     - frost: Glass
     - glass: Liquid glass
     - tintedliquid: Custom glass
@@ -1222,6 +1225,7 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
     - oled: OLED (deep black)
     $options:pt-BR:
     - follow: Igual ao da Siri
+    - siriglass: Siri (macOS 27)
     - frost: Vidro
     - glass: Vidro líquido
     - tintedliquid: Vidro personalizado
@@ -4315,10 +4319,10 @@ const CfgOpt kOptMode[] = {{L"siriOriginal", L"Original Siri", L"Siri original"}
                            {L"window", L"Window", L"Janela"}, {L"fullscreen", L"Fullscreen", L"Tela cheia"}};
 const CfgOpt kOptCfgTone[] = {{L"dark", L"Dark", L"Escuro"}, {L"light", L"Light", L"Claro"}};
 const CfgOpt kOptCfgBackground[] = {{L"theme", L"Follow the theme", L"Seguir o tema"}, {L"custom", L"Custom", L"Personalizado"}};
-const CfgOpt kOptTheme[] = {{L"frost", L"Glass", L"Vidro"}, {L"glass", L"Liquid glass", L"Vidro líquido"},
+const CfgOpt kOptTheme[] = {{L"siriglass", L"Siri (macOS 27)", L"Siri (macOS 27)"}, {L"frost", L"Glass", L"Vidro"}, {L"glass", L"Liquid glass", L"Vidro líquido"},
                             {L"tintedliquid", L"Custom glass", L"Vidro personalizado"}, {L"smoke", L"Smoke glass", L"Vidro fumê"},
                             {L"light", L"Light", L"Claro"}, {L"dark", L"Dark", L"Escuro"}, {L"oled", L"OLED (deep black)", L"OLED (preto profundo)"}};
-const CfgOpt kOptDropTheme[] = {{L"follow", L"Same as the Siri", L"Igual ao da Siri"}, {L"frost", L"Glass", L"Vidro"},
+const CfgOpt kOptDropTheme[] = {{L"follow", L"Same as the Siri", L"Igual ao da Siri"}, {L"siriglass", L"Siri (macOS 27)", L"Siri (macOS 27)"}, {L"frost", L"Glass", L"Vidro"},
                                 {L"glass", L"Liquid glass", L"Vidro líquido"}, {L"tintedliquid", L"Custom glass", L"Vidro personalizado"},
                                 {L"smoke", L"Smoke glass", L"Vidro fumê"}, {L"light", L"Light", L"Claro"}, {L"dark", L"Dark", L"Escuro"},
                                 {L"oled", L"OLED (deep black)", L"OLED (preto profundo)"}};
@@ -4940,8 +4944,8 @@ const CfgItem kCfgItems[] = {
      L"O botão dos óculos deixa a conversa anônima: ela não é guardada em lugar nenhum e nada sobre este PC é enviado (nem os nomes dos seus aplicativos). Conversas: anônimas por padrão começa todas assim.\nO que vai para o seu serviço de IA: as mensagens da conversa, a data de hoje e, se não for anônima, os nomes dos aplicativos instalados (para ele poder abri-los). Cada serviço tem seus termos: a Groq e a API da OpenAI não treinam com seus dados por padrão; o nível gratuito da API do Gemini pode ser usado para melhorar os produtos do Google (o nível pago, não).", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgGroup, L"#h.g7", L"Look and themes", L"Aparência e temas", nullptr, nullptr, 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgInfo, L"#h.26", L"27. Pick a theme", L"27. Escolher um tema",
-     L"Appearance → Theme:\n• Glass: frosted glass over a live blur.\n• Liquid glass: clear glass that bends the background at the edges.\n• Custom glass: your color at the top, fading to clear liquid glass.\n• Smoke glass: the frosted Glass under a smoky dark tint.\n• Light, Dark and OLED (deep black), with an optional glass effect.",
-     L"Aparência → Tema:\n• Vidro: vidro fosco sobre um desfoque ao vivo.\n• Vidro líquido: vidro transparente que curva o fundo nas bordas.\n• Vidro personalizado: sua cor no topo, clareando até o vidro líquido transparente.\n• Vidro fumê: o Vidro fosco sob um tom escuro esfumaçado.\n• Claro, Escuro e OLED (preto profundo), com efeito vidro opcional.", 0, 0, 0, nullptr, nullptr, 0},
+     L"Appearance → Theme:\n• Siri (macOS 27): the glass of the Mac's Siri, a bar black at the top and gray see-through panels (the default).\n• Glass: frosted glass over a live blur.\n• Liquid glass: clear glass that bends the background at the edges.\n• Custom glass: your color at the top, fading to clear liquid glass.\n• Smoke glass: the frosted Glass under a smoky dark tint.\n• Light, Dark and OLED (deep black), with an optional glass effect.",
+     L"Aparência → Tema:\n• Siri (macOS 27): o vidro da Siri do Mac, com a barra preta no topo e painéis cinza translúcidos (o padrão).\n• Vidro: vidro fosco sobre um desfoque ao vivo.\n• Vidro líquido: vidro transparente que curva o fundo nas bordas.\n• Vidro personalizado: sua cor no topo, clareando até o vidro líquido transparente.\n• Vidro fumê: o Vidro fosco sob um tom escuro esfumaçado.\n• Claro, Escuro e OLED (preto profundo), com efeito vidro opcional.", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgInfo, L"#h.27", L"28. Make it yours", L"28. Deixar do seu jeito",
      L"Under the theme (Customize theme): transparency, background blur, corners and text color; refraction (Liquid glass); glass effect (Light, Dark, OLED); glass buttons and chrome details; a backlight with up to 5 colors; the color, strength and reach of Custom and Smoke glass; how menus highlight the selection.\nEach theme keeps its own values; Restore theme defaults brings back the chosen theme's look.",
      L"Abaixo do tema (Personalizar tema): transparência, desfoque do fundo, cantos e cor do texto; refração (Vidro líquido); efeito vidro (Claro, Escuro, OLED); botões de vidro e detalhes cromados; retroiluminação com até 5 cores; a cor, a força e o alcance do Vidro personalizado e do Vidro fumê; como os menus destacam a seleção.\nCada tema guarda os seus valores; Restaurar tema padrão traz de volta o visual do tema escolhido.", 0, 0, 0, nullptr, nullptr, 0},
@@ -5147,7 +5151,7 @@ struct CfgDefault { PCWSTR key, value; };
 const CfgDefault kCfgDefaults[] = {
     {L"displayMode", L"siriOriginal"},
     {L"floatingOpen", L"click"},
-    {L"theme", L"smoke"},   // (the dark glass of the Siri of macOS 27)
+    {L"theme", L"siriglass"},   // (the glass of the Siri of macOS 27)
     {L"language", L"auto"},
     {L"performance", L"normal"},
     {L"frameRate", L"auto"},
@@ -5292,7 +5296,7 @@ bool g_themeValuesLoaded;
 PCWSTR ThemeName(Theme t) {
     switch (t) {
         case Theme::Light: return L"light";
-        case Theme::Siri: return L"smoke";   // (the Siri gradient is gone: Smoke glass took its place)
+        case Theme::Siri: return L"siriglass";   // (not L"siri": that was the old gradient, now Smoke glass)
         case Theme::Tinted: return L"tintedliquid";
         case Theme::Smoke: return L"smoke";
         case Theme::Dark: return L"dark";
@@ -5302,7 +5306,7 @@ PCWSTR ThemeName(Theme t) {
         default: return L"glass";
     }
 }
-constexpr PCWSTR kThemeNames[] = {L"frost", L"glass", L"tintedliquid", L"smoke", L"light", L"dark", L"oled"};
+constexpr PCWSTR kThemeNames[] = {L"siriglass", L"frost", L"glass", L"tintedliquid", L"smoke", L"light", L"dark", L"oled"};
 bool IsThemeKey(PCWSTR key) {
     const CfgItem* it = CfgFind(key);
     return it && it->section == kCfgThemeSection && !CfgNoValue(it->type) && wcscmp(key, L"theme") &&
@@ -5363,15 +5367,15 @@ void MigrateThemeValues() {
     SaveCfgOverrides();   // (writes the theme values too, with the mark that they were carried over)
     Wh_DeleteValue(kThemeTransparencyKey);
 }
-// A theme that came later (Smoke glass) has none of the sizes chosen for the others: its Siri bar, panels and window
+// A theme that came later (Smoke glass, Siri) has none of the sizes chosen for the others: its Siri bar, panels and window
 // (and their animations) start as the other themes have them, from Custom glass, its base, or the first that has them.
 // Only what this theme hasn't set itself
 void SeedThemeSizes() {
     auto sized = [](const std::wstring& key) { return key.rfind(L"siri.", 0) == 0 || key.rfind(L"window.", 0) == 0; };
-    for (PCWSTR theme : {L"smoke"}) {
-        for (PCWSTR from : {L"tintedliquid", L"glass", L"frost", L"dark", L"light", L"oled"}) {
+    for (PCWSTR theme : {L"smoke", L"siriglass"}) {
+        for (PCWSTR from : {L"smoke", L"tintedliquid", L"glass", L"frost", L"dark", L"light", L"oled"}) {
             auto it = g_themeValues.find(from);
-            if (it == g_themeValues.end() || std::none_of(it->second.begin(), it->second.end(), [&](const auto& kv) { return sized(kv.first); })) continue;
+            if (!wcscmp(from, theme) || it == g_themeValues.end() || std::none_of(it->second.begin(), it->second.end(), [&](const auto& kv) { return sized(kv.first); })) continue;
             auto& own = g_themeValues[theme];
             int added = 0;
             for (const auto& [key, value] : it->second)
@@ -5405,14 +5409,14 @@ std::wstring ThemeDefaultFor(Theme t, PCWSTR key) {
     // Light and OLED start solid, Custom liquid glass fully clear below its color
     if (!wcscmp(key, L"appearance.transparency"))
         return t == Theme::Light || t == Theme::Oled ? L"0" : t == Theme::Tinted ? L"100" : L"";
-    if (!wcscmp(key, L"appearance.blur")) return t == Theme::Tinted ? L"0" : L"";   // the bent picture stays sharp
+    if (!wcscmp(key, L"appearance.blur")) return t == Theme::Tinted ? L"0" : t == Theme::Siri ? L"66" : L"";   // the bent picture stays sharp
     // Smoke glass: the frosted Glass (blur, no bending) under a smoky near-black, deep at the top and thinning out over the upper half
     if (t == Theme::Smoke) {
         if (!wcscmp(key, L"appearance.tintLevel")) return L"82";
         if (!wcscmp(key, L"appearance.tintReach")) return L"38";
         if (!wcscmp(key, L"appearance.tintColor")) return L"#0B0B0E";
     }
-    if (!wcscmp(key, L"appearance.liveGlass")) return t == Theme::Frost || t == Theme::Smoke ? L"1" : L"";   // Glass (and Smoke glass): the live blur
+    if (!wcscmp(key, L"appearance.liveGlass")) return t == Theme::Frost || t == Theme::Smoke || t == Theme::Siri ? L"1" : L"";   // Glass (and Smoke glass): the live blur
     if (!wcscmp(key, L"appearance.chromeBorder")) return t == Theme::Oled ? L"1" : L"";   // OLED: the chrome border on
     // OLED starts as deep black: no glass effect and no backlight
     if (!wcscmp(key, L"appearance.glassEffect")) return t == Theme::Oled ? L"0" : L"";
@@ -5706,7 +5710,7 @@ void LoadSettings() {
     // ② Theme (one for every mode)
     if (!g_themeValuesLoaded) LoadThemeValues();   // (the first time, also carries the older settings over)
     std::wstring theme = S(L"theme");
-    s.theme = theme == L"light" ? Theme::Light : theme == L"siri" ? Theme::Smoke : theme == L"frost" ? Theme::Frost
+    s.theme = theme == L"light" ? Theme::Light : theme == L"siriglass" ? Theme::Siri : theme == L"siri" ? Theme::Smoke : theme == L"frost" ? Theme::Frost
             : theme == L"tintedliquid" || theme == L"custom" ? Theme::Tinted : theme == L"smoke" ? Theme::Smoke   // (the Custom theme is gone: Custom liquid glass replaces it)
             : theme == L"dark" ? Theme::Dark : theme == L"oled" ? Theme::Oled : Theme::Glass;
     themeKnown = true;
@@ -5725,7 +5729,7 @@ void LoadSettings() {
         s.menuSelectionColor2 = ParseColor(S(L"appearance.menuSelectionColor2"), D2D1::ColorF(0xB44BFF));
     }
     s.liveBackground = s.blurAmount == 0;
-    s.refraction = s.theme == Theme::Frost || s.theme == Theme::Smoke ? 0 : std::clamp(I(L"appearance.refraction"), 0, 100);   // Glass never bends
+    s.refraction = s.theme == Theme::Frost || s.theme == Theme::Smoke || s.theme == Theme::Siri ? 0 : std::clamp(I(L"appearance.refraction"), 0, 100);   // Glass never bends
     s.glassLiquid = s.refraction > 0;   // the theme decides whether it bends (Glass never does); 0 = no bending
     s.liveGlass = I(L"appearance.liveGlass") != 0;
     s.glassButtons = I(L"appearance.glassButtons") != 0;
@@ -5896,7 +5900,7 @@ void LoadSettings() {
     }
     {
         std::wstring t = S(L"clipboard.dropTheme");
-        s.dropTheme = t == L"light" ? (int)Theme::Light : t == L"siri" ? (int)Theme::Smoke : t == L"frost" ? (int)Theme::Frost
+        s.dropTheme = t == L"light" ? (int)Theme::Light : t == L"siriglass" ? (int)Theme::Siri : t == L"siri" ? (int)Theme::Smoke : t == L"frost" ? (int)Theme::Frost
                     : t == L"tintedliquid" ? (int)Theme::Tinted : t == L"smoke" ? (int)Theme::Smoke : t == L"dark" ? (int)Theme::Dark : t == L"oled" ? (int)Theme::Oled
                     : t == L"glass" ? (int)Theme::Glass : -1;
     }
@@ -9642,7 +9646,7 @@ bool g_transparencyOn = true;   // Windows' transparency effects (its blur needs
 bool LiquidWanted();
 bool LiquidActive();
 // Glass theme with "follow the background live" off: a blurred still picture instead of the live blur
-bool GlassStillBlur() { return (ActiveTheme() == Theme::Frost || ActiveTheme() == Theme::Smoke) && !g_settings.liveGlass && !LiquidWanted(); }
+bool GlassStillBlur() { return (ActiveTheme() == Theme::Frost || ActiveTheme() == Theme::Smoke || ActiveTheme() == Theme::Siri) && !g_settings.liveGlass && !LiquidWanted(); }
 int BlurStrength() {
     return g_settings.light || g_settings.liveBackground || (g_glassOk && g_transparencyOn && !GlassStillBlur()) || LiquidWanted() ? 0
                                                                                                                                   : g_settings.blurAmount;
@@ -9658,8 +9662,9 @@ bool LiveBlurOn() {
 // Margin the window keeps around themed shapes so their shadow is not cut
 float ThemeShadowMargin(float s) {
     switch (ActiveTheme()) {
-        case Theme::Glass: case Theme::Light: case Theme::Siri: case Theme::Dark: case Theme::Oled: case Theme::Tinted: case Theme::Smoke: return std::round(18 * s);
+        case Theme::Glass: case Theme::Light: case Theme::Dark: case Theme::Oled: case Theme::Tinted: case Theme::Smoke: return std::round(18 * s);
         case Theme::Frost: return std::round(18 * s);
+        case Theme::Siri: return std::round(28 * s);   // (a deeper shadow)
         default: return 0.0f;
     }
 }
@@ -14221,7 +14226,7 @@ bool LiquidSetting() {
     Theme t = ActiveTheme();
     // Glass and Liquid glass take the picture in every mode, blurred by the mod itself: Windows' own blur, mixed with the
     // sharp background behind it, looked smudged. In Window and Fullscreen it is not bent (see FlatGlass)
-    if (t == Theme::Frost || t == Theme::Glass || t == Theme::Smoke) return true;   // (Smoke glass: the Glass blur under its tint)
+    if (t == Theme::Frost || t == Theme::Glass || t == Theme::Smoke || t == Theme::Siri) return true;   // (Smoke glass: the Glass blur under its tint)
     if (!g_settings.siri) return false;
     bool glassTheme = t == Theme::Glass || t == Theme::Siri || t == Theme::Tinted ||
                       ((t == Theme::Light || t == Theme::Dark || t == Theme::Oled) && g_settings.glassEffect);
@@ -14344,7 +14349,7 @@ bool EnsureLiquidEffects(ID2D1DeviceContext* dc) {
 
 // The glass picture is not bent: the Glass theme, no refraction, or Window and Fullscreen (the whole window is the
 // glass, and bending all of it every frame is far too heavy). Then it gets a frosted blur instead of a light softening
-bool FlatGlass() { return ActiveTheme() == Theme::Frost || ActiveTheme() == Theme::Smoke || g_settings.refraction <= 0 || !g_settings.siri; }
+bool FlatGlass() { return ActiveTheme() == Theme::Frost || ActiveTheme() == Theme::Smoke || ActiveTheme() == Theme::Siri || g_settings.refraction <= 0 || !g_settings.siri; }
 float GlassSigma(float s) {
     return FlatGlass() ? g_settings.blurAmount / 100.0f * 24 * s : std::pow(g_settings.blurAmount / 100.0f, 2.0f) * 4 * s;
 }
@@ -14505,7 +14510,9 @@ void DrawLiquidShape(const D2D1_RECT_F& r, float radius, bool shadow) {
 
 // Light: bright frosted glass, white top glow, luminous rim and a soft shadow.
 // Clear glass: almost no fill, the wallpaper shows through; a thick-glass edge and a shadow projected on the wallpaper.
-// Siri (macOS 27): smoky glass, dark at the top fading to clear at the bottom, thin light rim.
+// Siri (macOS 27): two glasses, measured on macOS. The bar and the answers that grow out of it are black at the top and
+// clear up evenly down to about half; the menu, Apps, Files... are an even warm gray. A hairline of light, a deep shadow.
+bool g_deepGlass;   // Siri theme: the shape being drawn is the bar (or a card it turned into)
 void DrawThemedShapeBody(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdrop, bool shadow);
 void DrawThemedShape(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdrop, bool shadow) {
     // Backlight: only the big shapes that cast a shadow (bar, results box, menus, the window), not the pieces inside
@@ -14529,7 +14536,10 @@ void DrawThemedShapeBody(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdr
     if (h < 1 || r.right - r.left < 1) return;
     if (theme == Theme::Glass && LiquidActive() && g_surfaceMaxTransparency >= 100) { DrawLiquidShape(r, radius, shadow); return; }
     if (shadow) {
-        if (theme == Theme::Glass) {
+        if (theme == Theme::Siri) {   // under the shape more than around it
+            if (g_deepGlass) DrawThemeShadow(r, radius, 0.44f, 24 * s, 10 * s);
+            else DrawThemeShadow(r, radius, 0.26f, 20 * s, 7 * s);
+        } else if (theme == Theme::Glass) {
             DrawThemeShadow(r, radius, 0.16f, 10 * s, 4 * s);   // small, discreet: just a sense of depth
         } else {
             DrawThemeShadow(r, radius, theme == Theme::Light ? 0.14f : (theme == Theme::Oled || theme == Theme::Tinted) ? 0.30f : theme == Theme::Smoke ? 0.20f : 0.18f, 10 * s, 4 * s);
@@ -14560,11 +14570,16 @@ void DrawThemedShapeBody(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdr
         glassBody[1] = {0.5f, Alpha(c, a)};
         glassBody[2] = {1.0f, Alpha(c, a * 0.94f)};
     }
-    D2D1_GRADIENT_STOP siriBody[3] = {
-        {0.0f, D2D1::ColorF(0.05f, 0.05f, 0.06f, 0.80f)},
-        {0.55f, D2D1::ColorF(0.11f, 0.11f, 0.13f, 0.54f)},
-        {1.0f, D2D1::ColorF(0.30f, 0.29f, 0.34f, 0.26f)},
+    D2D1_GRADIENT_STOP siriBody[3] = {   // the menu and the boxes
+        {0.0f, D2D1::ColorF(0.130f, 0.115f, 0.108f, 0.59f)},
+        {0.5f, D2D1::ColorF(0.145f, 0.130f, 0.128f, 0.54f)},
+        {1.0f, D2D1::ColorF(0.165f, 0.155f, 0.162f, 0.45f)},
     };
+    if (g_deepGlass) {
+        siriBody[0] = {0.0f, D2D1::ColorF(0.0f, 0.0f, 0.0f, 0.965f)};
+        siriBody[1] = {0.5f, D2D1::ColorF(0.050f, 0.042f, 0.040f, 0.80f)};
+        siriBody[2] = {1.0f, D2D1::ColorF(0.090f, 0.078f, 0.074f, 0.57f)};
+    }
     // Custom liquid glass (Theme::Tinted): the color is solid at the top and gives way to clear glass further down, where the bent background shows.
     // Three separate settings: how solid the top is, where the change happens, and (Glass transparency) how clear the rest is
     const D2D1_COLOR_F bc = g_settings.tintColor;
@@ -14614,7 +14629,7 @@ void DrawThemedShapeBody(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdr
     // A fully clear glass would let the mouse fall through to what is behind (pixels with no alpha are not hit)
     g_brush->SetColor(D2D1::ColorF(0, 0, 0, 1 / 255.0f));
     g_target->FillRectangle(r, g_brush.Get());
-    const bool optics = theme == Theme::Siri || theme == Theme::Tinted || theme == Theme::Smoke || (g_settings.glassEffect && (theme == Theme::Light || theme == Theme::Dark || theme == Theme::Oled));
+    const bool optics = theme == Theme::Tinted || theme == Theme::Smoke || (g_settings.glassEffect && (theme == Theme::Light || theme == Theme::Dark || theme == Theme::Oled));
     // How strong the glass light is: softer on the light theme (white on white) and on OLED (keeps the black deep)
     const float ok = theme == Theme::Light ? 0.7f : theme == Theme::Oled ? 1.0f : theme == Theme::Tinted || theme == Theme::Smoke ? 0.5f : 1.0f;
     if (optics) {
@@ -14674,6 +14689,17 @@ void DrawThemedShapeBody(const D2D1_RECT_F& r, float radius, ID2D1Bitmap* backdr
         auto edge = theme == Theme::Dark ? MakeGradient(darkRim, 3, D2D1::Point2F(0, r.top), D2D1::Point2F(0, r.bottom))
                                          : MakeGradient(oledRim, 2, D2D1::Point2F(0, r.top), D2D1::Point2F(0, r.bottom));
         if (edge) {
+            float bw = std::max(1.0f, 1.0f * s), half = bw / 2, rr = std::max(0.0f, radius - half);
+            g_target->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(r.left + half, r.top + half, r.right - half, r.bottom - half), rr, rr), edge.Get(), bw);
+        }
+        return;
+    }
+    if (theme == Theme::Siri) {
+        // Only a hairline: along the bottom of the bar; all around the boxes, a little brighter at the top
+        const float top = g_deepGlass ? 0.0f : 0.24f, side = g_deepGlass ? 0.03f : 0.09f, end = g_deepGlass ? 0.26f : 0.18f;
+        D2D1_GRADIENT_STOP line[4] = {{0.0f, D2D1::ColorF(1, 1, 1, top)}, {std::min(0.4f, 22 * s / h), D2D1::ColorF(1, 1, 1, side)},
+                                      {std::max(0.6f, 1 - 22 * s / h), D2D1::ColorF(1, 1, 1, side)}, {1.0f, D2D1::ColorF(1, 1, 1, end)}};
+        if (auto edge = MakeGradient(line, 4, D2D1::Point2F(0, r.top), D2D1::Point2F(0, r.bottom))) {
             float bw = std::max(1.0f, 1.0f * s), half = bw / 2, rr = std::max(0.0f, radius - half);
             g_target->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(r.left + half, r.top + half, r.right - half, r.bottom - half), rr, rr), edge.Get(), bw);
         }
@@ -17092,6 +17118,7 @@ void DrawSiriShapes(const Layout& L) {
     }
 
     float powerHeight = L.siriPower.bottom - L.siriPower.top;
+    g_deepGlass = true;
     if (powerHeight > 2) shape(L.siriPower, powerHeight / 2);
 
     // Floating power button: drawn before the bar so it comes out from behind it
@@ -17111,6 +17138,7 @@ void DrawSiriShapes(const Layout& L) {
         shape(L.search, WidgetRadius(L.search, s));
         if (layer) g_target->PopLayer();
     }
+    g_deepGlass = false;
     DrawSiriIntroOrb(L);
     DrawVoiceSphere(L);
     DrawQuickStatus(L);
@@ -24096,7 +24124,7 @@ int CfgItemModes(const CfgItem& it) {
     std::wstring k = it.key;
     if (k == L"floatingOpen") return kModesFloating;
     if (k == L"siri.generalSearch" || k.rfind(L"siri.shortcut", 0) == 0) return kModesOriginal;
-    if (k == L"appearance.liveGlass" && (CfgNow(L"theme") == L"frost" || CfgNow(L"theme") == L"glass" || CfgNow(L"theme") == L"smoke")) return kModesAll;
+    if (k == L"appearance.liveGlass" && (CfgNow(L"theme") == L"frost" || CfgNow(L"theme") == L"glass" || CfgNow(L"theme") == L"smoke" || CfgNow(L"theme") == L"siriglass")) return kModesAll;
     if (k.rfind(L"siri.", 0) == 0 || k == L"appearance.refraction" || k == L"appearance.liveGlass") return kModesSiri;
     if (k.rfind(L"window.", 0) == 0) return kModesWindow;
     return kModesAll;
@@ -24142,7 +24170,7 @@ bool CfgItemHidden(const CfgItem& it) {
     }
     if (k == L"appearance.tintLevel" || k == L"appearance.tintReach" || k == L"appearance.tintColor") return theme != L"tintedliquid" && theme != L"smoke";
     if (k == L"appearance.glassEffect") return theme != L"light" && theme != L"dark" && theme != L"oled";
-    if (k == L"appearance.refraction") return theme == L"frost" || theme == L"smoke";   // Glass (and Smoke glass) never bends (Liquid glass is the theme that does)
+    if (k == L"appearance.refraction") return theme == L"frost" || theme == L"smoke" || theme == L"siriglass";   // Glass (and Smoke glass) never bends (Liquid glass is the theme that does)
     if (k == L"settingsWindow.blur" || k == L"settingsWindow.transparency" || k == L"settingsWindow.tone")
         return CfgNow(L"settingsWindow.background") != L"custom";
     return false;
@@ -24169,7 +24197,7 @@ std::wstring CfgLockReason(const CfgItem& it) {
     if (k == L"appearance.refraction" || k == L"appearance.liveGlass") {
         if (light) return note(L"Turned off by Light performance mode", L"Desligado pelo modo de desempenho Leve");
         if (lightDarkOled && !CfgNowOn(L"appearance.glassEffect")) return note(L"Turn on Glass effect first", L"Ative o Efeito vidro primeiro");
-        if (k == L"appearance.liveGlass" && theme != L"frost" && theme != L"glass" && theme != L"smoke" && _wtoi(CfgNow(L"appearance.refraction").c_str()) <= 0)
+        if (k == L"appearance.liveGlass" && theme != L"frost" && theme != L"glass" && theme != L"smoke" && theme != L"siriglass" && _wtoi(CfgNow(L"appearance.refraction").c_str()) <= 0)
             return note(L"Only with Refraction above 0", L"Só com a Refração acima de 0");
     }
     if (k == L"siri.powerButtonSide" && !CfgNowOn(L"siri.powerButton"))
@@ -24238,7 +24266,7 @@ bool CfgItemLocked(const CfgItem& it) {
 }
 std::wstring CfgItemDesc(const CfgItem& it) {
     PCWSTR d = CfgT(it.descEn, it.descPt);
-    if (!wcscmp(it.key, L"appearance.liveGlass") && (CfgNow(L"theme") == L"frost" || CfgNow(L"theme") == L"smoke"))
+    if (!wcscmp(it.key, L"appearance.liveGlass") && (CfgNow(L"theme") == L"frost" || CfgNow(L"theme") == L"smoke" || CfgNow(L"theme") == L"siriglass"))
         d = CfgT(L"On: the glass follows videos and animated wallpapers (the launcher then stays out of screenshots and recordings). Off: a still picture, lighter on the PC",
                  L"Ligado: o vidro acompanha vídeos e papéis de parede animados (o menu não aparece em capturas de tela e gravações). Desligado: uma imagem parada, mais leve para o PC");
     std::wstring desc = d ? d : L"", note = CfgItemNote(it);
@@ -24718,7 +24746,7 @@ void DrawCfgPanelContent() {
         float top = (row.r.top + row.r.bottom) / 2 - block / 2;
         float labelRight = row.ctl.left - std::round(16 * s);
         // Glass isn't the liquid one: its switch just says the blur follows the background live
-        PCWSTR label = !wcscmp(it.key, L"appearance.liveGlass") && (CfgNow(L"theme") == L"frost" || CfgNow(L"theme") == L"smoke")
+        PCWSTR label = !wcscmp(it.key, L"appearance.liveGlass") && (CfgNow(L"theme") == L"frost" || CfgNow(L"theme") == L"smoke" || CfgNow(L"theme") == L"siriglass")
             ? CfgT(L"Glass follows the background live", L"Vidro acompanha o fundo ao vivo") : CfgT(it.en, it.pt);
         CfgText(label, g_cfgBody.Get(), D2D1::RectF(row.r.left + in, top, labelRight, top + row.labelH), Fg(unused ? 0.55f : 0.94f));
         if (desc)
