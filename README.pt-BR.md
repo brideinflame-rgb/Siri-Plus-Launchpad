@@ -8,14 +8,14 @@ Aperte a **tecla Windows** (ou clique em **Iniciar**) e digite, ou escolha o que
 
 💬 **Comunidade:** novidades, ajuda e desktops no servidor do Discord **Windhawk Mods by Thiago**: **[Entrar no Discord](https://discord.gg/RVXwxDtMPS)**
 
-![Siri Plus Launchpad 2.0: categorias, abas de apps, arquivos, ações, área de transferência, celular e a prateleira Drop](screenshots/siri-plus-launchpad-2.0.webp)
+![Siri Plus Launchpad 2.2: categorias, abas de apps, arquivos, ações, área de transferência, prévias do Drop, celular e voz](screenshots/siri-plus-launchpad-2.2.webp)
 
 ### Novo na 2.0: é só falar
 Diga **"Hey Siri"** (ou aperte o seu atalho de voz) e peça: *qual a previsão do tempo em São Paulo*, *abrir a pasta Documentos*, *procurar por "contrato"*, *abrir o Spotify*, *timer de 10 minutos*, *desativar o Wi-Fi*, ou faça qualquer pergunta.
 
 ![Comandos de voz do Siri Plus Launchpad 2.0](screenshots/voice-2.0.webp)
 
-▶ Vídeos completos: [comandos de voz](screenshots/voice-2.0.mp4) · [tour pelo lançador](screenshots/siri-plus-launchpad-2.0.mp4)
+▶ Vídeos completos: [comandos de voz](screenshots/voice-2.0.mp4) · [tour pelo lançador](screenshots/siri-plus-launchpad-2.2.mp4)
 
 > **Primeira vez? Comece pela Ajuda.** Clique em **⋯** no fim da barra (com a *Pesquisa por voz* ligada: botão direito no microfone, depois a engrenagem) e abra **Ajuda**: um índice de todos os assuntos, pesquisa própria, *Comece em 5 minutos*, a chave gratuita da Groq passo a passo e *Testar voz e microfone*.
 
