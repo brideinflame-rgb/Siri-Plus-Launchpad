@@ -1275,6 +1275,7 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
 #include <sapi.h>
 #include <wincrypt.h>
 #include <sddl.h>
+#include <aclapi.h>
 #include <mfapi.h>
 #include <mfmediaengine.h>
 #include <wbemidl.h>
@@ -5303,6 +5304,39 @@ bool PhoneLinkInstalled();
 // The mod's storage folder is shared by every account of the PC (it is under ProgramData): the files that belong to
 // one person (the AI key, the conversations, the timers, pictures dragged out) go in a folder of their own,
 // <mod storage>\Users\<the user's SID>. Files kept by an earlier version straight in the storage folder move there
+// A folder that was already there is only used if it is really this user's (or was made for them by the system or an
+// administrator): another account could have made it first, to read what is kept in it. Its permissions are put right
+bool OwnFolder(const std::wstring& dir, const std::wstring& sid, const std::wstring& sddl, PSECURITY_DESCRIPTOR wanted) {
+    HANDLE h = CreateFileW(dir.c_str(), READ_CONTROL | WRITE_DAC, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING,
+                           FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    bool ok = false;
+    BY_HANDLE_FILE_INFORMATION info{};
+    PSID owner = nullptr;
+    PSECURITY_DESCRIPTOR sd = nullptr;
+    if (GetFileInformationByHandle(h, &info) && (info.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && !(info.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) &&
+        GetSecurityInfo(h, SE_FILE_OBJECT, OWNER_SECURITY_INFORMATION | DACL_SECURITY_INFORMATION, &owner, nullptr, nullptr, nullptr, &sd) == ERROR_SUCCESS) {
+        PSID user = nullptr;
+        if (ConvertStringSidToSidW(sid.c_str(), &user)) {
+            ok = owner && (EqualSid(owner, user) || IsWellKnownSid(owner, WinLocalSystemSid) || IsWellKnownSid(owner, WinBuiltinAdministratorsSid));
+            LocalFree(user);
+        }
+        LPWSTR text = nullptr;
+        if (ok && ConvertSecurityDescriptorToStringSecurityDescriptorW(sd, SDDL_REVISION_1, DACL_SECURITY_INFORMATION, &text, nullptr)) {
+            std::wstring now = text;
+            LocalFree(text);
+            size_t a = now.find(L'(');
+            bool same = a != std::wstring::npos && now.substr(0, a).find(L'P') != std::wstring::npos && now.substr(a) == sddl.substr(sddl.find(L'('));
+            BOOL present = FALSE, byDefault = FALSE;
+            PACL acl = nullptr;
+            if (!same) ok = GetSecurityDescriptorDacl(wanted, &present, &acl, &byDefault) && present && acl &&
+                            SetSecurityInfo(h, SE_FILE_OBJECT, DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION, nullptr, nullptr, acl, nullptr) == ERROR_SUCCESS;
+        } else ok = false;
+        LocalFree(sd);
+    }
+    CloseHandle(h);
+    return ok;
+}
 std::wstring UserStorageDir() {
     static std::wstring dir;
     if (!dir.empty()) return dir;
@@ -5332,8 +5366,21 @@ std::wstring UserStorageDir() {
     SECURITY_ATTRIBUTES sa{sizeof(sa)};
     PSECURITY_DESCRIPTOR sd = nullptr;
     if (ConvertStringSecurityDescriptorToSecurityDescriptorW(sddl.c_str(), SDDL_REVISION_1, &sd, nullptr)) sa.lpSecurityDescriptor = sd;
-    CreateDirectoryW(dir.c_str(), sd ? &sa : nullptr);
+    bool ready = sd && CreateDirectoryW(dir.c_str(), &sa);
+    if (sd && !ready && GetLastError() == ERROR_ALREADY_EXISTS) {
+        ready = OwnFolder(dir, sid, sddl, sd);
+        if (!ready) {   // (not deleted: put aside, and a new one made)
+            Wh_Log(L"Storage: this user's folder belongs to someone else: another one is made");
+            ready = MoveFileW(dir.c_str(), (dir + L".old" + std::to_wstring(GetTickCount64())).c_str()) && CreateDirectoryW(dir.c_str(), &sa);
+        }
+    }
     if (sd) LocalFree(sd);
+    if (!ready) {
+        static bool told = false;
+        if (!std::exchange(told, true)) Wh_Log(L"Storage: no safe folder for this user: nothing of theirs is kept");
+        dir.clear();
+        return {};
+    }
     // Kept by the 2.0 test builds straight in the storage folder: brought here once. Copied (so the copy takes this folder's
     // permissions) and then deleted; the key only by the user it was encrypted for (another account's isn't taken)
     for (PCWSTR name : {L"AiKey.bin", L"Chats.txt", L"Reminders.txt"}) {
@@ -5372,6 +5419,19 @@ std::wstring UserFolder(PCWSTR name) {
 // The AI keys: each one belongs to the service it was given for ("groq", "gemini"... or, for "Another", its address), and
 // is only ever sent there. Another service, or another address (changed by hand or by a restored backup), has no key
 // until one is given for it
+// A whole file at once: written beside it first and then put in its place, so a failed write (a full disk) never loses
+// the file that was there
+bool WriteWholeFile(const std::wstring& path, const std::string& data) {
+    std::wstring tmp = path + L"." + std::to_wstring(GetCurrentThreadId()) + L"-" + std::to_wstring(GetTickCount64()) + L".tmp";
+    HANDLE f = CreateFileW(tmp.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (f == INVALID_HANDLE_VALUE) return false;
+    DWORD put = 0;
+    bool ok = (data.empty() || (WriteFile(f, data.data(), (DWORD)data.size(), &put, nullptr) && put == data.size())) && FlushFileBuffers(f);
+    CloseHandle(f);
+    ok = ok && MoveFileExW(tmp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING);
+    if (!ok) DeleteFileW(tmp.c_str());
+    return ok;
+}
 namespace secretkey {
 constexpr WCHAR kNoAddress[] = L"custom|";   // "Another" with no address yet: its key waits for the address
 std::map<std::wstring, std::wstring> g_keys;
@@ -5427,14 +5487,8 @@ bool Store(const std::map<std::wstring, std::wstring>& keys) {
     bool ok = CryptProtectData(&in, L"Siri Plus Launchpad", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out) && out.pbData;
     SecureZeroMemory(text.data(), text.size() * sizeof(wchar_t));
     if (!ok) return false;
-    std::wstring tmp = path + L".tmp";   // (written beside it first: a failed write never loses the keys there)
-    HANDLE f = CreateFileW(tmp.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-    DWORD written = 0;
-    ok = f != INVALID_HANDLE_VALUE && WriteFile(f, out.pbData, out.cbData, &written, nullptr) && written == out.cbData;
-    if (f != INVALID_HANDLE_VALUE) CloseHandle(f);
+    ok = WriteWholeFile(path, std::string((const char*)out.pbData, out.cbData));
     LocalFree(out.pbData);
-    ok = ok && MoveFileExW(tmp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING);
-    if (!ok) DeleteFileW(tmp.c_str());
     return ok;
 }
 // The key of that service (empty: none). The first time, the only key kept by versions up to 2.1.0 (AiKey.bin) becomes
@@ -7646,18 +7700,18 @@ struct CalcParser {
     double Unary() {
         if (Eat({L'-', L'\u2212'})) return -Unary();
         if (Eat({L'+'})) return Unary();
-        return Primary();
+        return Power();
     }
-    double Power() {
-        double base = Unary();
-        if (Eat({L'^'})) return std::pow(base, Power());   // right to left: 2^3^2 = 2^9
+    double Power() {   // before the sign: -2^2 = -(2^2) = -4, as 0-2^2
+        double base = Primary();
+        if (Eat({L'^'})) return std::pow(base, Unary());   // right to left: 2^3^2 = 2^9; 2^-1 = 0.5
         return base;
     }
     double Product() {
-        double v = Power();
+        double v = Unary();
         while (ok) {
-            if (Eat({L'*', L'x', L'X', L'\u00D7'})) v *= Power();
-            else if (Eat({L'/', L'\u00F7'})) { double d = Power(); if (d == 0) ok = false; else v /= d; }
+            if (Eat({L'*', L'x', L'X', L'\u00D7'})) v *= Unary();
+            else if (Eat({L'/', L'\u00F7'})) { double d = Unary(); if (d == 0) ok = false; else v /= d; }
             else break;
         }
         return v;
@@ -12120,9 +12174,14 @@ long long DueOf(const ReminderAsk& a) {
     t.wHour = (WORD)std::max(0, a.hour); t.wMinute = (WORD)a.minute; t.wSecond = 0; t.wMilliseconds = 0;
     long long due = UnixOfLocal(t);
     if (!due) return 0;
-    if (a.days) due += 86400LL * a.days;
-    else if (due <= now) due += 86400;
-    return due;
+    int days = a.days ? a.days : due <= now ? 1 : 0;
+    if (!days) return due;
+    FILETIME ft;   // that many days later at the same time of the clock (a day isn't always 24 h: daylight saving)
+    if (!SystemTimeToFileTime(&t, &ft)) return 0;
+    ULARGE_INTEGER u{{ft.dwLowDateTime, ft.dwHighDateTime}};
+    u.QuadPart += 864000000000ULL * days;
+    ft = {u.LowPart, u.HighPart};
+    return FileTimeToSystemTime(&ft, &t) ? UnixOfLocal(t) : 0;
 }
 // "10 minutos", "1 hora e 30 minutos", "45 segundos"
 std::wstring LengthText(long long s) {
@@ -12139,14 +12198,24 @@ std::wstring LengthText(long long s) {
     for (size_t i = 0; i < parts.size(); i++) out += (i ? (i + 1 == parts.size() ? (pt ? L" e " : L" and ") : L", ") : L"") + parts[i];
     return out;
 }
-// "15:30", "amanhã às 9:00"
+// "às 15:30", "amanhã às 9:00", "dia 27 de dezembro às 9:00"
 std::wstring ClockText(long long due) {
     SYSTEMTIME t = LocalOf(due), today = LocalOf(NowUnix());
     wchar_t hm[16];
     swprintf(hm, 16, L"%d:%02d", t.wHour, t.wMinute);
-    bool sameDay = t.wYear == today.wYear && t.wMonth == today.wMonth && t.wDay == today.wDay;
-    if (sameDay) return CfgT(L"at ", L"às ") + std::wstring(hm);
-    return CfgT(L"tomorrow at ", L"amanhã às ") + std::wstring(hm);
+    auto dayOf = [](SYSTEMTIME d) {
+        d.wHour = d.wMinute = d.wSecond = d.wMilliseconds = 0;
+        FILETIME ft{};
+        SystemTimeToFileTime(&d, &ft);
+        return (long long)(ULARGE_INTEGER{{ft.dwLowDateTime, ft.dwHighDateTime}}.QuadPart / 864000000000ULL);
+    };
+    long long days = dayOf(t) - dayOf(today);
+    if (days == 0) return CfgT(L"at ", L"às ") + std::wstring(hm);
+    if (days == 1) return CfgT(L"tomorrow at ", L"amanhã às ") + std::wstring(hm);
+    bool pt = g_uiLanguage == UiLanguage::Portuguese;
+    wchar_t date[64] = L"";
+    GetDateFormatEx(pt ? L"pt-BR" : L"en-US", 0, &t, pt ? L"d 'de' MMMM" : L"MMMM d", date, 64, nullptr);
+    return (pt ? L"dia " : L"on ") + std::wstring(date) + (pt ? L" às " : L" at ") + hm;
 }
 std::wstring File() {
     std::wstring dir = UserStorageDir();
@@ -12164,11 +12233,7 @@ void Save() {
     }
     std::string data(WideCharToMultiByte(CP_UTF8, 0, text.c_str(), (int)text.size(), nullptr, 0, nullptr, nullptr), '\0');
     WideCharToMultiByte(CP_UTF8, 0, text.c_str(), (int)text.size(), data.data(), (int)data.size(), nullptr, nullptr);
-    HANDLE f = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (f == INVALID_HANDLE_VALUE) return;
-    DWORD w = 0;
-    WriteFile(f, data.data(), (DWORD)data.size(), &w, nullptr);
-    CloseHandle(f);
+    if (!WriteWholeFile(path, data)) Wh_Log(L"Reminders: couldn't be saved");
 }
 void Load() {
     g_items.clear();
@@ -14810,7 +14875,9 @@ void AiListen(VoiceResult* res) {
     struct SendingEnd { ~SendingEnd() { g_voiceSending = false; } } sendingEnd;
     DWORD spokeEnd = GetTickCount();
     std::string wav = Wav(pcm);
-    std::string lang = WideToUtf8(CfgT(L"en", L"pt"));   // (the launcher's language: Whisper hears better told which)
+    // The launcher's language (Whisper hears better told which). In the others nothing is told: the commands are said in
+    // English or Portuguese and the rest in the user's own, so the service finds out which
+    std::string lang = g_uiLanguage == UiLanguage::Portuguese ? "pt" : g_uiLanguage == UiLanguage::English ? "en" : "";
     std::wstring headers = L"Authorization: Bearer " + cfg.key + L"\r\n";
     std::string body;
     std::wstring url;
@@ -14835,7 +14902,7 @@ void AiListen(VoiceResult* res) {
         field("model", model);
         field("response_format", "json");
         field("temperature", "0");
-        field(prov == L"openai" ? "languages" : "language", lang);
+        if (!lang.empty()) field(prov == L"openai" ? "languages" : "language", lang);
         body += std::string("--") + boundary + "--\r\n";
         headers += L"Content-Type: multipart/form-data; boundary=" + Utf8ToWide(boundary) + L"\r\n";
     }
@@ -22016,8 +22083,29 @@ void OnAppsLoaded(AppsResult* result) {
     if (Picking()) { g_appFilter = g_pickerPrevFilter; g_pickerChip = kNoChip; }   // the picked apps were the old list
     if (!g_menu.category) g_menu.open = false;   // a context menu points to the old list; the categories menu can stay
     g_selection.clear();
+    // What is waiting to be done names an app by its place in the list ("open:12"): found again by the app itself
+    std::vector<std::pair<std::wstring*, std::wstring>> waiting;
+    auto keepPlace = [&](std::wstring& target) {
+        for (PCWSTR verb : {L"open:", L"close:", L"switch:"}) {
+            if (target.rfind(verb, 0) != 0) continue;
+            int item = _wtoi(target.c_str() + wcslen(verb));
+            const App* a = IsTabItem(item) ? nullptr : ResolveApp(item);
+            if (a) waiting.push_back({&target, a->target});
+        }
+    };
+    keepPlace(g_qs.target);
+    keepPlace(g_voicePendingAction);
+    for (auto& a : g_tabItems) if (a->kind == 4) keepPlace(a->target);
     if (!list->empty()) ReconcileFolders(*list);
     g_apps = std::move(*list);
+    for (auto& [target, app] : waiting) {
+        int item = -1;   // (no longer there: nothing is done)
+        for (int i = 0; item < 0 && i < (int)g_apps.size() && i < kFolderBase; i++) if (g_apps[i]->target == app) item = i;
+        for (int f = 0; item < 0 && f < (int)g_folders.size(); f++)
+            for (int i = 0; item < 0 && i < (int)g_folders[f].apps.size() && i < 10000; i++)
+                if (g_folders[f].apps[i]->target == app) item = kFolderAppBase + f * 10000 + i;
+        *target = target->substr(0, target->find(L':') + 1) + std::to_wstring(item);
+    }
     g_appsLoaded = true; g_appsIconPixels = iconPixels; g_appsTileSig = result->tileSig;
     // An icon picked or reset while the list was loading: the list has the old one
     auto syncIcon = [&](App& a) {
@@ -25155,16 +25243,6 @@ bool ReadWholeFile(const std::wstring& path, std::string& out, DWORD maxBytes) {
         ok = out.empty() || (ReadFile(f, out.data(), (DWORD)out.size(), &got, nullptr) && got == out.size());
     }
     CloseHandle(f);
-    return ok;
-}
-
-bool WriteWholeFile(const std::wstring& path, const std::string& data) {
-    HANDLE f = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (f == INVALID_HANDLE_VALUE) return false;
-    DWORD put = 0;
-    bool ok = data.empty() || (WriteFile(f, data.data(), (DWORD)data.size(), &put, nullptr) && put == data.size());
-    CloseHandle(f);
-    if (!ok) DeleteFileW(path.c_str());
     return ok;
 }
 
