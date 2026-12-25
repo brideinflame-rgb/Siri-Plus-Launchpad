@@ -155,7 +155,7 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 ---
 
 ## Files
-- **Previews**: a click on a picture, a video or a document (its thumbnail, as Explorer shows it) shows it larger, the way chosen in *Previews open* (in the launcher, under its row, or in a floating card); **Enter** opens it. Can be turned off (*A click previews the file*).
+- **Previews**: a click on a picture, a video or a document (its thumbnail, as Explorer shows it) shows it larger, the way chosen in *Previews open* (in the launcher, under its row, or in a floating card); **Enter** opens it. Can be turned off (*A click previews the file*). In the Clipboard category, what you copied (the whole text, or the picture) and what is in the Drop are previewed from their right-click menu, or with a click (*Preview with*); each can be turned off (*Preview what you copied*, *Preview what is in the Drop*).
 - **Indexer**: Everything (through IPC, no DLL needed), Windows Search or a direct scan. The default, Automatic, uses the first one that is available.
 - When the search is empty, your **recent searches** are shown, with a button to clear them. History can be turned off.
 - Results show the **folder** of each file under its name, in a list or as icons.
@@ -169,7 +169,7 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 - Pictures show their thumbnail and size in the list.
 - Click an item to copy it again, or **drag it out** of the launcher and drop it where you want it: text goes in as text; a picture goes in as a picture (Paint, Word, chats) or as a PNG file (a folder, the desktop, a browser upload). Floating and Original Siri leave the rest of the screen free for this; Window and Fullscreen cover it.
 - Turning the category off also stops monitoring and clears the history.
-- **Drop shelf** (off by default, *Search → Clipboard → Drop shelf*): drag files, folders, text or a picture from any program to the **top center of the screen** (or **shake** it from side to side while dragging, if chosen in *How the Drop shelf opens*: then the shelf opens right under the mouse) and a shelf comes out of the top edge, as a floating **pill** (default) or a **notch** (*Drop shelf look*), drawn with the Siri's theme (glass with live blur, backlight, chrome edge) or a theme of its own (*Drop shelf theme*), with the colors you pick for each part (green and red by default). Its **left part keeps** what you drop; its **right part deletes** it: files go to the **Recycle Bin** (with Windows' own confirmation, if it's on), and a row dragged out of the launcher just leaves its list. It shows up at the top of the Clipboard category under **Drop**: drag it out again into any program, click a picture (or a video: it plays, with its sound; a click on it pauses, its speaker button mutes it) to see it larger in a card under the bar (its X closes it; the other button, or a click on the picture, opens it in its app), another file to open it, a text to copy it, **×** removes it, right-click → **Clear the Drop**. Files are kept **where they are** (nothing is copied or moved; one that is deleted or moved leaves the Drop); texts and pictures are kept by the mod, pictures as PNG files in your user's folder. The Drop is remembered after restarting. The strip at the top only takes drags while a mouse button is held, so clicks there reach the window under it. With **Mac OS 27 Finder Bar** and its desktops dots in the center of the bar, drag onto **the dots** instead: the shelf comes out of them and opens right under the bar (dropping on the dots themselves keeps it).
+- **Drop shelf** (off by default, *Search → Clipboard → Drop shelf*): drag files, folders, text or a picture from any program to the **top center of the screen** (or **shake** it from side to side while dragging, if chosen in *How the Drop shelf opens*: then the shelf opens right under the mouse) and a shelf comes out of the top edge, as a floating **pill** (default) or a **notch** (*Drop shelf look*), drawn with the Siri's theme (glass with live blur, backlight, chrome edge) or a theme of its own (*Drop shelf theme*), with the colors you pick for each part (green and red by default). Its **left part keeps** what you drop; its **right part deletes** it: files go to the **Recycle Bin** (with Windows' own confirmation, if it's on), and a row dragged out of the launcher just leaves its list. It shows up at the top of the Clipboard category under **Drop**: drag it out again into any program, right-click → **Preview** on a picture (or a video: it plays, with its sound; a click on it pauses, its speaker button mutes it) to see it larger in a card under the bar (its X closes it; the other button, or a click on the picture, opens it in its app), click a file to open it, a text to copy it, **×** removes it, right-click → **Clear the Drop**. Files are kept **where they are** (nothing is copied or moved; one that is deleted or moved leaves the Drop); texts and pictures are kept by the mod, pictures as PNG files in your user's folder. The Drop is remembered after restarting. The strip at the top only takes drags while a mouse button is held, so clicks there reach the window under it. With **Mac OS 27 Finder Bar** and its desktops dots in the center of the bar, drag onto **the dots** instead: the shelf comes out of them and opens right under the bar (dropping on the dots themselves keeps it).
 
 ## Apps and icons
 - **Search** apps by typing.
@@ -1175,6 +1175,27 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
     $name:pt-BR: "Prateleira Drop"
     $description: "Drag something to the top center of the screen: a shelf opens to keep it, shown at the top of the Clipboard category"
     $description:pt-BR: "Arraste algo até o centro do topo da tela: abre uma prateleira para guardar, mostrada no topo da Área de transferência"
+  - previewDrop: true
+    $name: Preview what is in the Drop
+    $name:pt-BR: "Pré-visualizar o conteúdo do Drop"
+    $description: "Pictures, videos, documents and texts kept in the Drop can be seen larger"
+    $description:pt-BR: "Imagens, vídeos, documentos e textos guardados no Drop podem ser vistos em tamanho maior"
+  - previewCopied: true
+    $name: Preview what you copied
+    $name:pt-BR: "Pré-visualizar o conteúdo copiado"
+    $description: "The whole text, or the larger picture, of the copies in the history"
+    $description:pt-BR: "O texto inteiro, ou a imagem maior, das cópias do histórico"
+  - previewWith: menu
+    $name: Preview with
+    $name:pt-BR: "Pré-visualizar com"
+    $description: "Copies and the Drop. Right-click: Preview is in the item's menu, and a click copies or opens it as usual. Click: a click shows the preview, and Enter copies or opens it"
+    $description:pt-BR: "Cópias e Drop. Clique direito: Pré-visualizar fica no menu do item, e o clique copia ou abre como sempre. Clique: o clique mostra a prévia, e Enter copia ou abre"
+    $options:
+    - menu: Right-click
+    - click: A click on the item
+    $options:pt-BR:
+    - menu: Clique direito
+    - click: Um clique no item
   - dropPreview: inside
     $name: Previews open
     $name:pt-BR: "Pré-visualizações abrem"
@@ -1490,6 +1511,15 @@ const ZhTranslation kZhTranslations[] = {
     {L"Left part keeps, right part deletes (files go to the Recycle Bin)", L"左侧保存，右侧删除（文件移到回收站）"},
     {L"Pill (floating under the top edge)", L"胶囊（悬浮在顶部边缘下方）"},
     {L"Notch (hanging from the top edge)", L"刘海（挂在顶部边缘）"},
+    {L"Preview what you copied", L"预览已复制的内容"},
+    {L"Preview what is in the Drop", L"预览 Drop 中的内容"},
+    {L"Preview with", L"预览方式"},
+    {L"Right-click", L"右键单击"},
+    {L"A click on the item", L"单击项目"},
+    {L"Preview", L"预览"},
+    {L"Copied text", L"已复制的文本"},
+    {L"Copied picture", L"已复制的图片"},
+    {L"Turn on one of the previews above first", L"请先开启上方的一种预览"},
     {L"Turn on the Drop shelf first", L"请先开启 Drop 暂存架"},
     {L"Keep", L"保存"},
     {L"Delete", L"删除"},
@@ -2099,7 +2129,7 @@ enum { kMenuRename = 1, kMenuUndoFolder, kMenuNewFolder, kMenuSelect, kMenuSelec
        kMenuLock, kMenuSleep, kMenuRestart, kMenuShutdown, kMenuSignOut,
        kMenuHistRemove, kMenuHistClear, kMenuTabApps, kMenuTabFiles, kMenuTabClipboard, kMenuTabActions, kMenuTabPhone,
        kMenuNewTab, kMenuAddApps, kMenuRenameTab, kMenuDeleteTab, kMenuRemoveFromTab, kMenuRestoreTabs, kMenuTabLeft, kMenuTabRight,
-       kMenuTextCut, kMenuTextCopy, kMenuTextPaste, kMenuTextDeleteAll, kMenuTextSelectAll, kMenuClipRemove, kMenuClipClear, kMenuGoSettings, kMenuChatLast, kMenuDropClear, kMenuGhIcon, kMenuBarCenter, kMenuOpenLocation };
+       kMenuTextCut, kMenuTextCopy, kMenuTextPaste, kMenuTextDeleteAll, kMenuTextSelectAll, kMenuClipRemove, kMenuClipPreview, kMenuClipClear, kMenuGoSettings, kMenuChatLast, kMenuDropClear, kMenuGhIcon, kMenuBarCenter, kMenuOpenLocation };
 constexpr int kMenuAddToTab = 300;   // + user tab index
 constexpr int kMenuHibernate = 299;  // (the power menu's Hibernate)
 
@@ -2229,6 +2259,8 @@ struct Settings {
     std::wstring chatModel;
     std::wstring weatherCity;     // "weather" with no city: this one (empty: Windows' location)          // "previsão do tempo" in the bar (the only thing that goes online)
     bool previewFiles = true;     // a click on a file in the searches previews it (Enter opens it)
+    bool previewCopied = true, previewDrop = true;   // the copies of the history, and what is in the Drop, can be previewed
+    bool previewClick = false;    // ...with a click on them (else: from their right-click menu)
     int dropPreview = 0;          // a picture of the Drop opens: 0 inside the launcher, 1 in a floating card, 2 in its own row     // Floating / Original Siri: the bar says what an action is doing, then what it did         // listening: the bar turns into the Siri sphere (Floating / Original Siri); off: inside the bar
     int siriCircleZoom = 25;
     int siriOrbStyle = 0;   // 0 wave, 1 glow, 2 none
@@ -2422,6 +2454,22 @@ const CfgTranslation kCfgTranslations[] = {
      L"Pille (schwebt unter dem oberen Rand)", L"Pillola (sospesa sotto il bordo superiore)"},
     {L"Notch (hanging from the top edge)", L"Notch (colgando del borde superior)", L"Encoche (suspendue au bord supérieur)",
      L"Notch (hängt am oberen Rand)", L"Notch (appeso al bordo superiore)"},
+    {L"Preview what you copied", L"Previsualizar lo copiado", L"Aperçu de ce que vous copiez", L"Vorschau des Kopierten", L"Anteprima di ciò che copi"},
+    {L"The whole text, or the larger picture, of the copies in the history", L"El texto completo, o la imagen más grande, de las copias del historial",
+     L"Le texte entier, ou l’image agrandie, des copies de l’historique", L"Der ganze Text oder das größere Bild der Kopien im Verlauf",
+     L"Il testo intero, o l’immagine più grande, delle copie della cronologia"},
+    {L"Preview what is in the Drop", L"Previsualizar lo que hay en el Drop", L"Aperçu du contenu du Drop", L"Vorschau des Drop-Inhalts", L"Anteprima del contenuto del Drop"},
+    {L"Pictures, videos, documents and texts kept in the Drop can be seen larger", L"Las imágenes, vídeos, documentos y textos guardados en el Drop se pueden ver más grandes",
+     L"Les images, vidéos, documents et textes gardés dans le Drop peuvent être vus en plus grand", L"Bilder, Videos, Dokumente und Texte im Drop lassen sich größer ansehen",
+     L"Immagini, video, documenti e testi nel Drop si possono vedere più grandi"},
+    {L"Preview with", L"Previsualizar con", L"Aperçu avec", L"Vorschau mit", L"Anteprima con"},
+    {L"Right-click", L"Clic derecho", L"Clic droit", L"Rechtsklick", L"Clic destro"},
+    {L"A click on the item", L"Un clic en el elemento", L"Un clic sur l’élément", L"Ein Klick auf das Element", L"Un clic sull’elemento"},
+    {L"Preview", L"Previsualizar", L"Aperçu", L"Vorschau", L"Anteprima"},
+    {L"Copied text", L"Texto copiado", L"Texte copié", L"Kopierter Text", L"Testo copiato"},
+    {L"Copied picture", L"Imagen copiada", L"Image copiée", L"Kopiertes Bild", L"Immagine copiata"},
+    {L"Turn on one of the previews above first", L"Activa primero una de las previsualizaciones de arriba", L"Activez d’abord l’un des aperçus ci-dessus",
+     L"Schalten Sie zuerst eine der Vorschauen oben ein", L"Attiva prima una delle anteprime sopra"},
     {L"Turn on the Drop shelf first", L"Activa primero la estante Drop", L"Activez d’abord l’étagère Drop", L"Schalten Sie zuerst die Drop-Ablage ein",
      L"Attiva prima il ripiano Drop"},
     {L"Keep", L"Guardar", L"Garder", L"Aufbewahren", L"Conserva"},
@@ -4341,6 +4389,7 @@ const CfgOpt kOptVoiceEngine[] = {{L"ai", L"AI with your key (Groq, Gemini, Open
 const CfgOpt kOptVoiceAi[] = {{L"groq", L"Groq (Whisper, free key)", L"Groq (Whisper, chave gratuita)"}, {L"gemini", L"Google Gemini (free key)", L"Google Gemini (chave gratuita)"},
                               {L"openai", L"OpenAI", L"OpenAI"}, {L"mistral", L"Mistral (Voxtral)", L"Mistral (Voxtral)"},
                               {L"custom", L"Another, OpenAI-compatible", L"Outro, compatível com a OpenAI"}};
+const CfgOpt kOptPreviewWith[] = {{L"menu", L"Right-click", L"Clique direito"}, {L"click", L"A click on the item", L"Um clique no item"}};
 const CfgOpt kOptDropPreview[] = {{L"inside", L"Inside the launcher", L"Dentro do launcher"}, {L"floating", L"In a floating card", L"Num cartão flutuante"},
                                   {L"list", L"Opening in the list, under its row", L"Abrindo na própria lista, sob a linha"}};
 const CfgOpt kOptDropTrigger[] = {{L"top", L"Drag it to the top of the screen", L"Arrastar até o topo da tela"},
@@ -4672,9 +4721,19 @@ const CfgItem kCfgItems[] = {
     {2, kCfgToggle, L"clipboard.drop", L"Drop shelf", L"Prateleira Drop",
      L"Drag something to the top center of the screen: a shelf opens to keep it. It shows up at the top of this category, to drag it out later",
      L"Arraste algo até o centro do topo da tela: abre uma prateleira para guardar. Aparece no topo desta categoria, para arrastar depois", 0, 0, 0, nullptr, nullptr, 0},
+    {2, kCfgToggle, L"clipboard.previewCopied", L"Preview what you copied", L"Pré-visualizar o conteúdo copiado",
+     L"The whole text, or the larger picture, of the copies in the history", L"O texto inteiro, ou a imagem maior, das cópias do histórico",
+     0, 0, 0, nullptr, nullptr, 0},
+    {2, kCfgToggle, L"clipboard.previewDrop", L"Preview what is in the Drop", L"Pré-visualizar o conteúdo do Drop",
+     L"Pictures, videos, documents and texts kept in the Drop can be seen larger", L"Imagens, vídeos, documentos e textos guardados no Drop podem ser vistos em tamanho maior",
+     0, 0, 0, nullptr, nullptr, 0},
+    {2, kCfgChoice, L"clipboard.previewWith", L"Preview with", L"Pré-visualizar com",
+     L"Copies and the Drop. Right-click: Preview is in the item's menu, and a click copies or opens it as usual. Click: a click shows the preview, and Enter copies or opens it",
+     L"Cópias e Drop. Clique direito: Pré-visualizar fica no menu do item, e o clique copia ou abre como sempre. Clique: o clique mostra a prévia, e Enter copia ou abre",
+     0, 0, 0, nullptr, CFG_OPTS(kOptPreviewWith)},
     {2, kCfgChoice, L"clipboard.dropPreview", L"Previews open", L"Pré-visualizações abrem",
-     L"Pictures, videos and documents of the Drop and of the searches: in the launcher itself (Floating and Original Siri), under their row, or in a card floating over it",
-     L"Imagens, vídeos e documentos do Drop e das pesquisas: no próprio launcher (Flutuante e Siri original), sob a linha deles, ou num cartão flutuando sobre ele", 0, 0, 0, nullptr, CFG_OPTS(kOptDropPreview)},
+     L"Copies, and pictures, videos and documents of the Drop and of the searches: in the launcher itself (Floating and Original Siri), under their row, or in a card floating over it",
+     L"Cópias, e imagens, vídeos e documentos do Drop e das pesquisas: no próprio launcher (Flutuante e Siri original), sob a linha deles, ou num cartão flutuando sobre ele", 0, 0, 0, nullptr, CFG_OPTS(kOptDropPreview)},
     {2, kCfgChoice, L"clipboard.dropTrigger", L"How the Drop shelf opens", L"Como a prateleira Drop abre",
      L"Drag something to the top center of the screen, or shake it from side to side while dragging (the shelf opens under the mouse)",
      L"Arraste algo até o centro do topo da tela, ou sacuda de um lado para o outro enquanto arrasta (a prateleira abre sob o mouse)",
@@ -4887,11 +4946,11 @@ const CfgItem kCfgItems[] = {
      L"Clique com o botão direito num arquivo ou pasta encontrado → Abrir local do arquivo: o Explorador abre com ele já selecionado.", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgGroup, L"#h.g4", L"Clipboard and Drop", L"Área de transferência e Drop", nullptr, nullptr, 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgInfo, L"#h.13", L"13. Clipboard history", L"13. Histórico da área de transferência",
-     L"The Clipboard category keeps the texts and pictures you copy while the mod runs, in memory only (never saved to disk). Items that password managers mark as secret are skipped.\nClick an item to copy it again, or drag it out into any program. Delete, or right-click, removes it; right-click → Clear clipboard empties everything.\nSearch → Clipboard: Items kept and How long a copy stays.",
-     L"A categoria Área de transferência guarda os textos e imagens que você copia enquanto o mod roda, só na memória (nunca gravados no disco). Itens que gerenciadores de senha marcam como secretos ficam de fora.\nClique num item para copiá-lo de novo, ou arraste-o para qualquer programa. Delete, ou o clique direito, remove; clique direito → Limpar área de transferência esvazia tudo.\nPesquisa → Área de transferência: Itens guardados e Por quanto tempo uma cópia fica.", 0, 0, 0, nullptr, nullptr, 0},
+     L"The Clipboard category keeps the texts and pictures you copy while the mod runs, in memory only (never saved to disk). Items that password managers mark as secret are skipped.\nClick an item to copy it again, or drag it out into any program. Right-click → Preview shows the whole text or the larger picture (Preview with: a click does it instead). Delete, or right-click, removes it; right-click → Clear clipboard empties everything.\nSearch → Clipboard: Items kept and How long a copy stays.",
+     L"A categoria Área de transferência guarda os textos e imagens que você copia enquanto o mod roda, só na memória (nunca gravados no disco). Itens que gerenciadores de senha marcam como secretos ficam de fora.\nClique num item para copiá-lo de novo, ou arraste-o para qualquer programa. Clique direito → Pré-visualizar mostra o texto inteiro ou a imagem maior (Pré-visualizar com: um clique faz isso no lugar). Delete, ou o clique direito, remove; clique direito → Limpar área de transferência esvazia tudo.\nPesquisa → Área de transferência: Itens guardados e Por quanto tempo uma cópia fica.", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgInfo, L"#h.14", L"14. Drop shelf", L"14. Prateleira Drop",
-     L"Drag files, folders, text or a picture to the top center of the screen (or shake it while dragging, if chosen) and a shelf comes out: drop on the left part to keep it, on the right part to delete it (files go to the Recycle Bin).\nWith Mac OS 27 Finder Bar and its desktops dots in the center, drag onto the dots: the shelf opens under the bar.\nWhat you keep shows under Drop in the Clipboard category: drag it out again, click to open or copy, × removes.\nSearch → Drop shelf, How the Drop shelf opens, Drop shelf look (pill or notch), Drop shelf theme and its two colors.",
-     L"Arraste arquivos, pastas, texto ou uma imagem até o centro do topo da tela (ou sacuda enquanto arrasta, se escolhido) e uma prateleira aparece: solte na parte esquerda para guardar, na direita para apagar (arquivos vão para a Lixeira).\nCom o Mac OS 27 Finder Bar e a cápsula das áreas de trabalho no centro, arraste até a cápsula: a prateleira abre abaixo da barra.\nO que você guarda aparece em Drop, na categoria Área de transferência: arraste de novo, clique para abrir ou copiar, × remove.\nPesquisa → Prateleira Drop, Como a prateleira Drop abre, Formato da prateleira Drop (pílula ou notch), Tema da prateleira Drop e suas duas cores.", 0, 0, 0, nullptr, nullptr, 0},
+     L"Drag files, folders, text or a picture to the top center of the screen (or shake it while dragging, if chosen) and a shelf comes out: drop on the left part to keep it, on the right part to delete it (files go to the Recycle Bin).\nWith Mac OS 27 Finder Bar and its desktops dots in the center, drag onto the dots: the shelf opens under the bar.\nWhat you keep shows under Drop in the Clipboard category: drag it out again, click to open or copy, right-click → Preview to see it, × removes.\nSearch → Drop shelf, How the Drop shelf opens, Drop shelf look (pill or notch), Drop shelf theme and its two colors.",
+     L"Arraste arquivos, pastas, texto ou uma imagem até o centro do topo da tela (ou sacuda enquanto arrasta, se escolhido) e uma prateleira aparece: solte na parte esquerda para guardar, na direita para apagar (arquivos vão para a Lixeira).\nCom o Mac OS 27 Finder Bar e a cápsula das áreas de trabalho no centro, arraste até a cápsula: a prateleira abre abaixo da barra.\nO que você guarda aparece em Drop, na categoria Área de transferência: arraste de novo, clique para abrir ou copiar, clique direito → Pré-visualizar para ver, × remove.\nPesquisa → Prateleira Drop, Como a prateleira Drop abre, Formato da prateleira Drop (pílula ou notch), Tema da prateleira Drop e suas duas cores.", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgGroup, L"#h.g5", L"Voice", L"Voz", nullptr, nullptr, 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgInfo, L"#h.15", L"15. Turn the voice on", L"15. Ligar a voz",
      L"Search → Voice search puts a microphone at the end of the bar, in the place of the ⋯ button (from then on, right-click the microphone to reach the settings: it turns into a gear). Speech recognition chooses who writes what you say:\n• AI with your key (recommended): the mod records and an AI service of your choice writes it, any phrase.\n• Windows voice typing: Windows' own dictation (Win+H), with its own panel.",
@@ -5227,6 +5286,9 @@ const CfgDefault kCfgDefaults[] = {
     {L"files.preview", L"1"},
     {L"weatherCity", L""},
     {L"clipboard.dropPreview", L"inside"},
+    {L"clipboard.previewCopied", L"1"},
+    {L"clipboard.previewDrop", L"1"},
+    {L"clipboard.previewWith", L"menu"},
     {L"siri.powerButton", L"0"},
     {L"siri.powerButtonSide", L"right"},
     {L"siri.orbStyle", L"wave"},
@@ -5863,6 +5925,9 @@ void LoadSettings() {
     {
         std::wstring v = S(L"clipboard.dropPreview");
         s.dropPreview = v == L"floating" ? 1 : v == L"list" ? 2 : 0;
+        s.previewCopied = I(L"clipboard.previewCopied") != 0;
+        s.previewDrop = I(L"clipboard.previewDrop") != 0;
+        s.previewClick = S(L"clipboard.previewWith") == L"click";
     }
     s.siriPowerLeft = S(L"siri.powerButtonSide") == L"left";
     std::wstring firstRow = S(L"siri.firstRow");
@@ -6017,6 +6082,10 @@ bool IsClipImage(const std::wstring& t) { return !t.empty() && t[0] == kClipImag
 void CopyClipImage(const std::wstring& key);
 // Drop items in the Clipboard category: a key that starts with kDropMark (see "Drop" below)
 constexpr WCHAR kDropMark = L'\x02';
+// What a preview shows is a file's path, or (nothing on disk): a copied picture's key, or this mark and then a text
+constexpr WCHAR kPreviewTextMark = L'\x04';
+bool IsPreviewText(const std::wstring& path) { return !path.empty() && path[0] == kPreviewTextMark; }
+bool IsPreviewCopy(const std::wstring& path) { return IsPreviewText(path) || IsClipImage(path); }
 bool IsDropItem(const std::wstring& t) { return !t.empty() && t[0] == kDropMark; }
 void RemoveDropItem(const std::wstring& key);
 void ClearDrop();
@@ -6619,8 +6688,14 @@ bool PreviewDoubleClick() {
     return dbl;
 }
 void Close();
+void CopyText(const std::wstring& text);
 void OpenPreviewedFile(const std::wstring& path) {
     std::wstring p = path;   // (closing clears it)
+    if (IsPreviewCopy(p)) {   // a copy: back on the clipboard
+        if (IsPreviewText(p)) CopyText(p.substr(1)); else CopyClipImage(p);
+        Close();
+        return;
+    }
     Close();
     AllowSetForegroundWindow(ASFW_ANY);
     ShellExecuteW(nullptr, L"open", p.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
@@ -11291,7 +11366,7 @@ float PillBackdropLuma(const std::vector<UINT32>& px, int pw, int ph, const D2D1
 float g_pillFmtScale;
 // rt null: the launcher's own target; else another window's (the floating card, the document's button).
 // bright: what is under it is bright (a dark pill then)
-void DrawOpenPill(ID2D1DCRenderTarget* rt, ID2D1SolidColorBrush* br, const D2D1_RECT_F& r, float s, bool hot, bool bright) {
+void DrawOpenPill(ID2D1DCRenderTarget* rt, ID2D1SolidColorBrush* br, const D2D1_RECT_F& r, float s, bool hot, bool bright, bool copy = false) {
     if (r.right <= r.left) return;
     ID2D1RenderTarget* t = rt ? (ID2D1RenderTarget*)rt : (ID2D1RenderTarget*)g_target.Get();
     ID2D1SolidColorBrush* b = rt ? br : g_brush.Get();
@@ -11327,7 +11402,18 @@ void DrawOpenPill(ID2D1DCRenderTarget* rt, ID2D1SolidColorBrush* br, const D2D1_
     float u = s, ix = std::round(r.left + 14 * s), iy = std::round((r.top + r.bottom) / 2 - 6.5f * s), sw = 1.6f * s;
     ComPtr<ID2D1PathGeometry> box;
     ComPtr<ID2D1GeometrySink> sink;
-    if (SUCCEEDED(g_d2d->CreatePathGeometry(&box)) && SUCCEEDED(box->Open(&sink))) {
+    if (copy) {   // two sheets, one over the other
+        t->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(ix + 0.5f * u, iy + 3.5f * u, ix + 9 * u, iy + 13 * u), 2 * u, 2 * u), b, sw);
+        if (SUCCEEDED(g_d2d->CreatePathGeometry(&box)) && SUCCEEDED(box->Open(&sink))) {
+            sink->BeginFigure(D2D1::Point2F(ix + 3.5f * u, iy + 0.5f * u), D2D1_FIGURE_BEGIN_HOLLOW);
+            sink->AddLine(D2D1::Point2F(ix + 10 * u, iy + 0.5f * u));
+            sink->AddArc(D2D1::ArcSegment(D2D1::Point2F(ix + 12 * u, iy + 2.5f * u), D2D1::SizeF(2 * u, 2 * u), 0, D2D1_SWEEP_DIRECTION_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
+            sink->AddLine(D2D1::Point2F(ix + 12 * u, iy + 10 * u));
+            sink->EndFigure(D2D1_FIGURE_END_OPEN);
+            sink->Close();
+            t->DrawGeometry(box.Get(), b, sw, g_pillStroke.Get());
+        }
+    } else if (SUCCEEDED(g_d2d->CreatePathGeometry(&box)) && SUCCEEDED(box->Open(&sink))) {
         sink->BeginFigure(D2D1::Point2F(ix + 5.5f * u, iy + 1.5f * u), D2D1_FIGURE_BEGIN_HOLLOW);
         sink->AddLine(D2D1::Point2F(ix + 2.5f * u, iy + 1.5f * u));
         sink->AddArc(D2D1::ArcSegment(D2D1::Point2F(ix + 0.5f * u, iy + 3.5f * u), D2D1::SizeF(2 * u, 2 * u), 0, D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
@@ -11347,7 +11433,7 @@ void DrawOpenPill(ID2D1DCRenderTarget* rt, ID2D1SolidColorBrush* br, const D2D1_
         sink->Close();
         t->DrawGeometry(box.Get(), b, sw, g_pillStroke.Get());
     }
-    PCWSTR label = CfgT(L"Open", L"Abrir");
+    PCWSTR label = copy ? CfgT(L"Copy", L"Copiar") : CfgT(L"Open", L"Abrir");
     if (g_pillTextFmt) {
         D2D1_TEXT_ANTIALIAS_MODE keep = t->GetTextAntialiasMode();
         t->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);   // (clean edges on a see-through window)
@@ -14011,7 +14097,7 @@ void DrawMainGrid(const Layout& L, const std::vector<int>& items, float scroll, 
                 D2D1_RECT_F pr = OpenPillRect(pic, s);
                 if (pr.bottom <= L.viewBottom && pr.top >= L.viewTop) {
                     float luma = g_rowIsVideo ? PillBackdropLuma(g_vid.pixels, g_vid.dw, g_vid.dh, pic, pr) : PillBackdropLuma(g_rxPixels, g_rxW, g_rxH, pic, pr);
-                    DrawOpenPill(nullptr, nullptr, pr, s, g_rowPillHot, luma > 0.55f);
+                    DrawOpenPill(nullptr, nullptr, pr, s, g_rowPillHot, luma > 0.55f, IsPreviewCopy(g_rowExpandPath));
                     g_rowPillRect = pr;
                 }
             }
@@ -16212,7 +16298,7 @@ int WidgetHit(float x, float y) {
     const D2D1_RECT_F& r = g_layout.search;
     float s = g_layout.scale;
     if (!(g_wg.kind == 1 && WeatherShort()) && InRect(WidgetButton(r, false, s), x, y)) return 1;
-    if (g_wg.kind >= 2 && InRect(WidgetButton(r, true, s), x, y)) return 2;
+    if (g_wg.kind >= 2 && !IsPreviewCopy(g_wg.path) && InRect(WidgetButton(r, true, s), x, y)) return 2;
     if (g_wg.kind >= 2 && !(g_wg.kind == 3 && g_vid.doc) && InRect(OpenPillRect(WidgetPicture(r, s), s), x, y)) return 6;   // "Open"
     if (g_wg.kind == 3 && InRect(VideoMuteRect(WidgetPicture(r, s), s), x, y)) return 5;   // the sound
     if (g_wg.kind >= 2 && InRect(WidgetPicture(r, s), x, y)) return 3;
@@ -17154,7 +17240,7 @@ void DrawSiriWidget(const Layout& L) {
     g_target->PushLayer(D2D1::LayerParameters(D2D1::InfiniteRect(), clip.Get(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), a), nullptr);
     if (g_wg.kind == 4) { DrawChat(r, s, hover); g_target->PopLayer(); return; }   // a conversation
     // The X (and, for a picture, open in its app)
-    for (int i = 0; i < (g_wg.kind >= 2 ? 2 : WeatherShort() ? 0 : 1); i++) {
+    for (int i = 0; i < (g_wg.kind >= 2 ? (IsPreviewCopy(g_wg.path) ? 1 : 2) : WeatherShort() ? 0 : 1); i++) {
         D2D1_RECT_F b = WidgetButton(r, i == 1, s);
         D2D1_POINT_2F c = D2D1::Point2F((b.left + b.right) / 2, (b.top + b.bottom) / 2);
         bool hot = hover == i + 1;
@@ -17193,7 +17279,7 @@ void DrawSiriWidget(const Layout& L) {
             if (!(g_wg.kind == 3 && g_vid.doc)) {
                 D2D1_RECT_F pr = OpenPillRect(pic, s);
                 float luma = g_wg.kind == 3 ? PillBackdropLuma(g_vid.pixels, g_vid.dw, g_vid.dh, pic, pr) : PillBackdropLuma(g_wg.pixels, g_wg.pw, g_wg.ph, pic, pr);
-                DrawOpenPill(nullptr, nullptr, pr, s, hover == 6, luma > 0.55f);
+                DrawOpenPill(nullptr, nullptr, pr, s, hover == 6, luma > 0.55f, IsPreviewCopy(g_wg.path));
             }
             g_target->PopLayer();
         }
@@ -19250,6 +19336,8 @@ bool StartQuickStatus(const std::wstring& target) {
 
 void SetSiriTab(int tab);
 bool g_launchByClick;   // the item was clicked (not Enter, not Ctrl+digit)
+bool PreviewClipItem(const std::wstring& item);
+std::wstring ClipPreviewPath(const std::wstring& key);
 bool PreviewFile(const std::wstring& key, const std::wstring& path);
 void LaunchApp(int item) {
     if (item < 0) return;
@@ -19264,6 +19352,7 @@ void LaunchApp(int item) {
     if (!ap) return;
     if (ap->kind == 6 && ap->target == L"#phoneclear") { ClearPhoneNotifs(L""); return; }   // Phone: "Clear all"
     if (ap->kind == 6) { if (!ap->target.empty()) SetSiriTab(_wtoi(ap->target.c_str())); return; }   // "Show all"
+    if (ap->kind == 2 && g_launchByClick && g_settings.previewClick && PreviewClipItem(ap->target)) return;   // (chosen: a click previews)
     if (ap->kind == 2 && IsDropItem(ap->target)) { OpenDropItem(ap->target); return; }   // the Drop: a file opens, a text is copied
     if (ap->kind == 2 && IsClipImage(ap->target)) { CopyClipImage(ap->target); Close(); return; }   // a copied picture
     if (ap->kind == 2 || ap->kind == 7) { CopyText(ap->target); Close(); return; }   // a copy, or the calculator's result
@@ -20052,10 +20141,6 @@ void OpenDropItem(const std::wstring& key) {
     if (!d) return;
     std::wstring value = d->value;
     if (d->type == 1) { CopyText(value); Close(); return; }
-    // A picture, a video or a document with a thumbnail: previewed (in the card, under its row, or floating)
-    if (GetFileAttributesW(value.c_str()) != INVALID_FILE_ATTRIBUTES && !(GetFileAttributesW(value.c_str()) & FILE_ATTRIBUTE_DIRECTORY) &&
-        PreviewFile(key, value))
-        return;
     Close();
     AllowSetForegroundWindow(ASFW_ANY);
     ShellExecuteW(nullptr, L"open", value.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
@@ -21300,11 +21385,69 @@ void Free() {
 }
 }  // namespace pdfpage
 
+// A copied text, drawn as a page (its colors follow the theme; as tall as the text, up to the room there is), into g_pv
+float g_pvTextScroll, g_pvTextScrollMax;   // a text longer than its page: how far it is scrolled, and how far it can
+bool LoadPreviewText(const std::wstring& whole, float s, float maxW, float maxH) {
+    if (!g_dwrite) return false;
+    size_t from = whole.find_first_not_of(L"\r\n");
+    if (from == std::wstring::npos) return false;
+    std::wstring text = whole.substr(from, 20000);
+    while (!text.empty() && iswspace(text.back())) text.pop_back();
+    if (text.empty()) return false;
+    const float pad = 16 * s, head = 52 * s;   // (head: the Copy pill's room)
+    float w = std::round(std::max(80 * s, maxW)), room = std::max(100 * s, std::min(maxH, 460 * s));
+    ComPtr<IDWriteTextFormat> f;
+    ComPtr<IDWriteTextLayout> layout;
+    if (FAILED(g_dwrite->CreateTextFormat(L"Segoe UI Variable Text", nullptr, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, 13.5f * s, L"", &f))) return false;
+    f->SetWordWrapping(DWRITE_WORD_WRAPPING_EMERGENCY_BREAK);   // (a long link breaks too)
+    if (FAILED(g_dwrite->CreateTextLayout(text.c_str(), (UINT32)text.size(), f.Get(), std::max(10.0f, w - 2 * pad), 100000.0f, &layout))) return false;
+    DWRITE_TEXT_METRICS tm{};
+    layout->GetMetrics(&tm);
+    float h = std::round(std::min(room, head + tm.height + pad)), shown = h - head;
+    g_pvTextScrollMax = std::max(0.0f, tm.height + pad - shown);
+    g_pvTextScroll = std::clamp(g_pvTextScroll, 0.0f, g_pvTextScrollMax);
+    DropSurface surf;
+    if (!EnsureSurfaceFor(surf, (int)w, (int)h)) return false;
+    ID2D1DCRenderTarget* rt = surf.rt.Get();
+    ID2D1SolidColorBrush* br = surf.brush.Get();
+    const bool dark = g_settings.darkText;
+    auto ink = [&](float a) { br->SetColor(dark ? D2D1::ColorF(0.07f, 0.07f, 0.09f, a) : D2D1::ColorF(1, 1, 1, a)); return br; };
+    rt->BeginDraw();
+    rt->Clear(dark ? D2D1::ColorF(1, 1, 1, 0.62f) : D2D1::ColorF(1, 1, 1, 0.08f));
+    rt->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);   // (see-through)
+    rt->PushAxisAlignedClip(D2D1::RectF(0, head, w, h), D2D1_ANTIALIAS_MODE_ALIASED);
+    rt->DrawTextLayout(D2D1::Point2F(pad, head - g_pvTextScroll), layout.Get(), ink(0.94f), D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT);
+    if (g_pvTextScrollMax > 1) {   // where one is in it
+        float track = shown - 12 * s, bar = std::max(24 * s, track * shown / (shown + g_pvTextScrollMax)), y = head + (track - bar) * g_pvTextScroll / g_pvTextScrollMax;
+        rt->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(w - 7 * s, y, w - 4 * s, y + bar), 1.5f * s, 1.5f * s), ink(0.35f));
+    }
+    rt->PopAxisAlignedClip();
+    HRESULT hr = rt->EndDraw();
+    GdiFlush();
+    DIBSECTION d{};
+    bool ok = SUCCEEDED(hr) && GetObjectW(surf.bmp, sizeof(d), &d) && d.dsBm.bmBits;
+    if (ok) {
+        g_pv.pixels.assign((UINT32*)d.dsBm.bmBits, (UINT32*)d.dsBm.bmBits + (size_t)surf.w * surf.h);
+        g_pv.pw = surf.w; g_pv.ph = surf.h;
+        wchar_t info[64];
+        swprintf(info, 64, Tr(L"%d characters"), (int)whole.size());
+        g_pv.info = info;
+    }
+    FreeSurfaceFor(surf);
+    return ok;
+}
+std::wstring PreviewTitle(const std::wstring& path) {
+    if (IsPreviewText(path)) return CfgT(L"Copied text", L"Texto copiado");
+    if (IsClipImage(path)) return CfgT(L"Copied picture", L"Imagem copiada");
+    return PathFindFileNameW(path.c_str());
+}
 bool IsCloudOnly(const std::wstring& path);
 bool LoadPreviewPicture(const std::wstring& path, const ClipImage* mem, float s, float maxW = -1, float maxH = -1) {
     g_pv.pixels.clear(); g_pv.pw = g_pv.ph = 0;
     if (maxW < 0) maxW = 440 * s;
     if (maxH < 0) maxH = 400 * s;
+    if (IsPreviewText(path)) return LoadPreviewText(path.substr(1), s, maxW, maxH);
+    if (!mem && IsClipImage(path) && !(mem = FindClipImage(path))) return false;   // (it left the history)
     ComPtr<IWICImagingFactory> wic;
     if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&wic)))) return false;
     ComPtr<IWICBitmapSource> source;
@@ -21381,6 +21524,7 @@ bool LoadPreviewPicture(const std::wstring& path, const ClipImage* mem, float s,
         if (kb >= 1024) swprintf(info, 96, L"%ls   \u00B7   %.1f MB", ext.c_str(), kb / 1024);
         else swprintf(info, 96, L"%ls   \u00B7   %.0f KB", ext.c_str(), std::max(1.0, kb));
     }
+    if (mem) swprintf(info, 96, L"%u \u00D7 %u", w, h);
     g_pv.info = info;
     if (cloud) g_pv.info = std::wstring(CfgT(L"In the cloud", L"Na nuvem")) + L"   \u00B7   " + g_pv.info;
     return true;
@@ -21431,7 +21575,7 @@ void DrawPreview() {
     // The two round buttons of the header (X on the left, open on the right), and the name between them
     float bd = 26 * s, by = card.top + (g.head - bd) / 2;
     D2D1_RECT_F xr = D2D1::RectF(card.left + 12 * s, by, card.left + 12 * s + bd, by + bd), orr = D2D1::RectF(card.right - 12 * s - bd, by, card.right - 12 * s, by + bd);
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < (IsPreviewCopy(g_pv.path) ? 1 : 2); i++) {
         const D2D1_RECT_F& b = i ? orr : xr;
         bool hot = g_pv.hover == (i ? 2 : 1);
         D2D1_ELLIPSE el = D2D1::Ellipse(D2D1::Point2F((b.left + b.right) / 2, (b.top + b.bottom) / 2), bd / 2, bd / 2);
@@ -21470,7 +21614,7 @@ void DrawPreview() {
             if (g_pv.hover == 3) rt->FillRectangle(pic, (br->SetColor(D2D1::ColorF(1, 1, 1, 0.06f)), br));
             {
                 D2D1_RECT_F pr = OpenPillRect(pic, s);
-                DrawOpenPill(rt, br, pr, s, g_pv.hover == 5, PillBackdropLuma(g_pv.pixels, g_pv.pw, g_pv.ph, pic, pr) > 0.55f);
+                DrawOpenPill(rt, br, pr, s, g_pv.hover == 5, PillBackdropLuma(g_pv.pixels, g_pv.pw, g_pv.ph, pic, pr) > 0.55f, IsPreviewCopy(g_pv.path));
             }
             rt->PopLayer();
             rt->DrawRoundedRectangle(D2D1::RoundedRect(pic, 14 * s, 14 * s), (br->SetColor(D2D1::ColorF(1, 1, 1, 0.12f)), br), 1.0f * s);
@@ -21493,7 +21637,7 @@ int PreviewHit(POINT client) {
     D2D1_RECT_F card = D2D1::RectF(g.margin, g.margin, g.margin + g.cardW, g.margin + g.cardH);
     float bd = 26 * s, by = card.top + (g.head - bd) / 2;
     if (InRect(D2D1::RectF(card.left + 8 * s, by - 4 * s, card.left + 16 * s + bd, by + bd + 4 * s), x, y)) return 1;
-    if (InRect(D2D1::RectF(card.right - 16 * s - bd, by - 4 * s, card.right - 8 * s, by + bd + 4 * s), x, y)) return 2;
+    if (!IsPreviewCopy(g_pv.path) && InRect(D2D1::RectF(card.right - 16 * s - bd, by - 4 * s, card.right - 8 * s, by + bd + 4 * s), x, y)) return 2;
     float ix = (card.left + card.right - g_pv.pw) / 2, iy = card.top + g.head;
     if (!(g_pv.video && g_vid.doc) && InRect(OpenPillRect(D2D1::RectF(ix, iy, ix + g_pv.pw, iy + g_pv.ph), s), x, y)) return 5;   // "Open"
     if (g_pv.video && InRect(VideoMuteRect(D2D1::RectF(ix, iy, ix + g_pv.pw, iy + g_pv.ph), s), x, y)) return 4;   // the sound
@@ -21520,10 +21664,9 @@ void OpenPreviewInApp() {
     std::wstring path = g_pv.path;
     if (path.empty()) return;
     ClosePreview(true);
-    Close();
-    AllowSetForegroundWindow(ASFW_ANY);
-    ShellExecuteW(nullptr, L"open", path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+    OpenPreviewedFile(path);
 }
+bool ScrollPreviewText(float notches);
 LRESULT CALLBACK PreviewWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_TIMER:
@@ -21549,6 +21692,7 @@ LRESULT CALLBACK PreviewWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             return 0;
         }
         case WM_MOUSELEAVE: if (g_pv.hover) { g_pv.hover = 0; DrawPreview(); } return 0;
+        case WM_MOUSEWHEEL: ScrollPreviewText((float)GET_WHEEL_DELTA_WPARAM(wParam) / WHEEL_DELTA); return 0;
         case WM_LBUTTONUP: {
             int h = PreviewHit(POINT{GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)});
             if (h == 1) ClosePreview();
@@ -21581,13 +21725,13 @@ bool ShowPreview(const std::wstring& path, const ClipImage* mem) {
     }
     float s = PreviewGeometry().s;
     if (g_pv.video) { g_pv.video = false; VideoClose(); }
-    if (!mem && IsVideoFile(path) && !IsCloudOnly(path)) {   // a video: plays in the card
+    if (!mem && !IsPreviewCopy(path) && IsVideoFile(path) && !IsCloudOnly(path)) {   // a video: plays in the card
         if (!VideoOpen(path, 440 * s, 400 * s)) return false;
         g_pv.video = true; g_pv.pixels.clear(); g_pv.pw = g_vid.dw; g_pv.ph = g_vid.dh; g_pv.info = VideoInfo();
     } else if (!LoadPreviewPicture(path, mem, s)) return false;
     g_pvBitmap.Reset(); FreeSurfaceFor(g_pvSurf);
     g_pv.path = path;
-    g_pv.title = mem ? std::wstring(CfgT(L"Picture", L"Imagem")) : std::wstring(PathFindFileNameW(path.c_str()));
+    g_pv.title = PreviewTitle(path);
     g_pv.open = true; g_pv.t = 0; g_pv.hover = 0;
     DrawPreview();
     SetWindowPos(g_preview, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
@@ -22148,7 +22292,7 @@ bool ToggleRowVideo(const std::wstring& key, const std::wstring& path) {
 // A file previewed (a picture, a video, or a document's thumbnail), in the way chosen; false: no preview for it
 bool IsCloudOnly(const std::wstring& path);
 bool PreviewFile(const std::wstring& key, const std::wstring& path) {
-    bool video = IsVideoFile(path) && !IsCloudOnly(path);   // (in the cloud only: its picture, not played, see LoadPreviewPicture)
+    bool video = !IsPreviewCopy(path) && IsVideoFile(path) && !IsCloudOnly(path);   // (in the cloud only: its picture, not played, see LoadPreviewPicture)
 
     int mode = g_settings.dropPreview;
     if (mode == 2 && !g_layout.list) mode = 0;   // (the files shown as a grid: in a card)
@@ -22221,6 +22365,59 @@ bool ToggleRowPicture(const std::wstring& key, const std::wstring& path) {
     StartFrames();
     return true;
 }
+// The wheel over a text longer than its page
+bool ScrollPreviewText(float notches) {
+    bool card = g_wg.active && g_wg.kind == 2 && g_wg.phase == 1 && IsPreviewText(g_wg.path);
+    if (!card && !(PreviewShown() && !g_pv.video && IsPreviewText(g_pv.path))) return false;
+    float before = g_pvTextScroll, s = card ? g_layout.scale : PreviewGeometry().s;
+    g_pvTextScroll = std::clamp(before - notches * 60 * s, 0.0f, g_pvTextScrollMax);
+    if (g_pvTextScroll == before) return true;
+    if (!card) {
+        if (LoadPreviewPicture(g_pv.path, nullptr, s)) { g_pvBitmap.Reset(); DrawPreview(); }
+        return true;
+    }
+    float maxW = std::min(std::round(g_settings.siriPillW * s), 560 * s) - 28 * s, maxH = g_layout.height - g_layout.search.top - kWgHead * s - 40 * s - 34 * s;
+    if (LoadPreviewPicture(g_wg.path, nullptr, s, maxW, maxH)) {
+        g_wg.pixels = std::move(g_pv.pixels); g_wg.pw = g_pv.pw; g_wg.ph = g_pv.ph;
+        g_wgBitmap.Reset();
+        StartFrames();
+    }
+    return true;
+}
+// The same for a text opened under its own row (the mouse on it); at its end the wheel goes on with the list
+bool ScrollRowText(float notches, float x, float y) {
+    if (!g_rowExpandOpen || g_rowIsVideo || g_rowExpandIdx < 0 || !g_layout.list || g_rowExpandAnim < 0.9f || !IsPreviewText(g_rowExpandPath)) return false;
+    const Layout& L = g_layout;
+    float s = L.scale;
+    Cell c = CellAtIn(L, g_scroll, g_rowExpandIdx);
+    float left = std::round((c.highlight.left + c.highlight.right - g_rxW) / 2), top = c.highlight.bottom + L.cellPad * 2 + 2 * s;
+    if (!InRect(D2D1::RectF(left, std::max(top, L.viewTop), left + g_rxW, std::min(top + g_rxH, L.viewBottom)), x, y)) return false;
+    float to = std::clamp(g_pvTextScroll - notches * 60 * s, 0.0f, g_pvTextScrollMax);
+    if (to == g_pvTextScroll) return false;
+    g_pvTextScroll = to;
+    if (LoadPreviewPicture(g_rowExpandPath, nullptr, s, std::max(80 * s, L.cellWidth - 24 * s), 300 * s)) {
+        g_rxPixels = std::move(g_pv.pixels); g_rxW = g_pv.pw; g_rxH = g_pv.ph;
+        g_rxBitmap.Reset();
+        StartFrames();
+    }
+    return true;
+}
+// A row of the Clipboard category previewed: a copy of the history, or something of the Drop. What it would show
+// (empty: its preview is turned off, or it has none)
+std::wstring ClipPreviewPath(const std::wstring& key) {
+    if (!IsDropItem(key)) return !g_settings.previewCopied || key.empty() ? std::wstring() : IsClipImage(key) ? key : std::wstring(1, kPreviewTextMark) + key;
+    DropItem* d = g_settings.previewDrop ? FindDropItem(key) : nullptr;
+    if (!d) return {};
+    if (d->type == 1) return std::wstring(1, kPreviewTextMark) + d->value;
+    DWORD attr = GetFileAttributesW(d->value.c_str());
+    return attr == INVALID_FILE_ATTRIBUTES || (attr & FILE_ATTRIBUTE_DIRECTORY) ? std::wstring() : d->value;
+}
+bool PreviewClipItem(const std::wstring& item) {
+    std::wstring key = item, path = ClipPreviewPath(key);   // (copies: the list can be made again meanwhile)
+    if (path.empty()) return false;
+    g_pvTextScroll = 0;
+    return PreviewFile(key, path);
+}
 // A picture of the Drop shown inside the launcher (as large as the launcher's window allows)
 bool StartPictureWidget(const std::wstring& path) {
     if (!g_settings.siri || !g_shown || g_closing) return false;
@@ -22232,7 +22429,7 @@ bool StartPictureWidget(const std::wstring& path) {
     SiriWidget w;
     w.active = true; w.kind = 2; w.phase = 1;
     w.from = L.search; w.morphAt = Now();
-    w.path = path; w.title = PathFindFileNameW(path.c_str()); w.info = g_pv.info;
+    w.path = path; w.title = PreviewTitle(path); w.info = g_pv.info;
     w.pixels = std::move(g_pv.pixels); w.pw = g_pv.pw; w.ph = g_pv.ph;
     g_wg = w;
     g_wgBitmap.Reset();
@@ -23618,6 +23815,9 @@ void ExecuteMenu(int id) {
             if (histIdx >= 0 && histIdx < (int)g_layoutItems.size())
                 RemoveClipItem(g_menuClipText);
             break;
+        case kMenuClipPreview:
+            if (!PreviewClipItem(g_menuClipText)) MessageBeep(MB_OK);   // (a file with nothing to show)
+            break;
         case kMenuClipClear:
             ClearClipboardAll();
             break;
@@ -24598,10 +24798,12 @@ std::wstring CfgLockReason(const CfgItem& it) {
         CfgNow(L"voiceAiProvider") != L"custom")
         return note(L"Your AI service has no Portuguese voice: the Windows voice speaks (Gemini or OpenAI have one)",
                     L"Seu serviço de IA não tem voz em português: a voz do Windows fala (Gemini ou OpenAI têm)");
-    if ((k == L"clipboard.dropStyle" || k == L"clipboard.dropPreview" || k == L"clipboard.dropTrigger" || k == L"clipboard.dropTheme" || k == L"clipboard.dropKeepColor" || k == L"clipboard.dropDeleteColor") && CfgNowOn(L"clipboard.enabled") &&
+    if ((k == L"clipboard.dropStyle" || k == L"clipboard.previewDrop" || k == L"clipboard.dropTrigger" || k == L"clipboard.dropTheme" || k == L"clipboard.dropKeepColor" || k == L"clipboard.dropDeleteColor") && CfgNowOn(L"clipboard.enabled") &&
         !CfgNowOn(L"clipboard.drop"))
         return note(L"Turn on the Drop shelf first", L"Ative a prateleira Drop primeiro");
-    if ((k == L"clipboard.size" || k == L"clipboard.keep" || k == L"clipboard.drop" || k == L"clipboard.dropStyle" || k == L"clipboard.dropPreview" || k == L"clipboard.dropTrigger" || k == L"clipboard.dropTheme" ||
+    if (k == L"clipboard.previewWith" && CfgNowOn(L"clipboard.enabled") && !CfgNowOn(L"clipboard.previewCopied") && !(CfgNowOn(L"clipboard.previewDrop") && CfgNowOn(L"clipboard.drop")))
+        return note(L"Turn on one of the previews above first", L"Ative uma das pré-visualizações acima primeiro");
+    if ((k == L"clipboard.previewCopied" || k == L"clipboard.previewDrop" || k == L"clipboard.previewWith" || k == L"clipboard.size" || k == L"clipboard.keep" || k == L"clipboard.drop" || k == L"clipboard.dropStyle" || k == L"clipboard.dropPreview" || k == L"clipboard.dropTrigger" || k == L"clipboard.dropTheme" ||
          k == L"clipboard.dropKeepColor" || k == L"clipboard.dropDeleteColor") && !CfgNowOn(L"clipboard.enabled"))
         return note(L"Turn on the Clipboard category first", L"Ative a categoria Área de transferência primeiro");
     return {};
@@ -25139,6 +25341,7 @@ bool L_SearchReady() { const D2D1_RECT_F& r = g_layout.search; return r.right - 
 bool MoreShown() {
     if (!g_shown || g_closing || g_cfg.active || g_openFolderIndex >= 0 || !g_query.empty() || Picking()) return false;
     if (VoiceShown()) return false;   // the microphone takes its place (right-click it for the settings)
+    if (g_wg.active || g_qs.active) return false;   // (the bar is a card now, or a status: a button as tall as it would be huge)
     if (g_settings.siri) return g_pillIntro >= 1.0f && !g_siriClosingPill;
     return g_appear >= 1.0f && L_SearchReady();   // Window / Fullscreen: once the window is open
 }
@@ -28260,10 +28463,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
                 else if (hit == 3 && g_wg.kind == 3 && !g_vid.doc) VideoTogglePause();
                 else if (hit == 3 && !PreviewDoubleClick()) {}   // (a look: a double click opens it)
                 else if (hit == 2 || hit == 3 || hit == 6) {
-                    std::wstring path = g_wg.path;
-                    Close();
-                    AllowSetForegroundWindow(ASFW_ANY);
-                    ShellExecuteW(nullptr, L"open", path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+                    OpenPreviewedFile(g_wg.path);   // (a copy: copied again)
                 }
                 return 0;
             }
@@ -28547,7 +28747,9 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
                 App* a = idx >= 0 ? ResolveApp(g_layoutItems[idx]) : nullptr;
                 g_menu.open = false; g_menu.folder = g_menu.appIdx = g_menu.folderApp = -1;
                 std::vector<MenuItem> clip;
-                if (a && a->kind == 2) { g_menu.appIdx = idx; g_menuClipText = a->target; clip.push_back({Tr(L"Remove this item"), kMenuClipRemove}); clip.push_back({L"", 0, true}); }
+                if (a && a->kind == 2) { g_menu.appIdx = idx; g_menuClipText = a->target;
+                    if (!ClipPreviewPath(a->target).empty()) clip.push_back({CfgT(L"Preview", L"Pré-visualizar"), kMenuClipPreview});
+                    clip.push_back({Tr(L"Remove this item"), kMenuClipRemove}); clip.push_back({L"", 0, true}); }
                 if (g_settings.dropEnabled && !g_dropItems.empty()) clip.push_back({CfgT(L"Clear the Drop", L"Limpar o Drop"), kMenuDropClear, false, true});
                 if (!g_clipHistory.empty()) clip.push_back({Tr(L"Clear clipboard"), kMenuClipClear, false, true});
                 OpenMenu((float)x, (float)y, std::move(clip));
@@ -28718,6 +28920,12 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         case WM_MOUSEWHEEL:
         case WM_MOUSEHWHEEL: {
             if (g_menu.open || g_closing) return 0;
+            if (msg == WM_MOUSEWHEEL && g_wg.active && ScrollPreviewText((float)GET_WHEEL_DELTA_WPARAM(wParam) / WHEEL_DELTA)) return 0;   // a long text
+            if (msg == WM_MOUSEWHEEL && !g_wg.active && g_rowExpandOpen) {
+                POINT p{GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
+                ScreenToClient(hwnd, &p);
+                if (ScrollRowText((float)GET_WHEEL_DELTA_WPARAM(wParam) / WHEEL_DELTA, (float)p.x, (float)p.y)) return 0;
+            }
             if (ChatIsOpen()) { if (msg == WM_MOUSEWHEEL && g_wg.phase == 1) ChatWheel((float)GET_WHEEL_DELTA_WPARAM(wParam) / WHEEL_DELTA); return 0; }
             if (g_settings.siri && g_siriTab == 0 && ChipsOverflow()) {
                 POINT p{GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
