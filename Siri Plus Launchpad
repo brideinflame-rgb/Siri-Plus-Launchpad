@@ -169,7 +169,7 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 - Pictures show their thumbnail and size in the list.
 - Click an item to copy it again, or **drag it out** of the launcher and drop it where you want it: text goes in as text; a picture goes in as a picture (Paint, Word, chats) or as a PNG file (a folder, the desktop, a browser upload). Floating and Original Siri leave the rest of the screen free for this; Window and Fullscreen cover it.
 - Turning the category off also stops monitoring and clears the history.
-- **Drop shelf** (off by default, *Search → Clipboard → Drop shelf*): drag files, folders, text or a picture from any program to the **top center of the screen** (or **shake** it from side to side while dragging, if chosen in *How the Drop shelf opens*: then the shelf opens right under the mouse) and a shelf comes out of the top edge, as a floating **pill** (default) or a **notch** (*Drop shelf look*), drawn with the Siri's theme (glass with live blur, backlight, chrome edge) or a theme of its own (*Drop shelf theme*), with the colors you pick for each part (green and red by default). Its **left part keeps** what you drop; its **right part deletes** it: files go to the **Recycle Bin** (with Windows' own confirmation, if it's on), and a row dragged out of the launcher just leaves its list. It shows up at the top of the Clipboard category under **Drop**: drag it out again into any program, click a picture (or a video: it plays, with its sound; a click on it pauses, its speaker button mutes it) to see it larger in a card under the bar (its X closes it; the other button, or a click on the picture, opens it in its app), another file to open it, a text to copy it, **×** removes it, right-click → **Clear the Drop**. Files are kept **where they are** (nothing is copied or moved; one that is deleted or moved leaves the Drop); texts and pictures are kept by the mod, pictures as PNG files in your user's folder. The Drop is remembered after restarting. The strip at the top only takes drags while a mouse button is held, so clicks there reach the window under it.
+- **Drop shelf** (off by default, *Search → Clipboard → Drop shelf*): drag files, folders, text or a picture from any program to the **top center of the screen** (or **shake** it from side to side while dragging, if chosen in *How the Drop shelf opens*: then the shelf opens right under the mouse) and a shelf comes out of the top edge, as a floating **pill** (default) or a **notch** (*Drop shelf look*), drawn with the Siri's theme (glass with live blur, backlight, chrome edge) or a theme of its own (*Drop shelf theme*), with the colors you pick for each part (green and red by default). Its **left part keeps** what you drop; its **right part deletes** it: files go to the **Recycle Bin** (with Windows' own confirmation, if it's on), and a row dragged out of the launcher just leaves its list. It shows up at the top of the Clipboard category under **Drop**: drag it out again into any program, click a picture (or a video: it plays, with its sound; a click on it pauses, its speaker button mutes it) to see it larger in a card under the bar (its X closes it; the other button, or a click on the picture, opens it in its app), another file to open it, a text to copy it, **×** removes it, right-click → **Clear the Drop**. Files are kept **where they are** (nothing is copied or moved; one that is deleted or moved leaves the Drop); texts and pictures are kept by the mod, pictures as PNG files in your user's folder. The Drop is remembered after restarting. The strip at the top only takes drags while a mouse button is held, so clicks there reach the window under it. With **Mac OS 27 Finder Bar** and its desktops dots in the center of the bar, drag onto **the dots** instead: the shelf comes out of them and opens right under the bar (dropping on the dots themselves keeps it).
 
 ## Apps and icons
 - **Search** apps by typing.
@@ -4890,8 +4890,8 @@ const CfgItem kCfgItems[] = {
      L"The Clipboard category keeps the texts and pictures you copy while the mod runs, in memory only (never saved to disk). Items that password managers mark as secret are skipped.\nClick an item to copy it again, or drag it out into any program. Delete, or right-click, removes it; right-click → Clear clipboard empties everything.\nSearch → Clipboard: Items kept and How long a copy stays.",
      L"A categoria Área de transferência guarda os textos e imagens que você copia enquanto o mod roda, só na memória (nunca gravados no disco). Itens que gerenciadores de senha marcam como secretos ficam de fora.\nClique num item para copiá-lo de novo, ou arraste-o para qualquer programa. Delete, ou o clique direito, remove; clique direito → Limpar área de transferência esvazia tudo.\nPesquisa → Área de transferência: Itens guardados e Por quanto tempo uma cópia fica.", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgInfo, L"#h.14", L"14. Drop shelf", L"14. Prateleira Drop",
-     L"Drag files, folders, text or a picture to the top center of the screen (or shake it while dragging, if chosen) and a shelf comes out: drop on the left part to keep it, on the right part to delete it (files go to the Recycle Bin).\nWhat you keep shows under Drop in the Clipboard category: drag it out again, click to open or copy, × removes.\nSearch → Drop shelf, How the Drop shelf opens, Drop shelf look (pill or notch), Drop shelf theme and its two colors.",
-     L"Arraste arquivos, pastas, texto ou uma imagem até o centro do topo da tela (ou sacuda enquanto arrasta, se escolhido) e uma prateleira aparece: solte na parte esquerda para guardar, na direita para apagar (arquivos vão para a Lixeira).\nO que você guarda aparece em Drop, na categoria Área de transferência: arraste de novo, clique para abrir ou copiar, × remove.\nPesquisa → Prateleira Drop, Como a prateleira Drop abre, Formato da prateleira Drop (pílula ou notch), Tema da prateleira Drop e suas duas cores.", 0, 0, 0, nullptr, nullptr, 0},
+     L"Drag files, folders, text or a picture to the top center of the screen (or shake it while dragging, if chosen) and a shelf comes out: drop on the left part to keep it, on the right part to delete it (files go to the Recycle Bin).\nWith Mac OS 27 Finder Bar and its desktops dots in the center, drag onto the dots: the shelf opens under the bar.\nWhat you keep shows under Drop in the Clipboard category: drag it out again, click to open or copy, × removes.\nSearch → Drop shelf, How the Drop shelf opens, Drop shelf look (pill or notch), Drop shelf theme and its two colors.",
+     L"Arraste arquivos, pastas, texto ou uma imagem até o centro do topo da tela (ou sacuda enquanto arrasta, se escolhido) e uma prateleira aparece: solte na parte esquerda para guardar, na direita para apagar (arquivos vão para a Lixeira).\nCom o Mac OS 27 Finder Bar e a cápsula das áreas de trabalho no centro, arraste até a cápsula: a prateleira abre abaixo da barra.\nO que você guarda aparece em Drop, na categoria Área de transferência: arraste de novo, clique para abrir ou copiar, × remove.\nPesquisa → Prateleira Drop, Como a prateleira Drop abre, Formato da prateleira Drop (pílula ou notch), Tema da prateleira Drop e suas duas cores.", 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgGroup, L"#h.g5", L"Voice", L"Voz", nullptr, nullptr, 0, 0, 0, nullptr, nullptr, 0},
     {8, kCfgInfo, L"#h.15", L"15. Turn the voice on", L"15. Ligar a voz",
      L"Search → Voice search puts a microphone at the end of the bar, in the place of the ⋯ button (from then on, right-click the microphone to reach the settings: it turns into a gear). Speech recognition chooses who writes what you say:\n• AI with your key (recommended): the mod records and an AI service of your choice writes it, any phrase.\n• Windows voice typing: Windows' own dictation (Win+H), with its own panel.",
@@ -20137,11 +20137,13 @@ bool CanTakeDrop(IDataObject* obj) {
 // The windows: a thin strip at the top center of the screen (it lets clicks through, and only takes drags while
 // a mouse button is held), and the shelf: a pill floating under the top edge, or a notch hanging from it.
 // Its left part keeps what is dropped (in the Drop); its right part deletes it (files go to the Recycle Bin,
-// a row dragged out of the launcher leaves its list)
+// a row dragged out of the launcher leaves its list).
+// With Mac OS 27 Finder Bar's desktops dots in the center of its bar, the strip is over them and the shelf opens under it
 constexpr WCHAR kDropClass[] = L"SiriPlusLaunchpadDrop";
 HWND g_dropStrip, g_dropShelf;
 bool g_dropClassOk;
 bool g_dropStripTakes;    // the strip takes drags now (a button is held)
+bool g_dropOverStrip;     // something dragged is over the strip
 constexpr UINT_PTR kTimerDropPoll = 1, kTimerDropHide = 2, kTimerDropAnim = 3;
 [[clang::no_destroy]] ComPtr<IDWriteTextFormat> g_dropTitleFmt, g_dropSubFmt, g_dropGlyphFmt, g_dropBigFmt;
 float g_dropFmtScale;
@@ -20200,20 +20202,52 @@ struct DropShelfState {
     LARGE_INTEGER last{};
 } g_ds;
 
+// Mac OS 27 Finder Bar (another mod, in a process of its own) says where its desktops pill is, in properties of its
+// window (FinderBar.DeskPill*, in pixels of the screen): the shelf then opens out of that pill, right under the bar.
+// Without that bar, or with its pill hidden or not in the center: the shelf opens at the top edge of the screen
+struct DropDeskPill {
+    bool on = false;
+    RECT pill{}, bar{};
+    bool operator==(const DropDeskPill& o) const { return on == o.on && EqualRect(&pill, &o.pill) && EqualRect(&bar, &o.bar); }
+};
+DropDeskPill g_dropDesk;      // the pill the strip is on now (kept while the shelf shows)
+// Shaking the thing being dragged opens the shelf where the mouse is (a pill just under it) instead of at the top
+bool g_dropAnchored;
+DropDeskPill FindDeskPill(POINT at) {
+    HMONITOR monitor = MonitorFromPoint(at, MONITOR_DEFAULTTONEAREST);
+    // (numbers kept in a HANDLE, by a process that can be 32-bit: only the low 32 bits count, so that negative ones are right)
+    auto num = [](HWND w, PCWSTR name) { return (LONG)(INT_PTR)GetPropW(w, name); };
+    int tries = 0;
+    for (HWND w = nullptr; (w = FindWindowExW(nullptr, w, L"WhFinderTopBar", nullptr)) != nullptr && ++tries < 32;) {
+        DropDeskPill d;
+        if (num(w, L"FinderBar.DeskPill") != 1 || !IsWindowVisible(w) || !GetWindowRect(w, &d.bar)) continue;
+        d.pill = {num(w, L"FinderBar.DeskPill.L"), num(w, L"FinderBar.DeskPill.T"), num(w, L"FinderBar.DeskPill.R"), num(w, L"FinderBar.DeskPill.B")};
+        // The bar keeps them while it slides away: they count only when they agree with where the bar is now
+        if (num(w, L"FinderBar.DeskPill.Bottom") != d.bar.bottom || d.pill.left >= d.pill.right || d.pill.top >= d.pill.bottom ||
+            d.pill.left < d.bar.left || d.pill.right > d.bar.right || d.pill.top < d.bar.top || d.pill.bottom > d.bar.bottom) continue;
+        POINT mid{(d.pill.left + d.pill.right) / 2, (d.pill.top + d.pill.bottom) / 2};
+        if (MonitorFromPoint(mid, MONITOR_DEFAULTTONULL) != monitor) continue;
+        d.on = true;
+        return d;
+    }
+    return {};
+}
+bool DropFromDesk() { return g_dropDesk.on && !g_dropAnchored; }
+
 float DropScale() {
     POINT origin{0, 0};
+    if (DropFromDesk()) origin = {g_dropDesk.pill.left, g_dropDesk.pill.top};
     UINT dpiX = 96, dpiY = 96;
     GetDpiForMonitor(MonitorFromPoint(origin, MONITOR_DEFAULTTOPRIMARY), MDT_EFFECTIVE_DPI, &dpiX, &dpiY);
     return dpiX / 96.0f;
 }
 RECT DropMonitorRect() {
     POINT origin{0, 0};
+    if (DropFromDesk()) origin = {g_dropDesk.pill.left, g_dropDesk.pill.top};
     MONITORINFO mi{sizeof(mi)};
     GetMonitorInfoW(MonitorFromPoint(origin, MONITOR_DEFAULTTOPRIMARY), &mi);
     return mi.rcMonitor;
 }
-// Shaking the thing being dragged opens the shelf where the mouse is (a pill just under it) instead of at the top
-bool g_dropAnchored;
 POINT g_dropAnchor;
 bool DropTopOn() { return g_settings.dropTrigger != 1; }     // dragged to the top edge
 bool DropShakeOn() { return g_settings.dropTrigger != 0; }   // shaken
@@ -20240,6 +20274,12 @@ DropGeo DropGeometry() {
         return g;
     }
     RECT m = DropMonitorRect();
+    if (DropFromDesk()) {
+        const RECT& p = g_dropDesk.pill;
+        g.winX = std::clamp((int)(p.left + p.right) / 2 - g.winW / 2, (int)m.left, std::max((int)m.left, (int)m.right - g.winW));
+        g.winY = g_dropDesk.bar.bottom;   // (never over the pill: the strip there keeps taking the drag)
+        return g;
+    }
     g.winX = (m.left + m.right) / 2 - g.winW / 2;
     g.winY = m.top;
     return g;
@@ -20248,8 +20288,35 @@ void PlaceDropStrip() {
     if (!g_dropStrip) return;
     RECT m = DropMonitorRect();
     float s = DropScale();
-    int w = (int)(440 * s), cx = (m.left + m.right) / 2;
-    SetWindowPos(g_dropStrip, HWND_TOPMOST, cx - w / 2, m.top, w, std::max(3, (int)(3 * s)), SWP_NOACTIVATE | SWP_SHOWWINDOW);
+    int w = (int)(440 * s), cx = (m.left + m.right) / 2, line = std::max(3, (int)(3 * s));
+    if (!DropFromDesk()) {
+        SetWindowRgn(g_dropStrip, nullptr, FALSE);
+        SetWindowPos(g_dropStrip, HWND_TOPMOST, cx - w / 2, m.top, w, line, SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        return;
+    }
+    // Over the desktops pill (a little wider, and down to the end of the bar), and still the line at the top edge
+    const RECT& p = g_dropDesk.pill;
+    int side = (int)(14 * s), pl = p.left - side, pr = p.right + side;
+    cx = (p.left + p.right) / 2;
+    int left = std::max((int)m.left, std::min(cx - w / 2, pl)), right = std::min((int)m.right, std::max(cx + w / 2, pr));
+    int top = m.top, h = g_dropDesk.bar.bottom - top;
+    HRGN rgn = CreateRectRgn(0, 0, right - left, line), over = CreateRectRgn(pl - left, 0, pr - left, h);
+    CombineRgn(rgn, rgn, over, RGN_OR);
+    DeleteObject(over);
+    if (!SetWindowRgn(g_dropStrip, rgn, FALSE)) DeleteObject(rgn);   // (else the window owns it)
+    SetWindowPos(g_dropStrip, HWND_TOPMOST, left, top, right - left, h, SWP_NOACTIVATE | SWP_SHOWWINDOW);
+}
+// While a drag can be going on: the strip follows the desktops pill of the screen the mouse is on
+void FollowDeskPill(POINT mouse, bool first) {
+    if (!g_ds.open && g_ds.t <= 0) {   // (while the shelf shows, it stays with the pill it came out of)
+        DropDeskPill now = FindDeskPill(mouse);
+        if (first || !(now == g_dropDesk)) { g_dropDesk = now; PlaceDropStrip(); return; }
+    } else if (first) PlaceDropStrip();
+    // The bar comes back to the top now and then: the strip goes over it again when the mouse is there
+    RECT r;
+    if (!DropFromDesk() || !GetWindowRect(g_dropStrip, &r) || !PtInRect(&r, mouse)) return;
+    if (WindowFromPoint(mouse) == g_dropStrip) return;
+    SetWindowPos(g_dropStrip, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 }
 // Which part of the open shelf a point of the screen is over
 int DropZoneAt(POINT pt) {
@@ -20461,9 +20528,15 @@ void DrawDropShelf() {
     float k = g_ds.open ? DropEaseOutBack(std::clamp(g_ds.t, 0.0f, 1.0f)) : DropSmooth(g_ds.t);
     float hover = std::max(g_ds.keep, g_ds.del) * (1 - g_ds.done);
     float minW = 120 * s, minH = DropPill() ? 26 * s : 8 * s;
+    const bool desk = DropFromDesk();
+    float from = g.top;
+    if (desk) {   // it grows out of the desktops pill: its size and place, coming out from behind the bar
+        minW = (float)(g_dropDesk.pill.right - g_dropDesk.pill.left);
+        if (DropPill()) { minH = (float)(g_dropDesk.pill.bottom - g_dropDesk.pill.top); from = (float)(g_dropDesk.pill.top - g.winY); }
+    }
     float w = minW + (g.shelfW - minW) * k + 10 * s * hover, h = minH + (g.shelfH - minH) * k + 4 * s * hover;
     float cx = g.winW / 2.0f, left = cx - w / 2, right = cx + w / 2;
-    float top = g.top, bottom = top + h;
+    float top = from + (g.top - from) * k, bottom = top + h;
     float radius = DropPill() ? h / 2 : std::min(30 * s, h / 2);
     D2D1_ROUNDED_RECT shape = DropPill() ? D2D1::RoundedRect(D2D1::RectF(left, top, right, bottom), radius, radius)
                                          : D2D1::RoundedRect(D2D1::RectF(left, top - radius, right, bottom), radius, radius);
@@ -20619,6 +20692,7 @@ struct DropTargetImpl final : IDropTarget {
     HWND wnd;
     ComPtr<IDropTargetHelper> helper;   // shows the dragged picture over the shelf, as Explorer does
     bool accept = false;
+    bool pictured = false;   // the helper was told of this drag
     explicit DropTargetImpl(HWND w) : wnd(w) { CoCreateInstance(CLSID_DragDropHelper, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&helper)); }
     HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid, void** out) override {
         if (!out) return E_POINTER;
@@ -20634,11 +20708,12 @@ struct DropTargetImpl final : IDropTarget {
         return allowed & DROPEFFECT_COPY ? DROPEFFECT_COPY : allowed & DROPEFFECT_LINK ? DROPEFFECT_LINK : DROPEFFECT_NONE;
     }
     void Track(POINTL pt) {
-        int zone = wnd == g_dropShelf ? DropZoneAt(POINT{pt.x, pt.y}) : 0;
+        int zone = wnd == g_dropShelf ? DropZoneAt(POINT{pt.x, pt.y}) : DropFromDesk() ? 1 : 0;
         if (zone != g_ds.zone) { g_ds.zone = zone; StartDropAnim(); }
     }
     HRESULT STDMETHODCALLTYPE DragEnter(IDataObject* obj, DWORD, POINTL pt, DWORD* effect) override {
         accept = obj && CanTakeDrop(obj);
+        if (wnd == g_dropStrip) g_dropOverStrip = true;
         if (!accept) { *effect = DROPEFFECT_NONE; return S_OK; }
         g_ds.canDelete = !g_ownDragKey.empty() || !DropFilesOf(obj).empty();
         if (g_ds.result) { g_ds.result = 0; g_ds.done = 0; }   // a new drag: the last "kept" message goes (the shelf is ready again)
@@ -20647,7 +20722,8 @@ struct DropTargetImpl final : IDropTarget {
         Track(pt);
         *effect = Effect(*effect);
         POINT p{pt.x, pt.y};
-        if (helper && wnd == g_dropShelf) helper->DragEnter(wnd, obj, &p, *effect);
+        pictured = helper && (wnd == g_dropShelf || DropFromDesk());
+        if (pictured) helper->DragEnter(wnd, obj, &p, *effect);
         return S_OK;
     }
     HRESULT STDMETHODCALLTYPE DragOver(DWORD, POINTL pt, DWORD* effect) override {
@@ -20655,21 +20731,23 @@ struct DropTargetImpl final : IDropTarget {
         Track(pt);
         *effect = Effect(*effect);
         POINT p{pt.x, pt.y};
-        if (helper && wnd == g_dropShelf) helper->DragOver(&p, *effect);
+        if (pictured) helper->DragOver(&p, *effect);
         return S_OK;
     }
     HRESULT STDMETHODCALLTYPE DragLeave() override {
-        if (helper && wnd == g_dropShelf) helper->DragLeave();
-        if (wnd == g_dropShelf && g_ds.zone) { g_ds.zone = 0; StartDropAnim(); }
+        if (wnd == g_dropStrip) g_dropOverStrip = false;
+        if (pictured) { helper->DragLeave(); pictured = false; }
+        if (g_ds.zone) { g_ds.zone = 0; StartDropAnim(); }
         if (accept && g_dropShelf && !g_ds.result) SetTimer(g_dropShelf, kTimerDropHide, 650, nullptr);   // unless it comes back
         return S_OK;
     }
     HRESULT STDMETHODCALLTYPE Drop(IDataObject* obj, DWORD, POINTL pt, DWORD* effect) override {
         Track(pt);
         int zone = wnd == g_dropStrip ? 1 : g_ds.zone;
+        if (wnd == g_dropStrip) g_dropOverStrip = false;
         DWORD shown = Effect(*effect);
         POINT p{pt.x, pt.y};
-        if (helper && wnd == g_dropShelf) helper->Drop(obj, &p, shown);
+        if (pictured) { helper->Drop(obj, &p, shown); pictured = false; }
         g_ds.zone = 0;
         int result = 0, n = 0;
         if (accept && obj && zone == 2 && g_ds.canDelete) {
@@ -20745,13 +20823,31 @@ LRESULT CALLBACK DropWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) 
                 bool held = (GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000;
                 static bool fast = true;   // (30 ms only while a button is held, when a drag can be going on; else 250 ms)
                 if (held != fast) { fast = held; SetTimer(hwnd, kTimerDropPoll, held ? 30 : 250, nullptr); }
-                bool takes = held && DropTopOn();
+                // A press that began on that bar is a click on it (its dots, its menus): the strip stays out of its
+                // way, until the mouse leaves the bar
+                static bool wasHeld, onBar;
+                POINT mouse{};
+                GetCursorPos(&mouse);
+                if (!held) onBar = false;
+                else if ((!wasHeld || onBar) && DropTopOn()) {
+                    DropDeskPill d = FindDeskPill(mouse);
+                    onBar = d.on && PtInRect(&d.bar, mouse);
+                }
+                wasHeld = held;
+                // Let go over the strip: it stays a moment more, for the drop (told a little after the button) to find it
+                static ULONGLONG heldAt;
+                ULONGLONG tick = GetTickCount64();
+                if (held) heldAt = tick;
+                bool landing = !held && g_dropOverStrip && tick - heldAt < 700;
+                if (!landing && !held) g_dropOverStrip = false;
+                bool takes = (held || landing) && DropTopOn() && !onBar;
+                bool first = takes && !g_dropStripTakes;
                 if (takes != g_dropStripTakes) {
                     g_dropStripTakes = takes;
                     LONG_PTR ex = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
                     SetWindowLongPtrW(hwnd, GWL_EXSTYLE, takes ? ex & ~WS_EX_TRANSPARENT : ex | WS_EX_TRANSPARENT);
-                    if (takes) PlaceDropStrip();   // (stays above windows that came to the top since)
                 }
+                if (takes) FollowDeskPill(mouse, first);   // (first: it goes above windows that came to the top since)
                 DropShakeStep(held);
                 return 0;
             }
@@ -20800,6 +20896,8 @@ void DestroyDropWindows() {
     for (HWND* w : {&g_dropStrip, &g_dropShelf})
         if (*w) { RevokeDragDrop(*w); DestroyWindow(*w); *w = nullptr; }
     g_ds = DropShelfState();
+    g_dropDesk = {};
+    g_dropOverStrip = false;
     FreeDropSurface();
     FreeDropGlass();
     g_dropTitleFmt.Reset(); g_dropSubFmt.Reset(); g_dropGlyphFmt.Reset(); g_dropBigFmt.Reset();
