@@ -231,7 +231,7 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 
 ## Clipboard
 - Keeps the texts and the **pictures** (screenshots, images copied or cut) you copy while the mod runs (in memory only, never saved; the last 10 pictures). The number of items and how long a copy stays (8 hours by default, as in Spotlight; 15 minutes to 7 days, or until Windows restarts) are configurable.
-- The category only shows up when there is something in it. Each item has a **copy** button, as in Spotlight (**Ctrl+C** copies the one chosen with the arrows; **Delete**, or right-click, removes it), and right-clicking gives **Clear clipboard**, which empties the history and the Windows clipboard.
+- The category only shows up when there is something in it. Each item has a **copy** button, as in Spotlight, and shows the icon of the app it came from and when it was copied (**Ctrl+C** copies the one chosen with the arrows; **Delete**, or right-click, removes it), and right-clicking gives **Clear clipboard**, which empties the history and the Windows clipboard. In Original Siri the **"..."** at the end of the bar has **Clear History** and **Go to Settings**.
 - **Passwords stay out**: items that password managers and browsers mark as secret are skipped, just like Windows' own clipboard history (Win+V).
 - Shown as a **list**: the first line of each text, with a preview of the rest (or its size) underneath.
 - Pictures show their thumbnail and size in the list.

@@ -163,7 +163,7 @@ The classic Launchpad grid with pages or vertical scrolling, folders and a power
 
 ## Clipboard
 - Keeps the texts and the **pictures** (screenshots, images copied or cut) you copy while the mod runs (in memory only, never saved; the last 10 pictures). The number of items and how long a copy stays (8 hours by default, as in Spotlight; 15 minutes to 7 days, or until Windows restarts) are configurable.
-- The category only shows up when there is something in it. Each item has a **copy** button, as in Spotlight (**Ctrl+C** copies the one chosen with the arrows; **Delete**, or right-click, removes it), and right-clicking gives **Clear clipboard**, which empties the history and the Windows clipboard.
+- The category only shows up when there is something in it. Each item has a **copy** button, as in Spotlight, and shows the icon of the app it came from and when it was copied (**Ctrl+C** copies the one chosen with the arrows; **Delete**, or right-click, removes it), and right-clicking gives **Clear clipboard**, which empties the history and the Windows clipboard. In Original Siri the **"..."** at the end of the bar has **Clear History** and **Go to Settings**.
 - **Passwords stay out**: items that password managers and browsers mark as secret are skipped, just like Windows' own clipboard history (Win+V).
 - Shown as a **list**: the first line of each text, with a preview of the rest (or its size) underneath.
 - Pictures show their thumbnail and size in the list.
@@ -359,7 +359,7 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
   $options:pt-BR:
   - click: Ao clicar
   - hover: Ao passar o mouse
-- theme: glass
+- theme: smoke
   $name: "② Theme (all modes)"
   $name:pt-BR: "② Tema (todos os modos)"
   $options:
@@ -889,11 +889,11 @@ Copyright (c) 2026 Thiago Silva. Licensed under the **GNU General Public License
     $name:pt-BR: "Área de transferência: largura da caixa de resultados (px)"
     $description: 0 = same width as the bar
     $description:pt-BR: "0 = mesma largura da barra"
-  - clipboardRows: 3
+  - clipboardRows: 5
     $name: "Clipboard: results box rows"
     $name:pt-BR: "Área de transferência: linhas da caixa de resultados"
-    $description: "How many rows show before it scrolls"
-    $description:pt-BR: "Quantas linhas aparecem antes de rolar"
+    $description: "How many rows show before it scrolls (fewer on a small screen, so the bar stays in its place)"
+    $description:pt-BR: "Quantas linhas aparecem antes de rolar (menos em uma tela pequena, para a barra ficar no lugar)"
   - orbStyle: wave
     $name: Circle animation
     $name:pt-BR: "Animação do círculo"
@@ -1886,6 +1886,14 @@ const ZhTranslation kZhTranslations[] = {
     {L"15 minutes", L"15 分钟"},
     {L"30 minutes", L"30 分钟"},
     {L"Search or Ask", L"搜索或提问"},
+    {L"Copied ", L"复制于 "},
+    {L"Text", L"文本"},
+    {L"Clear", L"清除"},
+    {L"Clear History", L"清除历史记录"},
+    {L"Go to Settings", L"前往设置"},
+    {L"Conversation", L"对话"},
+    {L"Clear clipboard history", L"清除剪贴板历史记录"},
+    {L"Every copy leaves the history, and what is on the clipboard now is cleared", L"所有复制内容都会从历史记录中移除，剪贴板当前的内容也会被清除"},
     {L"1 hour", L"1 小时"},
     {L"8 hours", L"8 小时"},
     {L"1 day", L"1 天"},
@@ -2065,7 +2073,7 @@ enum { kMenuRename = 1, kMenuUndoFolder, kMenuNewFolder, kMenuSelect, kMenuSelec
        kMenuLock, kMenuSleep, kMenuRestart, kMenuShutdown, kMenuSignOut,
        kMenuHistRemove, kMenuHistClear, kMenuTabApps, kMenuTabFiles, kMenuTabClipboard, kMenuTabActions, kMenuTabPhone,
        kMenuNewTab, kMenuAddApps, kMenuRenameTab, kMenuDeleteTab, kMenuRemoveFromTab, kMenuRestoreTabs, kMenuTabLeft, kMenuTabRight,
-       kMenuTextCut, kMenuTextCopy, kMenuTextPaste, kMenuTextDeleteAll, kMenuTextSelectAll, kMenuClipRemove, kMenuClipClear, kMenuDropClear, kMenuGhIcon, kMenuBarCenter, kMenuOpenLocation };
+       kMenuTextCut, kMenuTextCopy, kMenuTextPaste, kMenuTextDeleteAll, kMenuTextSelectAll, kMenuClipRemove, kMenuClipClear, kMenuGoSettings, kMenuChatLast, kMenuDropClear, kMenuGhIcon, kMenuBarCenter, kMenuOpenLocation };
 constexpr int kMenuAddToTab = 300;   // + user tab index
 constexpr int kMenuHibernate = 299;  // (the power menu's Hibernate)
 
@@ -3620,6 +3628,46 @@ const CfgTranslation kCfgTranslations[] = {
      L"30 minutes",
      L"30 Minuten",
      L"30 minuti"},
+    {L"Copied ",
+     L"Copiado ",
+     L"Copié ",
+     L"Kopiert ",
+     L"Copiato "},
+    {L"Text",
+     L"Texto",
+     L"Texte",
+     L"Text",
+     L"Testo"},
+    {L"Clear",
+     L"Borrar",
+     L"Effacer",
+     L"Löschen",
+     L"Cancella"},
+    {L"Clear History",
+     L"Borrar historial",
+     L"Effacer l’historique",
+     L"Verlauf löschen",
+     L"Cancella cronologia"},
+    {L"Go to Settings",
+     L"Ir a Ajustes",
+     L"Aller aux réglages",
+     L"Zu den Einstellungen",
+     L"Vai alle impostazioni"},
+    {L"Conversation",
+     L"Conversación",
+     L"Conversation",
+     L"Unterhaltung",
+     L"Conversazione"},
+    {L"Clear clipboard history",
+     L"Borrar el historial del portapapeles",
+     L"Effacer l’historique du presse-papiers",
+     L"Zwischenablageverlauf löschen",
+     L"Cancella la cronologia degli appunti"},
+    {L"Every copy leaves the history, and what is on the clipboard now is cleared",
+     L"Todas las copias salen del historial y se borra lo que hay ahora en el portapapeles",
+     L"Toutes les copies quittent l’historique et le contenu actuel du presse-papiers est effacé",
+     L"Alle Kopien verlassen den Verlauf, und der aktuelle Inhalt der Zwischenablage wird gelöscht",
+     L"Tutte le copie escono dalla cronologia e il contenuto attuale degli appunti viene cancellato"},
     {L"Search or Ask",
      L"Buscar o preguntar",
      L"Rechercher ou demander",
@@ -4539,6 +4587,8 @@ const CfgItem kCfgItems[] = {
      5, 200, 1, nullptr, nullptr, 0},
     {2, kCfgChoice, L"clipboard.keep", L"How long a copy stays", L"Por quanto tempo uma cópia fica",
      L"Older copies leave the history by themselves", L"Cópias mais antigas saem do histórico sozinhas", 0, 0, 0, nullptr, CFG_OPTS(kOptClipKeep)},
+    {2, kCfgButton, L"#clipClear", L"Clear clipboard history", L"Limpar histórico da área de transferência",
+     L"Every copy leaves the history, and what is on the clipboard now is cleared", L"Todas as cópias saem do histórico, e o que está na área de transferência agora é apagado", 0, 0, 0, nullptr, nullptr, 0},
     {2, kCfgToggle, L"clipboard.drop", L"Drop shelf", L"Prateleira Drop",
      L"Drag something to the top center of the screen: a shelf opens to keep it. It shows up at the top of this category, to drag it out later",
      L"Arraste algo até o centro do topo da tela: abre uma prateleira para guardar. Aparece no topo desta categoria, para arrastar depois", 0, 0, 0, nullptr, nullptr, 0},
@@ -5021,7 +5071,7 @@ struct CfgDefault { PCWSTR key, value; };
 const CfgDefault kCfgDefaults[] = {
     {L"displayMode", L"siriOriginal"},
     {L"floatingOpen", L"click"},
-    {L"theme", L"glass"},
+    {L"theme", L"smoke"},   // (the dark glass of the Siri of macOS 27)
     {L"language", L"auto"},
     {L"performance", L"normal"},
     {L"frameRate", L"auto"},
@@ -5063,7 +5113,7 @@ const CfgDefault kCfgDefaults[] = {
     {L"siri.filesRows", L"3"},
     {L"siri.actionsRows", L"3"},
     {L"siri.clipboardWidth", L"0"},
-    {L"siri.clipboardRows", L"3"},
+    {L"siri.clipboardRows", L"5"},
     {L"siri.firstRow", L"recent"},
     {L"siri.powerPill", L"1"},
     {L"siri.generalSearch", L"1"},
@@ -5812,6 +5862,8 @@ void LoadSettings() {
 ////////////////////////////////////////////////////////////////////////////////
 // App list & Folders
 
+struct App;
+std::shared_ptr<App> ClipSourceIcon(const std::wstring& key);   // the icon of the app a copy came from
 struct App {
     int kind = 0;               // 0 app, 1 file, 2 clipboard text, 3 search history, 4 action, 5 gallery image,
                                 // 6 group title in the general search (target: the category its "Show all" opens, or empty),
@@ -5833,6 +5885,7 @@ struct App {
     std::wstring when, glyphText;
     PCWSTR glyph = nullptr;
     std::wstring key;           // Phone notification: its id and time (for clearing it from the list)
+    std::shared_ptr<App> badge; // Clipboard: the app it was copied from, small on the corner of the icon
     bool phoneBox = false;      // Phone notification shown in the notifications box (it scrolls on its own)
 };
 
@@ -9370,6 +9423,7 @@ void LoadTabSource() {
                 app->name = CfgT(L"Image", L"Imagem");
                 if (!ClipImageThumb(text, app->pixels, app->iconSize)) continue;
             }
+            app->badge = ClipSourceIcon(text);
             g_tabItems.push_back(std::move(app));
         }
     }
@@ -10050,7 +10104,7 @@ PCWSTR ActionGlyph(const std::wstring& id) {
     return L"\uE74D";   // recycle bin
 }
 PCWSTR TabGlyph(int tab) {
-    return tab == 0 ? L"\uE71D" : tab == 1 ? L"\uE8B7" : tab == 3 ? L"\uE945" : tab == 4 ? L"\uE753" : tab == 5 ? L"\uE721" : tab == 6 ? L"\uE8EA" : L"\uE77F";
+    return tab == 0 ? L"\uE71D" : tab == 1 ? L"\uE8B7" : tab == 3 ? L"\uE945" : tab == 4 ? L"\uE753" : tab == 5 ? L"\uE721" : tab == 6 ? L"\uE8EA" : L"\uE8C8";   // (two sheets, as macOS shows the clipboard)
 }
 
 constexpr float kSiriGap = 10, kSiriPad = 14, kSiriTabs = 32;
@@ -10083,7 +10137,8 @@ int SiriPanelSettingW(int tab) {
     int w = tab == 1 ? g_settings.filesPanelW : tab == 2 ? g_settings.clipPanelW : tab == 3 ? g_settings.actionsPanelW : g_settings.siriPanelW;
     return w > 0 ? w : g_settings.siriPillW;   // 0 = as wide as the bar
 }
-int SiriRowsFor(int tab) { if (tab == 5) return std::max(g_settings.siriRows, g_settings.filesRows); return tab == 1 ? g_settings.filesRows : tab == 2 ? g_settings.clipRows : tab == 3 ? g_settings.actionsRows : g_settings.siriRows; }
+int g_clipRowsFit = 99;   // Clipboard: the rows that fit on this screen with the bar in its place (SiriAreaFor)
+int SiriRowsFor(int tab) { if (tab == 5) return std::max(g_settings.siriRows, g_settings.filesRows); return tab == 1 ? g_settings.filesRows : tab == 2 ? std::min(g_settings.clipRows, g_clipRowsFit) : tab == 3 ? g_settings.actionsRows : g_settings.siriRows; }
 int SiriMaxPanelW() { int w = 0; for (int t = 0; t < 4; t++) w = std::max(w, SiriPanelSettingW(t)); return w; }
 int SiriMaxRows() { int r = 0; for (int t = 0; t < 4; t++) r = std::max(r, SiriRowsFor(t)); return r; }
 float g_siriPanelWShown = 0;   // the box width on screen: glides to the new category's width
@@ -10360,10 +10415,10 @@ void ComputeSiriLayout() {
     L.visibleRows = std::max(1, rowsNow);
     L.list = ListMode(); L.listHeader = D2D1::RectF(0, 0, 0, 0);
     if (L.list) {
-        float viewportH = rowsNow * SiriCellHeight(s), rowH = std::round(44 * s * (0.4f + 0.6f * TextGrow()));
+        float viewportH = rowsNow * SiriCellHeight(s), rowH = std::round((g_siriTab == 2 ? 62 : 44) * s * (0.4f + 0.6f * TextGrow()));   // (Clipboard: roomier, as on macOS)
         float hdr = HistoryHeader() ? std::round(30 * s) : 0;
         if (hdr > 0) { L.listHeader = D2D1::RectF(panelLeft + pad, L.viewTop, panelRight - pad, L.viewTop + hdr); L.viewTop += hdr; }
-        L.icon = std::round(30 * s); L.cellPad = std::round(3 * s); L.columns = 1;
+        L.icon = std::round((g_siriTab == 2 ? 36 : 30) * s); L.cellPad = std::round(3 * s); L.columns = 1;
         L.cellWidth = std::floor(panelW - 2 * pad); L.gridLeft = std::round(panelLeft + pad); L.cellHeight = rowH;
         L.visibleRows = std::max(1, (int)((viewportH - hdr) / rowH));
     }
@@ -10402,6 +10457,7 @@ void ComputeSiriLayout() {
     }
 
     int shownRows = std::clamp(rows, 1, L.visibleRows);
+    if (g_siriTab == 2 && L.list && g_settings.siriOriginal) shownRows = L.visibleRows;   // Clipboard: always its whole height, as on macOS
     float shownH = shownRows * L.cellHeight;
     if (L.list && !L.horizontal) shownH = std::min(shownH + RowExpandExtra(s), L.visibleRows * L.cellHeight);   // (a picture opened in its row)
     float contentBottom = L.viewTop + shownH + pad;
@@ -10744,7 +10800,8 @@ AnimFx ComputeAnim() {
 }
 
 // ---------- Context menu ----------
-struct MenuItem { std::wstring text; int id = 0; bool separator = false; bool danger = false; PCWSTR glyph = nullptr; PCWSTR hint = nullptr; };
+struct MenuItem { std::wstring text; int id = 0; bool separator = false; bool danger = false; PCWSTR glyph = nullptr; PCWSTR hint = nullptr;
+                  std::wstring sub; };   // sub: a second, fainter line (the last conversation in the categories menu)
 struct PopupMenu {
     bool open = false, closing = false; float anim = 0; D2D1_RECT_F rect{}; D2D1_POINT_2F origin{};
     std::vector<MenuItem> items; int hover = -1, folder = -1, appIdx = -1, folderApp = -1; float itemH = 32, sepH = 9;
@@ -10753,9 +10810,12 @@ struct PopupMenu {
 };
 PopupMenu g_menu;
 
+// The keyboard starts on the first category (the last conversation is one step up)
+int FirstCategory() { return g_menu.items.size() > 1 && g_menu.items[0].id == kMenuChatLast ? 1 : 0; }
+float MenuItemH(const MenuItem& it) { return it.separator ? g_menu.sepH : it.sub.empty() ? g_menu.itemH : std::round(g_menu.itemH * 1.35f); }
 float MenuItemTop(int i) {
     float y = g_menu.rect.top + (g_menu.category ? 8 : 6) * g_layout.scale;
-    for (int k = 0; k < i; k++) y += g_menu.items[k].separator ? g_menu.sepH : g_menu.itemH;
+    for (int k = 0; k < i; k++) y += MenuItemH(g_menu.items[k]);
     return y;
 }
 
@@ -10764,7 +10824,7 @@ int MenuHit(float x, float y) {
     for (int i = 0; i < (int)g_menu.items.size(); i++) {
         if (g_menu.items[i].separator) continue;
         float t = MenuItemTop(i);
-        if (y >= t && y < t + g_menu.itemH) return i;
+        if (y >= t && y < t + MenuItemH(g_menu.items[i])) return i;
     }
     return -1;
 }
@@ -11195,9 +11255,10 @@ void DrawCategoryMenu(const D2D1_RECT_F& r, float rad, float e) {
     for (int i = 0; i < (int)g_menu.items.size(); i++) {
         const MenuItem& it = g_menu.items[i];
         float top = MenuItemTop(i);
-        D2D1_RECT_F row = D2D1::RectF(r.left + 8 * s, top, r.right - 8 * s, top + g_menu.itemH);
+        D2D1_RECT_F row = D2D1::RectF(r.left + 8 * s, top, r.right - 8 * s, top + MenuItemH(it));
         float cy = (row.top + row.bottom) / 2;
         bool onColor = false;
+        const bool plain = g_settings.siriOriginal;   // as macOS: the bare icon and shortcut, no tiles around them
         if (i == g_menu.hover) {
             float rowRad = std::max(4 * s, rad - 8 * s);   // concentric with the menu
             bool custom = g_settings.menuSelection != 0;
@@ -11206,7 +11267,7 @@ void DrawCategoryMenu(const D2D1_RECT_F& r, float rad, float e) {
             else Fill(row, Fg(0.11f), rowRad);
         }
         if (it.glyph && g_glyphLargeFormat) {
-            if (g_settings.glassButtons) {   // the icon on its own little glass tile
+            if (g_settings.glassButtons && !plain) {   // the icon on its own little glass tile
                 float tc = row.left + 26 * s, ts = std::min(34 * s, g_menu.itemH - 6 * s) / 2;
                 DrawGlassButton(D2D1::RectF(tc - ts, cy - ts, tc + ts, cy + ts), 9 * s, 1.0f, onColor ? 1.3f : 0.9f, false);
             }
@@ -11218,12 +11279,33 @@ void DrawCategoryMenu(const D2D1_RECT_F& r, float rad, float e) {
         if (it.hint && g_keyFormat) {
             keyW = 58 * s;
             D2D1_RECT_F key = D2D1::RectF(row.right - 12 * s - keyW, cy - 12 * s, row.right - 12 * s, cy + 12 * s);
-            if (g_settings.glassButtons) DrawGlassButton(key, 7 * s, 1.0f, onColor ? 1.3f : 0.9f, false);
+            if (plain) {}
+            else if (g_settings.glassButtons) DrawGlassButton(key, 7 * s, 1.0f, onColor ? 1.3f : 0.9f, false);
             else Fill(key, onColor ? D2D1::ColorF(1, 1, 1, 0.18f) : Fg(0.08f), 7 * s);
-            g_brush->SetColor(MenuInk(onColor, 0.55f));
+            g_brush->SetColor(MenuInk(onColor, plain ? 0.42f : 0.55f));
             g_target->DrawText(it.hint, (UINT32)wcslen(it.hint), g_keyFormat.Get(), key, g_brush.Get());
         }
-        if (g_categoryFormat) {
+        if (it.id == kMenuChatLast) {   // the last conversation: Siri's sphere, its title and how its answer starts
+            D2D1_POINT_2F c = D2D1::Point2F(row.left + 26 * s, cy);
+            float orbR = 9 * s;
+            g_brush->SetColor(MenuInk(onColor, 0.90f));
+            g_target->DrawEllipse(D2D1::Ellipse(c, orbR, orbR), g_brush.Get(), 1.5f * s);
+            D2D1_POINT_2F last{};
+            for (int k = 0; k <= 12; k++) {   // the wave across it
+                float u = k / 12.0f;
+                D2D1_POINT_2F q = D2D1::Point2F(c.x + (u * 2 - 1) * orbR * 0.97f, c.y + std::sin(u * 6.2832f) * 2.6f * s);
+                if (k) g_target->DrawLine(last, q, g_brush.Get(), 1.5f * s);
+                last = q;
+            }
+        }
+        if (g_categoryFormat && !it.sub.empty() && g_listSubFormat) {
+            D2D1_RECT_F line = D2D1::RectF(row.left + 54 * s, row.top + 5 * s, row.right - 16 * s, cy + 3 * s);
+            g_brush->SetColor(MenuInk(onColor, 0.95f));
+            g_target->DrawText(it.text.c_str(), (UINT32)it.text.size(), g_categoryFormat.Get(), line, g_brush.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            line = D2D1::RectF(line.left, cy + 3 * s, line.right, row.bottom - 8 * s);
+            g_brush->SetColor(MenuInk(onColor, 0.45f));
+            g_target->DrawText(it.sub.c_str(), (UINT32)it.sub.size(), g_listSubFormat.Get(), line, g_brush.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        } else if (g_categoryFormat) {
             g_brush->SetColor(MenuInk(onColor, 0.95f));
             g_target->DrawText(it.text.c_str(), (UINT32)it.text.size(), g_categoryFormat.Get(),
                                D2D1::RectF(row.left + 54 * s, row.top, row.right - keyW - 24 * s, row.bottom), g_brush.Get());
@@ -11455,12 +11537,14 @@ void DrawPageDots(const Layout& L, float scroll, float a) {
 }
 
 D2D1_RECT_F VoiceButtonRect(const Layout& L);
+// Original Siri before anything is picked or typed: no magnifier, the text starts at the bar's end (as macOS 27)
+bool BareBar() { return g_settings.siriOriginal && !g_siriChosen && g_query.empty() && !Picking(); }
 D2D1_RECT_F QueryTextRect(const Layout& L) {
     float s = L.scale; bool siri = g_settings.siri;
     bool box = g_settings.searchBox && !siri;
     float reserve = g_query.empty() ? 46.0f : 38.0f;          // empty: room for the "..." button
     if (siri) reserve = g_query.empty() ? 52.0f : 62.0f;
-    float textLeft = (siri ? 62.0f : (box ? 34.0f : 30.0f)) * s;
+    float textLeft = (siri ? (BareBar() ? 32.0f : 62.0f) : (box ? 34.0f : 30.0f)) * s;
     float right = L.search.right - reserve * s;
     if (VoiceShown()) {   // the microphone at the right end (and the X before it while typing)
         right = std::min(L.search.right - (siri ? 52.0f : 46.0f) * s, VoiceButtonRect(L).left - 8 * s);
@@ -11693,6 +11777,7 @@ bool VoiceAsk(int cmd) {
 
 bool VoiceShown() {
     if (!g_settings.voiceSearch || !g_shown || g_cfg.active || g_openFolderIndex >= 0 || g_siriTab == 4 || Picking()) return false;
+    if (g_siriTab == 2 && !g_voiceListening && !g_voiceStartPending) return false;   // Clipboard: its "..." is there, as on macOS
     return g_settings.siri ? g_pillIntro >= 1.0f && !g_siriClosingPill : true;
 }
 // At the right end of the bar, as on macOS 27 (where the "..." would be): centered half the bar's height from the end
@@ -12871,7 +12956,8 @@ void DrawSearchBar(const Layout& L, float a) {
         backArrow();
     } else if (original) {
         // Original Siri: a magnifier until a category is picked, then that category's icon (hidden while it flies in)
-        if (!g_siriChosen || (g_siriTab == kTabAll && !g_backHover)) {
+        if (BareBar()) {
+        } else if (!g_siriChosen || (g_siriTab == kTabAll && !g_backHover)) {
             g_target->DrawEllipse(D2D1::Ellipse(D2D1::Point2F(cx - 1.5f * s, cy - 1.5f * s), 6.5f * s, 6.5f * s), g_brush.Get(), 1.6f * s);
             g_target->DrawLine(D2D1::Point2F(cx + 3.3f * s, cy + 3.3f * s), D2D1::Point2F(cx + 8 * s, cy + 8 * s), g_brush.Get(), 1.6f * s);
         } else if (!flying && g_backHover) {
@@ -12955,6 +13041,7 @@ void DrawSearchBar(const Layout& L, float a) {
     } else if (g_query.empty() && original) {
         if (!flying) {
             PCWSTR ph = Picking() ? (g_selection.empty() ? Tr(L"Hold an app to select it") : Tr(L"Click apps to select or deselect them")) : g_siriChosen ? TabLabel(g_siriTab)
+                      : g_menu.open && g_menu.category && g_menu.hover >= 0 && g_menu.hover < (int)g_menu.items.size() && g_menu.items[g_menu.hover].id != kMenuChatLast ? g_menu.items[g_menu.hover].text.c_str()   // (what the mouse is on)
                       : ChatAvailable() ? CfgT(L"Search or Ask", L"Buscar ou Perguntar") : Tr(L"Search");   // (as macOS 27, when it can be asked)
             g_brush->SetColor(Fg((g_siriChosen ? 0.62f : 0.4f) * a));
             g_target->DrawText(ph, (UINT32)wcslen(ph), fmt, text, g_brush.Get());
@@ -13206,8 +13293,29 @@ void DrawHistoryHeader(const Layout& L) {
 
 // Clipboard rows: the small X at the right end that removes that copy
 int g_clipXHover = -1;
+std::wstring ClipWhen(const std::wstring& key);
+// A copied text's icon: a white sheet with its corner folded and lines of writing, as macOS shows it
+void DrawTextSheet(const D2D1_RECT_F& r, float opacity) {
+    float h = r.bottom - r.top, w = h * 0.76f, l = (r.left + r.right) / 2 - w / 2, fold = w * 0.30f, right = l + w;
+    ComPtr<ID2D1PathGeometry> path;
+    ComPtr<ID2D1GeometrySink> sink;
+    if (FAILED(g_d2d->CreatePathGeometry(&path)) || FAILED(path->Open(&sink))) return;
+    sink->BeginFigure(D2D1::Point2F(l, r.top), D2D1_FIGURE_BEGIN_FILLED);
+    for (D2D1_POINT_2F p : {D2D1::Point2F(right - fold, r.top), D2D1::Point2F(right, r.top + fold), D2D1::Point2F(right, r.bottom), D2D1::Point2F(l, r.bottom)}) sink->AddLine(p);
+    sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+    sink->Close();
+    g_brush->SetColor(D2D1::ColorF(0.96f, 0.96f, 0.97f, opacity));
+    g_target->FillGeometry(path.Get(), g_brush.Get());
+    g_brush->SetColor(D2D1::ColorF(0.70f, 0.70f, 0.73f, opacity));
+    g_target->DrawLine(D2D1::Point2F(right - fold, r.top), D2D1::Point2F(right - fold, r.top + fold), g_brush.Get(), h * 0.025f);
+    g_target->DrawLine(D2D1::Point2F(right - fold, r.top + fold), D2D1::Point2F(right, r.top + fold), g_brush.Get(), h * 0.025f);
+    for (int k = 0; k < 7; k++) {
+        float y = r.top + h * (0.20f + 0.105f * k), x1 = k < 2 ? right - fold - w * 0.08f : k == 6 ? l + w * 0.55f : right - w * 0.13f;
+        g_target->DrawLine(D2D1::Point2F(l + w * 0.13f, y), D2D1::Point2F(x1, y), g_brush.Get(), h * 0.03f);
+    }
+}
 D2D1_RECT_F ClipDeleteRect(const D2D1_RECT_F& row) {
-    float s = g_layout.scale, cy = (row.top + row.bottom) / 2, d = std::round(24 * s);
+    float s = g_layout.scale, cy = (row.top + row.bottom) / 2, d = std::round((g_siriTab == 2 ? 28 : 24) * s);
     return D2D1::RectF(row.right - 10 * s - d, cy - d / 2, row.right - 10 * s, cy + d / 2);
 }
 bool ClipRows() { return (g_siriTab == 2 || g_siriTab == 6) && g_openFolderIndex < 0 && g_layout.list; }
@@ -13355,8 +13463,11 @@ void DrawMainGrid(const Layout& L, const std::vector<int>& items, float scroll, 
                 }
             } else {
                 const bool quickRow = app.kind == 4 && IsQuickTarget(app.target);
-                if (!quickRow) Fill(c.icon, Fg(0.12f * opacity), 14 * s);   // (quick actions: the bare symbol, as in Windows Search)
-                if (app.kind == 2 && L.list && g_glyphFormat) {
+                const bool sheet = RowCopies(&app) && L.list;
+                if (sheet) DrawTextSheet(c.icon, opacity);
+                else if (!quickRow) Fill(c.icon, Fg(0.12f * opacity), 14 * s);   // (quick actions: the bare symbol, as in Windows Search)
+                if (sheet) {
+                } else if (app.kind == 2 && L.list && g_glyphFormat) {
                     g_brush->SetColor(ink(0.8f * opacity));
                     g_target->DrawText(L"\uE77F", 1, g_glyphFormat.Get(), c.icon, g_brush.Get());   // clipboard
                 } else if ((app.kind == 2 || app.kind == 3) && g_titleFormat) {
@@ -13374,6 +13485,11 @@ void DrawMainGrid(const Layout& L, const std::vector<int>& items, float scroll, 
                     g_target->DrawText(glyph, (UINT32)wcslen(glyph), g_glyphFormat.Get(), c.icon, g_brush.Get());
                 }
 
+            }
+            if (app.badge && L.list) {   // the app it was copied from, on the corner
+                float b = std::round((c.icon.right - c.icon.left) * 0.46f);
+                D2D1_RECT_F at = D2D1::RectF(c.icon.right - b * 0.88f, c.icon.bottom - b * 0.88f, c.icon.right + b * 0.12f, c.icon.bottom + b * 0.12f);
+                if (ID2D1Bitmap* icon = GetBitmap(*app.badge)) g_target->DrawBitmap(icon, at, opacity, D2D1_BITMAP_INTERPOLATION_MODE_LINEAR);
             }
             if (sel) DrawCheckBadge(c.icon, opacity);
             if (jiggle) g_target->SetTransform(baseTransform);
@@ -13403,18 +13519,20 @@ void DrawMainGrid(const Layout& L, const std::vector<int>& items, float scroll, 
                         D2D1_RECT_F x = ClipDeleteRect(c.highlight);
                         nameRect.right = std::min(nameRect.right, x.left - 8 * s);
                         // Always a small glass circle; it lights up under the mouse
-                        DrawGlassButton(x, (x.right - x.left) / 2, opacity * (i == g_clipXHover || i == g_hover ? 1.0f : 0.7f),
+                        if (RowCopies(&app)) Fill(x, Fg((i == g_clipXHover ? 0.30f : 0.15f) * opacity), (x.right - x.left) / 2);
+                        else DrawGlassButton(x, (x.right - x.left) / 2, opacity * (i == g_clipXHover || i == g_hover ? 1.0f : 0.7f),
                                         i == g_clipXHover ? 1.6f : i == g_hover ? 1.1f : 0.8f, false);
                         D2D1_POINT_2F xc = D2D1::Point2F((x.left + x.right) / 2, (x.top + x.bottom) / 2);
                         float arm = 4 * s;
                         g_brush->SetColor(Fg((i == g_clipXHover ? 0.95f : i == g_hover ? 0.60f : 0.28f) * opacity));
-                        if (RowCopies(&app)) {   // two sheets, the front one whole and the corner of the one behind
-                            float w = 3.5f * s, off = 1.5f * s, t = 1.2f * s;
-                            g_target->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(xc.x - w - off, xc.y - w + off, xc.x + w - off, xc.y + w + off), 1.5f * s, 1.5f * s),
-                                                           g_brush.Get(), t);
-                            float l = xc.x - w + off, top = xc.y - w - off, right = xc.x + w + off, bottom = xc.y + w - off;
-                            g_target->DrawLine(D2D1::Point2F(l, top), D2D1::Point2F(right, top), g_brush.Get(), t);
-                            g_target->DrawLine(D2D1::Point2F(right, top), D2D1::Point2F(right, bottom), g_brush.Get(), t);
+                        if (RowCopies(&app)) {   // two sheets: the front one filled, the edge of the one behind
+                            float w = 4.0f * s, h = 5.0f * s, off = 1.5f * s;
+                            g_brush->SetColor(Fg((i == g_clipXHover ? 1.0f : 0.85f) * opacity));
+                            D2D1_RECT_F front = D2D1::RectF(xc.x - w - off, xc.y - h + off, xc.x + w - off, xc.y + h + off);
+                            g_target->FillRoundedRectangle(D2D1::RoundedRect(front, 1.6f * s, 1.6f * s), g_brush.Get());
+                            float l = front.left + 3 * s, top = front.top - 2.4f * s, right = front.right + 2.6f * s, bottom = front.bottom - 3 * s;
+                            g_target->DrawLine(D2D1::Point2F(l, top), D2D1::Point2F(right, top), g_brush.Get(), 1.3f * s);
+                            g_target->DrawLine(D2D1::Point2F(right, top), D2D1::Point2F(right, bottom), g_brush.Get(), 1.3f * s);
                         } else {
                         g_target->DrawLine(D2D1::Point2F(xc.x - arm, xc.y - arm), D2D1::Point2F(xc.x + arm, xc.y + arm), g_brush.Get(), 1.4f * s);
                         g_target->DrawLine(D2D1::Point2F(xc.x - arm, xc.y + arm), D2D1::Point2F(xc.x + arm, xc.y - arm), g_brush.Get(), 1.4f * s);
@@ -13426,11 +13544,12 @@ void DrawMainGrid(const Layout& L, const std::vector<int>& items, float scroll, 
                     else if (clip && IsClipImage(app.target)) {
                         const ClipImage* im = FindClipImage(app.target);
                         name = CfgT(L"Image", L"Imagem");
-                        wchar_t info[160];
-                        swprintf(info, 160, CfgT(L"%d \u00D7 %d   \u00B7   drag it anywhere to paste", L"%d \u00D7 %d   \u00B7   arraste para colar em qualquer lugar"),
-                                 im ? im->w : 0, im ? im->h : 0);
-                        folder = info;
-                    } else if (clip) ClipRowText(app.target, name, folder);
+                        if (im) name += L"  " + std::to_wstring(im->w) + L" \u00D7 " + std::to_wstring(im->h);
+                        folder = std::wstring(CfgT(L"Image", L"Imagem")) + ClipWhen(app.target);
+                    } else if (clip) {   // the text's first line, then what it is and when it was copied
+                        ClipRowText(app.target, name, folder);
+                        folder = std::wstring(CfgT(L"Text", L"Texto")) + ClipWhen(app.target);
+                    }
                     else if (app.kind == 7) folder = app.detail + L"   \u00B7   " + CfgT(L"Enter copies the result", L"Enter copia o resultado");
                     else if (app.kind == kPhoneKind) folder = app.detail;
                     else if (quick) folder = CfgT(L"Action", L"A\u00E7\u00E3o");
@@ -15805,6 +15924,32 @@ void ChatOpen(bool fresh) {
     if (!g_query.empty()) { ClearQuery(); QueryChanged(); }
     StartFrames();
 }
+// The newest kept conversation: the first row of the categories menu
+void AddLastChat(std::vector<MenuItem>& items) {
+    if (!ChatAvailable() || !g_settings.chatHistory) return;
+    ChatLoad();
+    if (g_chat.convs.empty()) return;
+    const ChatConv& c = g_chat.convs[0];
+    std::wstring sub;
+    for (const auto& m : c.msgs) if (!m.user) { sub = m.text.substr(0, 160); break; }
+    for (wchar_t& ch : sub) if (ch == L'\n' || ch == L'\t') ch = L' ';
+    MenuItem it{c.title.empty() ? std::wstring(CfgT(L"Conversation", L"Conversa")) : c.title, kMenuChatLast};
+    it.sub = sub.empty() ? std::wstring(CfgT(L"Conversation", L"Conversa")) : sub;
+    items.push_back(std::move(it));
+}
+void OpenLastChat() {
+    ChatLoad();
+    if (g_chat.convs.empty()) return;
+    ChatConv last = g_chat.convs[0];
+    ++g_chat.gen;
+    g_chat.busy = false;
+    g_chat.lastAt = Now();
+    ChatOpen(true);
+    if (!ChatIsOpen()) return;
+    g_chat.cur = std::move(last);
+    g_chat.anon = false;
+    Render();
+}
 void ChatAsk(const std::wstring& asked) {
     tts::Stop();   // (a new question: the last answer stops being read)
     std::wstring text = asked;
@@ -17928,11 +18073,14 @@ RECT SiriAreaFor(HMONITOR monitor, float sc) {
     if (g_settings.siriPowerButton && !g_settings.siriPower) boxW += 2 * (12 + 230) * sc;   // the power menu opens beside the box
     int wantW = (int)std::lround(std::max(barW, boxW) + 2 * SiriShadowMargin(sc));
     int winWidth = std::min(workWidth, wantW);
+    // The tall Clipboard box gives up rows on a small screen, instead of pushing the bar up
+    g_clipRowsFit = std::max(1, g_settings.clipRows);
+    while (g_clipRowsFit > 3 && SiriWindowHeight(sc) > workHeight * 80 / 100 + SiriTopPad(sc)) g_clipRowsFit--;
     int winHeight = std::min(workHeight, SiriWindowHeight(sc));
     RECT area;
     area.left = mi.rcWork.left + (workWidth - winWidth) / 2;
     int topPad = (int)SiriTopPad(sc);
-    area.top = std::max(mi.rcWork.top, std::min(mi.rcWork.top + workHeight * 16 / 100 - topPad, mi.rcWork.bottom - winHeight));
+    area.top = std::max(mi.rcWork.top, std::min(mi.rcWork.top + workHeight * 20 / 100 - topPad, mi.rcWork.bottom - winHeight));
     g_siriFlip = false;
     g_siriShiftX = 0;
     if (g_barPosX >= 0 && g_barPosY >= 0) {
@@ -18621,6 +18769,57 @@ bool ExcludedFromHistory() {
 
 // When each copy entered the history (for "how long a copy stays")
 std::unordered_map<std::wstring, double> g_clipTimes;
+// The program each copy came from (its path), and those programs' icons
+[[clang::no_destroy]] std::unordered_map<std::wstring, std::wstring> g_clipSources;
+[[clang::no_destroy]] std::unordered_map<std::wstring, std::shared_ptr<App>> g_clipSourceIcons;
+// The program that has just copied (empty: not known, or the launcher itself: the copy keeps the one it had)
+std::wstring ClipSourceNow() {
+    HWND from = GetClipboardOwner();
+    if (from && from == g_wnd) return {};
+    if (!from) from = GetForegroundWindow();
+    DWORD pid = 0;
+    if (!from || from == g_wnd || !GetWindowThreadProcessId(from, &pid) || !pid) return {};
+    HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!process) return {};
+    WCHAR path[1024];
+    DWORD n = ARRAYSIZE(path);
+    bool ok = QueryFullProcessImageNameW(process, 0, path, &n) != 0;
+    CloseHandle(process);
+    if (!ok) return {};
+    PCWSTR file = PathFindFileNameW(path);
+    if (!_wcsicmp(file, L"ApplicationFrameHost.exe") || !_wcsicmp(file, L"svchost.exe") || !_wcsicmp(file, L"rdpclip.exe")) return {};   // (Windows' own go-betweens)
+    return path;
+}
+std::shared_ptr<App> ClipSourceIcon(const std::wstring& key) {
+    auto from = g_clipSources.find(key);
+    if (from == g_clipSources.end()) return nullptr;
+    if (auto have = g_clipSourceIcons.find(from->second); have != g_clipSourceIcons.end()) return have->second;
+    std::shared_ptr<App> icon;
+    ComPtr<IShellItem> item;
+    if (SUCCEEDED(SHCreateItemFromParsingName(from->second.c_str(), nullptr, IID_PPV_ARGS(&item)))) {
+        icon = std::make_shared<App>();
+        if (!LoadAppIcon(item.Get(), 48, *icon) || icon->pixels.empty()) icon.reset();   // (none, or black: no badge)
+    }
+    if (g_clipSourceIcons.size() > 60) g_clipSourceIcons.clear();
+    return g_clipSourceIcons[from->second] = icon;
+}
+// " · Copied 5:36 PM" (with the date when it wasn't today)
+std::wstring ClipWhen(const std::wstring& key) {
+    auto at = g_clipTimes.find(key);
+    if (at == g_clipTimes.end()) return {};
+    FILETIME ft;
+    GetSystemTimeAsFileTime(&ft);
+    ULARGE_INTEGER u{{ft.dwLowDateTime, ft.dwHighDateTime}};
+    u.QuadPart -= (ULONGLONG)(std::max(0.0, Now() - at->second) * 1e7);
+    ft = {u.LowPart, u.HighPart};
+    SYSTEMTIME utc{}, t{}, today{};
+    if (!FileTimeToSystemTime(&ft, &utc) || !SystemTimeToTzSpecificLocalTime(nullptr, &utc, &t)) return {};
+    GetLocalTime(&today);
+    WCHAR hm[32] = L"", day[32] = L"";
+    GetTimeFormatEx(LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, &t, nullptr, hm, 32);
+    if (t.wDay != today.wDay || t.wMonth != today.wMonth) GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, DATE_SHORTDATE, &t, nullptr, day, 32, nullptr);
+    return std::wstring(L" \u00B7 ") + CfgT(L"Copied ", L"Copiado ") + (day[0] ? std::wstring(day) + L" " : std::wstring()) + hm;
+}
 // Shortens the history to `max` texts and forgets the timestamps of those that left it (they would otherwise stay in memory)
 void TrimClipHistory(size_t max) {
     for (size_t k = max; k < g_clipHistory.size(); k++) g_clipTimes.erase(g_clipHistory[k]);
@@ -18645,12 +18844,13 @@ void RemoveClipItem(const std::wstring& text) {
     if (IsDropItem(text)) { RemoveDropItem(text); return; }
     g_clipHistory.erase(std::remove(g_clipHistory.begin(), g_clipHistory.end(), text), g_clipHistory.end());
     g_clipTimes.erase(text);
+    g_clipSources.erase(text);
     SyncClipImages();
     if (g_shown && g_siriTab == 2) { RefreshTabItems(false); StartFrames(); }
 }
 // Empties the history and what is on the clipboard right now
 void ClearClipboardAll() {
-    g_clipHistory.clear(); g_clipTimes.clear(); g_clipImages.clear();
+    g_clipHistory.clear(); g_clipTimes.clear(); g_clipImages.clear(); g_clipSources.clear();
     if (OpenClipboard(g_wnd)) { EmptyClipboard(); CloseClipboard(); }
     if (g_shown && g_siriTab == 2) { RefreshTabItems(true); StartFrames(); }
 }
@@ -18672,7 +18872,7 @@ bool ReadClipboardDib(std::vector<BYTE>& dib) {
 }
 // A copied picture is compressed on a worker (a big screenshot can take a moment), then posted back to the launcher
 constexpr UINT WM_APP_CLIPIMAGE = WM_APP + 27;   // lParam: ClipImageJob* (the launcher takes it)
-struct ClipImageJob { std::vector<BYTE> dib; ClipImage image; double copiedAt = 0; bool ok = false; };
+struct ClipImageJob { std::vector<BYTE> dib; ClipImage image; double copiedAt = 0; bool ok = false; std::wstring source; };
 std::vector<HANDLE> g_clipImageThreads;
 std::deque<ClipImageJob*> g_clipImageQueue;   // pictures waiting for a worker (at most 4 run at once)
 int g_clipImageRunning = 0;                   // workers whose result hasn't come back yet
@@ -21250,11 +21450,13 @@ void OnClipboardUpdate() {
     if (text.find_first_not_of(L" \t\r\n") == std::wstring::npos) {   // no text: a picture (a screenshot, an image copied or cut)?
         auto* job = new ClipImageJob;
         job->copiedAt = Now();
+        job->source = ClipSourceNow();
         if (!ReadClipboardDib(job->dib)) { delete job; return; }   // (files, or nothing the history keeps)
         g_clipImageQueue.push_back(job);   // (waits for a worker when 4 are busy)
         ClipImagePump();
         return;   // (it joins the history when it's compressed: ClipImageReady)
     }
+    if (std::wstring from = ClipSourceNow(); !from.empty()) g_clipSources[text] = from;
     ClipHistoryPut(text, Now());
 }
 // A picture compressed by its worker: into the history, where it was copied (texts copied since stay above it)
@@ -21271,6 +21473,7 @@ void ClipImageReady(ClipImageJob* done) {
         key = std::wstring(1, kClipImageMark) + L"img:" + std::to_wstring(++seq);
         g_clipImages[key] = std::move(job->image);
     }
+    if (!job->source.empty()) g_clipSources[key] = job->source;
     ClipHistoryPut(key, job->copiedAt);
 }
 // Something copied (a text, or a picture's key) at that time: at its place in the history, the newest first
@@ -21299,6 +21502,7 @@ void ClipHistoryPut(const std::wstring& text, double copiedAt) {
     }
     TrimClipHistory((size_t)std::max(0, g_settings.clipMax));
     PruneClipHistory();
+    std::erase_if(g_clipSources, [](const auto& s) { return !g_clipTimes.count(s.first); });
     if (g_shown && g_siriTab == 2) RefreshTabItems(false);
 }
 
@@ -21579,7 +21783,7 @@ void OnKeyDown(WPARAM key) {
         bool back = (GetKeyState(VK_SHIFT) & 0x8000) != 0;
         if (!g_siriExpanded) {
             if (g_siriChosen) ExpandSiri();
-            else { OpenCategoryMenu(); g_menu.keyboard = true; g_menu.hover = 0; Render(); }
+            else { OpenCategoryMenu(); g_menu.keyboard = true; g_menu.hover = FirstCategory(); Render(); }
             return;
         }
         if (g_siriTab == 0 && !Picking()) {
@@ -21607,7 +21811,7 @@ void OnKeyDown(WPARAM key) {
         return;
     }
     if (g_settings.siriOriginal && !g_siriChosen && !g_siriExpanded && key == VK_DOWN) {
-        OpenCategoryMenu(); g_menu.keyboard = true; g_menu.hover = 0; Render();
+        OpenCategoryMenu(); g_menu.keyboard = true; g_menu.hover = FirstCategory(); Render();
         return;
     }
     if (g_settings.siri && !g_siriExpanded && key == VK_DOWN) { ExpandSiri(); return; }
@@ -22188,7 +22392,7 @@ void BackToCategoryMenu() {
     CollapseSiri();
     OpenCategoryMenu();
     g_menu.keyboard = true;
-    g_menu.hover = 0;   // ready for the arrow keys and Enter
+    g_menu.hover = FirstCategory();   // ready for the arrow keys and Enter
     Render();
 }
 
@@ -22196,6 +22400,7 @@ void BackToCategoryMenu() {
 float g_categoryMenuW;
 void FitCategoryMenu();
 
+void AddLastChat(std::vector<MenuItem>& items);
 void OpenCategoryMenu() {
     // While the power options are showing (button or typed "shut down"), the bar does not offer the categories
     if (g_powerPillWanted || g_powerPillAnim > 0.01f) return;
@@ -22203,6 +22408,7 @@ void OpenCategoryMenu() {
     const Layout& L = g_layout;
     float s = L.scale;
     std::vector<MenuItem> items;
+    if (g_settings.siriOriginal) AddLastChat(items);   // (first the last conversation, as macOS 27)
     for (int i = 0; i < g_tabCount && i < 5; i++) {
         int id = g_tabIds[i];
         int menuId = id == 0 ? kMenuTabApps : id == 1 ? kMenuTabFiles : id == 3 ? kMenuTabActions : id == 6 ? kMenuTabPhone : kMenuTabClipboard;
@@ -22219,8 +22425,10 @@ void OpenCategoryMenu() {
         g_trackingMouse = TrackMouseEvent(&tme);
     }
     // macOS-like: taller rows, larger icons and text
-    g_menu.itemH = std::round(48 * s);
-    g_menu.rect.bottom = g_menu.rect.top + 16 * s + g_menu.items.size() * g_menu.itemH;
+    g_menu.itemH = std::round(50 * s);
+    float itemsH = 0;
+    for (const auto& it : g_menu.items) itemsH += MenuItemH(it);
+    g_menu.rect.bottom = g_menu.rect.top + 16 * s + itemsH;
     FitCategoryMenu();
 }
 
@@ -22485,6 +22693,8 @@ void OnChipClick(int chip) {
     RefreshAppsView();
 }
 
+void OpenLastChat();
+void CfgEnter();
 void ExecuteMenu(int id) {
     g_flyIndex = -1;
     if (g_menu.category)
@@ -22595,6 +22805,8 @@ void ExecuteMenu(int id) {
         case kMenuClipClear:
             ClearClipboardAll();
             break;
+        case kMenuGoSettings: CfgEnter(); break;
+        case kMenuChatLast: OpenLastChat(); break;
         case kMenuDropClear:
             ClearDrop();
             break;
@@ -23448,6 +23660,7 @@ PCWSTR CfgButtonText(const CfgItem& it) {
     if (!wcscmp(it.key, L"#themeReset")) return CfgT(L"Restore", L"Restaurar");
     if (!wcscmp(it.key, L"#iconsFolderPick")) return CfgT(L"Choose…", L"Escolher…");
     if (!wcscmp(it.key, L"#voiceTest")) return CfgT(L"Test…", L"Testar…");
+    if (!wcscmp(it.key, L"#clipClear")) return CfgT(L"Clear", L"Limpar");
     return CfgT(L"Restore…", L"Restaurar…");
 }
 // Which modes use a section or a setting (the mode chosen in General, even before the launcher reopens with it)
@@ -24135,9 +24348,11 @@ void DrawMoreButton() {
     if (!MoreShown()) return;
     D2D1_RECT_F g = GearRect();
     float s = g_layout.scale, r = (g.right - g.left) / 2, e = Ease(MoreGearT());
+    const bool clipMenu = g_siriTab == 2;   // (a menu, not the settings: the dots stay dots)
     D2D1_POINT_2F c = D2D1::Point2F((g.left + g.right) / 2, (g.top + g.bottom) / 2);
     if (e > 0.001f) DrawGlassButton(g, r, e, 1.15f, false);   // a faint glass circle comes up under it
     if (e > 0.001f && g_settings.chromeRing && !g_settings.light) DrawChromeRing(c, r, e);   // and a chrome ring, its light running around
+    if (clipMenu) e = 0;
     // The dots gather to the middle and fade
     if (e < 0.999f) {
         g_brush->SetColor(Fg(0.45f * (1 - e)));
@@ -25838,6 +26053,7 @@ void CfgClickRow(int row, float x, float y) {
             else if (!wcscmp(it.key, L"#themeReset")) { if (CfgThemeChanged()) CfgResetTheme(); }
             else if (!wcscmp(it.key, L"#iconsFolderPick")) CfgPickIconsFolder();
             else if (!wcscmp(it.key, L"#voiceTest")) StartVoiceTest();
+            else if (!wcscmp(it.key, L"#clipClear")) ClearClipboardAll();
             else if (!wcscmp(it.key, L"#reset")) CfgResetAll();
             break;
     }
@@ -27227,7 +27443,18 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             g_ignoreUp = false;
             g_chipPress = false;   // a press whose release was lost (outside the window)
             int x = GET_X_LPARAM(lParam), y = GET_Y_LPARAM(lParam);
-            if (HitMore((float)x, (float)y)) { g_ignoreUp = true; g_moreHover = false; CfgEnter(); return 0; }   // "..." opens the settings
+            if (HitMore((float)x, (float)y)) { g_ignoreUp = true; g_moreHover = false;
+                if (g_siriTab != 2) { CfgEnter(); return 0; }   // "..." opens the settings
+                if (g_menu.open && !g_menu.closing) { CloseMenu(); return 0; }
+                D2D1_RECT_F at = GearRect();   // the clipboard's: its own menu
+                std::vector<MenuItem> clip;
+                if (!g_clipHistory.empty()) clip.push_back({CfgT(L"Clear History", L"Limpar Histórico"), kMenuClipClear});
+                clip.push_back({CfgT(L"Go to Settings", L"Ir para Ajustes"), kMenuGoSettings});
+                g_menu.folder = g_menu.appIdx = g_menu.folderApp = -1;
+                OpenMenu(at.right, at.top, std::move(clip), true);
+                StartFrames();
+                return 0;
+            }
             if (g_voiceOrb > 0.0f && g_voiceListening && InRect(g_layout.search, (float)x, (float)y)) { g_ignoreUp = true; StopVoice(); return 0; }   // the sphere: stop
             if (HitVoice((float)x, (float)y)) {   // the microphone (or, after a right-click, the gear it became)
                 g_ignoreUp = true;
@@ -27904,7 +28131,7 @@ DWORD WINAPI StartThread(void*) {
     AppList().swap(g_apps); AppList().swap(g_tabItems); AppList().swap(g_fileResults);
     AppList().swap(g_phoneItems); AppList().swap(g_phoneCard); AppList().swap(g_phoneNotifs);   // (their bitmaps and text layouts)
     ResetFlatGlass();
-    g_clipHistory.clear(); g_clipTimes.clear(); g_clipImages.clear();
+    g_clipHistory.clear(); g_clipTimes.clear(); g_clipImages.clear(); g_clipSources.clear(); g_clipSourceIcons.clear();
     g_searchHistory.clear();
     g_fileStatus.clear();
     std::vector<Folder>().swap(g_folders); g_customIcons.clear(); g_mainItems.clear(); g_backdropImage = {}; FreeSurface(g_surface);
